@@ -52,6 +52,7 @@ MonoBehaviour:
       yelkovan hi\xE7 k\u0131p\u0131rdam\u0131yor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "\xC7atlak tahtalar"
     area:
       serializedVersion: 2
@@ -63,6 +64,7 @@ MonoBehaviour:
       pek g\xFCvenli g\xF6r\xFCnm\xFCyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

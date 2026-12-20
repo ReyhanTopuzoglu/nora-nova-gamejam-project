@@ -73,6 +73,7 @@ MonoBehaviour:
       se\xE7ilmiyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: Pencere
     area:
       serializedVersion: 2
@@ -83,6 +84,7 @@ MonoBehaviour:
     text: "I\u015F\u0131k camdan ge\xE7ip yere kareler \xE7izmi\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 11400000, guid: b28a4a97458370347b97dd5bc7c8787e, type: 2}
   choicePrompt: 
   choices: []

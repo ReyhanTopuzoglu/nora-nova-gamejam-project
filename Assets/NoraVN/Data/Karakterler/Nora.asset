@@ -46,6 +46,7 @@ MonoBehaviour:
   - id: Endiseli
     portrait: {fileID: 21300000, guid: 7fa028c4afcf2614b8e556ecfdbe4b25, type: 3}
   showInProfile: 1
+  cardStage: {fileID: 4884707154884743952, guid: a38f4df3128f9aa4c824bfa7dd2fdb34, type: 3}
   description: "K\xFC\xE7\xFCk bir k\xF6yde ya\u015Fayan merakl\u0131 bir k\u0131z.
     Kar\u015F\u0131la\u015Ft\u0131\u011F\u0131 d\xFCnyay\u0131 oyuncuyla birlikte
     ke\u015Ffediyor."

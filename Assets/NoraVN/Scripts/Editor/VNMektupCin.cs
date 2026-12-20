@@ -45,6 +45,34 @@ namespace NoraVN.EditorTools
             satis.title = "Satılan anı"; satis.background = f.background; satis.memoryVideo = vid; satis.authorNote = "Seçenek yok: Nora anısını satmak zorunda kalır. Video biter, Nora mızmızlanır, Tempus uğurlar."; EditorUtility.SetDirty(f); EditorUtility.SetDirty(satis);
             AssetDatabase.SaveAssets(); var h = VNDenetim.Hatalar(); foreach (var s in h) Debug.LogError("[NoraVN] " + s); Debug.Log($"[NoraVN] mektup ve cin bağlandı; denetimde {h.Count} sorun"); VNDenetim.YerTutucular(); sorun = h.Count;
         }
+        // ---------- 2026-12-20 akşamı: Büşra'nın iki mektup metni (kelimesi kelimesine)
+        public const string IlkMetin = "Nora,\nKaybettiklerini ararken kendini kaybetme.\nBazen ihtiyacımız olan şey, aradığımızı bulmak değil, onun bizde bıraktıklarını görebilmektir.\nYoluna devam et. Henüz hatırlaman gereken şeyler var.";
+        public static readonly string[] SonMetin = { "Nora,\nNova artık yanında olmayabilir. Ama birlikte yaşadığınız hiçbir güzel anı kaybolmadı.", "Bir insanın hayatı sona erebilir, ama dünyaya bıraktığı iyilik yaşamaya devam eder. Gelecek bir bilinmezdir ve onu en iyi şekilde değerlendirmelisin.", "Artık bırakabilirsin, Nora. Unutmak zorunda değilsin." };
+        const float Boy = 2.2f;   // iki metin aynı sayfaya sığsın
+        const string Silik = "AMA BİRLİKTE\nYAŞADIĞINIZ\nHİÇBİR GÜZEL ANI\nKAYBOLMADI";   // ikinci metinden; Nova'nın ölümünü erken sezdirmeyen parça
+        /// <summary>Metinleri ve yazı düzenini kurar, kuşu ikinci gelişinde de uçurur. Yeniden çalıştırmak güvenli.</summary>
+        public static void RunMetinler()
+        {
+            AssetDatabase.Refresh(); const string yol = "Assets/Letter/Prefabs/LetterParchment.prefab", sah = "Assets/Letter/Scenes/LetterIntroduction.unity"; var kok = PrefabUtility.LoadPrefabContents(yol);
+            try
+            {
+                var t = kok.GetComponentsInChildren<TMPro.TMP_Text>(true).Single(); t.text = IlkMetin; t.enableAutoSizing = false; t.fontSize = Boy; t.alignment = TMPro.TextAlignmentOptions.Top; t.textWrappingMode = TMPro.TextWrappingModes.Normal; var r = t.rectTransform; r.sizeDelta = new Vector2(4.5f, 1.6f); r.anchoredPosition = new Vector2(.45f, 1.08f);
+                MonoBehaviour M(string ad) => kok.GetComponentsInChildren<MonoBehaviour>(true).Single(m => m.GetType().Name == ad);
+                void Yaz(MonoBehaviour m, Action<SerializedObject> f) { var o = new SerializedObject(m); f(o); o.ApplyModifiedPropertiesWithoutUndo(); }
+                Yaz(M("InkTextReveal"), o => o.FindProperty("duration").floatValue = 9); Yaz(M("PixelGlyphText"), o => o.FindProperty("hiddenText").stringValue = Silik); PrefabUtility.SaveAsPrefabAsset(kok, yol);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(kok); }
+            var s = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(sah); var dizi = s.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MonoBehaviour>(true)).Single(m => m && m.GetType().Name == "LetterSequence"); var so = new SerializedObject(dizi); var ac = so.FindProperty("opening"); float yazi = -1;
+            SerializedProperty Adim(string tip) { for (int i = 0; i < ac.arraySize; i++) { var e = ac.GetArrayElementAtIndex(i); var st = e.FindPropertyRelative("step").objectReferenceValue; if (st && st.GetType().Name == tip) return e.FindPropertyRelative("start"); } throw new Exception("Adım yok: " + tip); }
+            yazi = Adim("InkTextReveal").floatValue; Adim("PixelTextRevealStep").floatValue = yazi + 8.4f; so.ApplyModifiedPropertiesWithoutUndo(); s.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<TMPro.TMP_Text>(true)).Single(x => x.name == "FirstMessage").fontSize = Boy; UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(s); UnityEditor.SceneManagement.EditorSceneManager.SaveScene(s);
+            var ilk = V<StoryNode>("Hikaye/07_IlkMektup"); if (Eski(ilk.cutsceneVoice)) ilk.cutsceneVoice = null; EditorUtility.SetDirty(ilk);
+            var m12 = V<StoryNode>("Hikaye/12c_MektupMetni"); if (!m12.lines.Select(l => l.text).SequenceEqual(SonMetin)) { m12.lines.Clear(); foreach (var x in SonMetin) m12.lines.Add(new StoryLine { text = x }); } EditorUtility.SetDirty(m12);
+            var kus = V<StoryNode>("Hikaye/12_MektubunKalani"); kus.cutsceneScene = "VN_KusMektup"; kus.cutsceneMinSeconds = 0; kus.authorNote = "Nora kabullendikten hemen sonra kuş yeniden uçarak gelir ve yarım mektubu tamamlamaya getirir."; EditorUtility.SetDirty(kus);
+            AssetDatabase.SaveAssets(); foreach (var e in new[] { "VO_07_IlkMektup_M01_Mektup", "VO_12_MektubunKalani_04_Mektup", "VO_12_MektubunKalani_05_Mektup" }) { string y = $"Assets/NoraVN/Audio/Ses/{e}.wav"; if (System.IO.File.Exists(y) && System.IO.File.Exists($"../Nora-vn-cikti/Yedek-2026-12-20-mektup-metni-oncesi/Ses/{e}.wav") && AyniDosya(y, $"../Nora-vn-cikti/Yedek-2026-12-20-mektup-metni-oncesi/Ses/{e}.wav")) AssetDatabase.DeleteAsset(y); }   // eski metni okuyan kayıtlar yedekte
+            var h = VNDenetim.Hatalar(); foreach (var x in h) Debug.LogError("[NoraVN] " + x); Debug.Log($"[NoraVN] iki mektup metni yerleşti; yazı {yazi}. saniyede başlıyor; denetimde {h.Count} sorun"); VNDil.Eksik(); EditorApplication.Exit(h.Count == 0 ? 0 : 1);
+        }
+        static bool Eski(AudioClip c) => c && AyniDosya(AssetDatabase.GetAssetPath(c), "../Nora-vn-cikti/Yedek-2026-12-20-mektup-metni-oncesi/Ses/" + System.IO.Path.GetFileName(AssetDatabase.GetAssetPath(c)));
+        static bool AyniDosya(string a, string b) => System.IO.File.Exists(b) && System.IO.File.ReadAllBytes(a).SequenceEqual(System.IO.File.ReadAllBytes(b));
         static int sorun; public static void RunCommandLine() { Uygula(); EditorApplication.Exit(sorun == 0 ? 0 : 1); }
     }
 }

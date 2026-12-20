@@ -14,17 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
   id: 11e_YananEv
   title: "Nova'n\u0131n an\u0131s\u0131"
-  authorNote: "3B sahne (Assets/YananEv): Nora merdivene var\u0131nca kiri\u015Fler
-    d\xFC\u015Fer, yol kapan\u0131r."
+  authorNote: "3B sahne (Assets/YananEv): Nora'n\u0131n 10 saniyelik nefes s\xFCresi
+    var; merdivene var\u0131nca kiri\u015Fler d\xFC\u015Fer. S\xFCre dolunca Nora
+    evden \xE7\u0131kar, ekran karar\u0131r. Ard\u0131ndan i\xE7 sesi, anlat\u0131c\u0131
+    (a\u011Flama sesiyle), bay\u0131lma (d\xFC\u015Fme sesiyle)."
   background: {fileID: 11400000, guid: 1bd49df10a05c0445a7470ea1aca0ae0, type: 2}
-  cast:
-  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
-    hide: 0
-    slot: 1
-    pose: Pelerin_On
-    offset: {x: 0, y: 0}
-    scale: 1
-    flip: 0
+  cast: []
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
@@ -35,6 +30,39 @@ MonoBehaviour:
   playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
+  - text: "\xC7\u0131kmak zorunda kald\u0131m... Duman \xE7ok bo\u011Fucuydu."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 0}
+    pause: 0.6
+  - text: "Nora yere y\u0131\u011F\u0131ld\u0131 ve a\u011Flamaya ba\u015Flad\u0131."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: dd789f4366ba2d14fad882bab36964dd, type: 3}
+    voice: {fileID: 0}
+    pause: 0
+  - text: "Ard\u0131ndan bay\u0131ld\u0131."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: 03f6a4061856b604ba51f8f23afa4c53, type: 3}
+    voice: {fileID: 0}
+    pause: 0
   - text: "Nora art\u0131k o g\xFCn\xFC hat\u0131rl\u0131yordu."
     speaker: {fileID: 0}
     expression: 
@@ -45,7 +73,7 @@ MonoBehaviour:
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
     voice: {fileID: 8300000, guid: 8dd1a1d4ef1694e49adfadbd69232998, type: 3}
-    pause: 1.5
+    pause: 1.8
   inspectSpots: []
   minigame: {fileID: 0}
   choicePrompt: 

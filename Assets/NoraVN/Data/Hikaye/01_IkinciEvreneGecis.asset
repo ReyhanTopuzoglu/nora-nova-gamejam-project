@@ -103,6 +103,7 @@ MonoBehaviour:
       bo\u015Flu\u011Fa d\xF6k\xFClm\xFC\u015F. Kar\u015F\u0131 taraf sisin i\xE7inde."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: Yerdeki sayfalar
     area:
       serializedVersion: 2
@@ -114,6 +115,7 @@ MonoBehaviour:
       okunuyor, gerisi silinmi\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "K\xF6p\xFCk"
     area:
       serializedVersion: 2
@@ -125,6 +127,7 @@ MonoBehaviour:
       bir \u015Fey se\xE7ilecek gibi oluyor, sonra kayboluyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

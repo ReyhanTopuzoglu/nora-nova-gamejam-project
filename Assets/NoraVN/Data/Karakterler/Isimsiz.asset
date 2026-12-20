@@ -33,6 +33,7 @@ MonoBehaviour:
   - id: Normal
     portrait: {fileID: 21300000, guid: d92d29841a64cb44088566101187ca63, type: 3}
   showInProfile: 1
+  cardStage: {fileID: 7062884741057792595, guid: aed596ec0498cd44498d29824324b0d7, type: 3}
   description: "Fanuslar \xDClkesi'nin gizemli rehberi. Bu d\xFCnyan\u0131n kurallar\u0131n\u0131
     biliyor."
   cardOrder: 4

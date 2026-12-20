@@ -84,6 +84,7 @@ MonoBehaviour:
       yeniden ya\u015Fanamamas\u0131 gibi."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Duman bulutlar\u0131"
     area:
       serializedVersion: 2
@@ -96,6 +97,7 @@ MonoBehaviour:
       Olaylar sona erer, fakat geride b\u0131rakt\u0131klar\u0131 izler kaybolmaz."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Solmu\u015F \xE7i\xE7ek"
     area:
       serializedVersion: 2
@@ -107,6 +109,7 @@ MonoBehaviour:
       de sap\u0131ndan kopmam\u0131\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: Kopuk kemer
     area:
       serializedVersion: 2
@@ -118,6 +121,7 @@ MonoBehaviour:
       havada as\u0131l\u0131 kalm\u0131\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

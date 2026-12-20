@@ -69,7 +69,7 @@ class MektupKoprusu : CutsceneSequence
 /// </summary>
 class MektupTamamlaKoprusu : CutsceneSequence
 {
-    const float Bekleme = 1.6f, Toparlanma = 1.8f;
+    const float Bekleme = 2.4f, Toparlanma = 2.2f, HarfSuresi = .055f, Ara = .9f;
     Nora.Letter.LetterSequence mektup; Nora.Letter.InkTextReveal alt; Nora.Letter.PixelGlyphText kareler;
     public override bool WaitForPlayer => true;
     /// <summary>Yazılan metnin ilerlemesi (0..1) ve kendisi (testler okur).</summary>
@@ -84,15 +84,16 @@ class MektupTamamlaKoprusu : CutsceneSequence
     {
         var satirlar = new System.Collections.Generic.List<StoryLine>(); foreach (var n in FindFirstObjectByType<StoryManager>().Node.playedInScene) satirlar.AddRange(n.lines);
         yield return new WaitForSeconds(Bekleme); mektup.enabled = false; kareler.SelfAnimate = true;
-        var ust = FindFirstObjectByType<Nora.Letter.InkTextReveal>(); alt = Instantiate(ust, ust.transform.parent); alt.name = "TamamlananMesaj"; var t = alt.GetComponent<TMPro.TMP_Text>(); var r = (RectTransform)alt.transform; r.sizeDelta = new Vector2(4.2f, 2.1f); r.anchoredPosition = new Vector2(.12f, -.72f); t.textWrappingMode = TMPro.TextWrappingModes.Normal;
-        int[] son = new int[satirlar.Count]; var b = new System.Text.StringBuilder(); for (int i = 0; i < son.Length; i++) { if (i > 0) b.Append(' '); b.Append(Dil.T(satirlar[i].text).Trim('"')); son[i] = b.Length; } t.text = b.ToString(); alt.SetProgress(0);
-        for (float g = 0; g < Toparlanma; g += Time.deltaTime) { kareler.Corruption = 1 - Mathf.SmoothStep(0, 1, g / Toparlanma); yield return null; } kareler.Corruption = 0;
-        for (float g = 0; g < .6f; g += Time.deltaTime) { kareler.Reveal = 1 - g / .6f; yield return null; } kareler.Reveal = 0;
+        var ust = FindFirstObjectByType<Nora.Letter.InkTextReveal>(); alt = Instantiate(ust, ust.transform.parent); alt.name = "TamamlananMesaj"; var t = alt.GetComponent<TMPro.TMP_Text>(); var r = (RectTransform)alt.transform; r.sizeDelta = new Vector2(4.35f, 2.05f); r.anchoredPosition = new Vector2(.1f, -.80f);   // ilk metnin hemen altı, parşömenin boş kalan yeri; yazı boyu ilk metinle aynı
+        t.textWrappingMode = TMPro.TextWrappingModes.Normal;
+        int[] son = new int[satirlar.Count]; var b = new System.Text.StringBuilder(); for (int i = 0; i < son.Length; i++) { if (i > 0) b.Append('\n'); b.Append(Dil.T(satirlar[i].text).Trim('"')); son[i] = b.Length; } t.text = b.ToString(); alt.SetProgress(0);
+        var kalem = FindFirstObjectByType<Nora.Letter.Audio.LetterAudioDirector>(); if (kalem) kalem.ink = alt;   // mevcut kalem sesi devamı da yazar
+        for (float g = 0; g < Toparlanma; g += Time.deltaTime) { float k = g / Toparlanma; kareler.Corruption = 1 - .8f * Mathf.SmoothStep(0, 1, k); kareler.Reveal = 1 - Mathf.InverseLerp(.45f, 1, k); yield return null; } kareler.Reveal = 0;   // kareler toplanırken söner, yerlerine mürekkep gelir
         float bas = 0; var ses = GameManager.Instance.Audio;
         for (int i = 0; i < son.Length; i++)
         {
-            var k = satirlar[i].voice; ses.PlayVoice(k); float sure = k ? k.length : son[i] * .06f, hedef = i == son.Length - 1 ? 1 : (float)son[i] / b.Length;
-            for (float g = 0; g < sure; g += Time.deltaTime) { alt.SetProgress(Mathf.Lerp(bas, hedef, g / (sure * .94f))); yield return null; } bas = hedef; alt.SetProgress(bas); yield return new WaitForSeconds(.7f);
+            var k = satirlar[i].voice; ses.PlayVoice(k); float sure = k ? k.length : (son[i] - (i > 0 ? son[i - 1] : 0)) * HarfSuresi, hedef = i == son.Length - 1 ? 1 : (float)son[i] / b.Length;
+            for (float g = 0; g < sure; g += Time.deltaTime) { alt.SetProgress(Mathf.Lerp(bas, hedef, g / (sure * .94f))); yield return null; } bas = hedef; alt.SetProgress(bas); yield return new WaitForSeconds(Ara);
         }
         Finished = true;
     }
@@ -178,14 +179,18 @@ public abstract class YuruyusKoprusu : CutsceneSequence
     void OnDestroy() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
 }
 
-/// <summary>Yanan evin içi: Nora merdivene varınca kirişler düşer ve yol kapanır, ardından hikâye sürer.</summary>
+/// <summary>
+/// Yanan evin içi: Nora'nın 10 saniyelik nefes süresi var. Merdivene varınca kirişler düşer ve yol kapanır; süre dolunca Nora
+/// kapıya dönüp evden çıkar, ekran kararır ve hikâye sürer (iç ses cümlesi düğümün ilk satırıdır). Sayaç, ekran açıldıktan sonra başlar.
+/// </summary>
 class YananEvKoprusu : YuruyusKoprusu
 {
-    Nora.YananEv.KirisOlayi kiris;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Yonet() => Nora.YananEv.NefesSuresi.DisaridanYonetilir = true;
+    Nora.YananEv.KirisOlayi kiris; Nora.YananEv.NefesSuresi nefes;
     protected override string Yonerge => "WASD ile yürü, fareyle bak. Merdivene ulaş.";
-    protected override bool Bitti => kiris && kiris.Simdi == Nora.YananEv.KirisOlayi.Durum.Kapandi;
-    protected override float SonBekleme => 3.5f;
-    protected override void OnBegin() { base.OnBegin(); kiris = FindFirstObjectByType<Nora.YananEv.KirisOlayi>(); if (!kiris) Finished = true; }
+    protected override bool Bitti => nefes ? nefes.Simdi == Nora.YananEv.NefesSuresi.Durum.Bitti : kiris && kiris.Simdi == Nora.YananEv.KirisOlayi.Durum.Kapandi;
+    protected override float SonBekleme => nefes ? .2f : 3.5f;
+    protected override void OnBegin() { base.OnBegin(); kiris = FindFirstObjectByType<Nora.YananEv.KirisOlayi>(); nefes = FindFirstObjectByType<Nora.YananEv.NefesSuresi>(); if (!kiris) Finished = true; else if (nefes) nefes.Baslat(); }
     public override bool NeedsPlayer => kiris && !atlandi;
     public override void ActForPlayer() { atlandi = true; var b = kiris.cikisAlani.bounds; oyuncu.Yerlestir(new Vector3(b.center.x, b.min.y + .05f, b.center.z), 0); }
 }

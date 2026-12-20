@@ -27,6 +27,7 @@ MonoBehaviour:
   - id: Normal
     portrait: {fileID: 21300000, guid: 431c3f5eefcbde0458f08db41e09b79e, type: 3}
   showInProfile: 1
+  cardStage: {fileID: 7837435901247674558, guid: a63f54b6b89e3fc4c9f943835e45b634, type: 3}
   description: "Nora ile Nova'n\u0131n annesi."
   cardOrder: 7
   cardTitle: "Yuvan\u0131n sesi"

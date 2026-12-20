@@ -81,6 +81,7 @@ MonoBehaviour:
       say\u0131lar var."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Pusula ta\u015F\u0131"
     area:
       serializedVersion: 2
@@ -91,6 +92,7 @@ MonoBehaviour:
     text: "Yuvarlak ta\u015F\u0131n ortas\u0131na bir y\u0131ld\u0131z kaz\u0131nm\u0131\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 11400000, guid: 5a5467cd6369c0f48a5bf6c25dfb7280, type: 2}
   choicePrompt: 
   choices: []

@@ -232,8 +232,9 @@ Mektubun kalanı;The rest of the letter
 İlk mektubu getiren kuş yeniden ortaya çıktı.;The bird that had brought the first letter appeared again.
 Yine sen...;You again...
 Nora mektubu açtı. Bu kez silinen satırlar yerindeydi.;Nora opened the letter. This time, the erased lines were in their place.
-"""Hatırlamak bazen acıtır. Çünkü bazı şeyler ne kadar istersen iste geri gelmez.""";"""Remembering can hurt. Because some things, however much you want them to, never come back."""
-"""Ama sevgi, birinin yanında olduğu zamanla sınırlı değildir. Yaşanan hiçbir güzel an boşa gitmez.""";"""But love is not limited to the time someone is beside you. No beautiful moment ever lived is lived in vain."""
+Nora,\nNova artık yanında olmayabilir. Ama birlikte yaşadığınız hiçbir güzel anı kaybolmadı.;Nora,\nNova may no longer be beside you. But none of the beautiful memories you shared has been lost.
+Bir insanın hayatı sona erebilir, ama dünyaya bıraktığı iyilik yaşamaya devam eder. Gelecek bir bilinmezdir ve onu en iyi şekilde değerlendirmelisin.;A person's life may come to an end, but the kindness they leave in the world lives on. The future is unknown, and you should make the very best of it.
+Artık bırakabilirsin, Nora. Unutmak zorunda değilsin.;You can let go now, Nora. You don't have to forget.
 Kairos Köprüsü'ne dönüş;Return to Kairos Bridge
 Bir zamanlar geçişine izin vermeyen köprü artık önünde uzanıyordu. Nora'nın değiştiremediği geçmiş, ilk kez yoluna devam etmesine engel olmuyordu.;The bridge that had once refused to let her pass now stretched out before her. For the first time, the past Nora could not change no longer kept her from going on.
 Nora ilk adımını attı. Taşlar bu kez yerinde durdu.;Nora took her first step. This time, the stones held still.
@@ -364,8 +365,8 @@ Kapat;Close
 Bölüm 1 bitti;End of Chapter 1
 [Yer tutucu] Bölüm sonu metni;[Placeholder] End of chapter text
 Ana menüye dön;Back to main menu
-Aradığın şey, kaybettiğini sandığın yerde değil. Unuttuğun anıların arasında seni bekliyor.;What you are looking for is not where you think you lost it. It is waiting for you among the memories you have forgotten.
-HATIRLAMAK BAZEN\nACITIR. ÇÜNKÜ BAZI\nŞEYLER NE KADAR\nİSTERSEN İSTE;REMEMBERING CAN\nHURT. BECAUSE SOME\nTHINGS, HOWEVER\nMUCH YOU WANT
+Nora,\nKaybettiklerini ararken kendini kaybetme.\nBazen ihtiyacımız olan şey, aradığımızı bulmak değil, onun bizde bıraktıklarını görebilmektir.\nYoluna devam et. Henüz hatırlaman gereken şeyler var.;Nora,\nDon't lose yourself while searching for what you have lost.\nSometimes what we need is not to find what we are looking for, but to see what it has left within us.\nKeep going. There are still things you need to remember.
+AMA BİRLİKTE\nYAŞADIĞINIZ\nHİÇBİR GÜZEL ANI\nKAYBOLMADI;BUT NONE OF THE\nBEAUTIFUL MEMORIES\nYOU SHARED\nHAS BEEN LOST
 Kürenin kaidesinde bir yazı var:\n“Biri çok uzakta yanar. Işığı bu duvara hiç varmaz.”;There is writing on the base of the sphere:\n“One burns far away. Its light never reaches this wall.”
 Kitabın kenarına not düşülmüş:\n“Biri her gece yüz değiştirir. Taş, değişene kapı açmaz.”;A note in the margin of the book:\n“One changes its face each night. Stone opens no door to what changes.”
 Heykelin avucunda kum taneleri var:\n“Baş aşağı dön, yeniden başla.”;There are grains of sand in the statue's palm:\n“Turn upside down, begin again.”
@@ -439,3 +440,13 @@ Hamle: {0};Moves: {0}
 Yalnızca boşluğun yanındaki parça kayar.;Only a piece next to the gap can slide.
 Bak;Look
 Kapı açılmıyor. Önce haritadaki kırmızı görevleri tamamla.\nKalan görev: {0};The door won't open. Finish the red tasks on the map first.\nTasks left: {0}
+Gerçekleşmiş bir dilek;A wish that came true
+Bir çocuk, ilk kar yağdığında babasının eve dönmüş olmasını dilemiş. O sabah karın üstünde eve doğru gelen ayak izleri varmış.;A child wished that their father would be home by the first snow. That morning, there were footprints in the snow, leading to the door.
+Yarım kalmış bir dilek;A wish left unfinished
+Biri denizi görmeyi dilemiş. Bavulunu hazırlamış, kapının yanına koymuş. Bavul hâlâ orada duruyormuş.;Someone wished to see the sea. They packed a suitcase and set it by the door. It is still standing there.
+Unutulmuş bir dilek;A forgotten wish
+"Yazının çoğu silinmiş. Yalnızca tek bir kelime okunuyor: ""Keşke...""";"Most of the writing has faded. Only two words can still be read: ""If only..."""
+Kurdelelere dokunup anılara bak. Hazır olunca yıldızlı kurdeleye dokun.;Touch the ribbons to see their memories. When you are ready, touch the one with the star.
+Çıkmak zorunda kaldım... Duman çok boğucuydu.;I had to get out... The smoke was too suffocating.
+Nora yere yığıldı ve ağlamaya başladı.;Nora collapsed to the ground and began to cry.
+Ardından bayıldı.;Then she fainted.

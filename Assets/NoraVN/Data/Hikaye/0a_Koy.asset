@@ -19,8 +19,8 @@ MonoBehaviour:
   cast: []
   music: {fileID: 0}
   keepMusic: 1
-  ambience: {fileID: 0}
-  ambienceVolume: 1
+  ambience: {fileID: 8300000, guid: 3a262f849bb056740a3964a928aeab54, type: 3}
+  ambienceVolume: 0.8
   cutsceneScene: 
   cutsceneMinSeconds: 3
   cutsceneVoice: {fileID: 0}
@@ -65,6 +65,7 @@ MonoBehaviour:
       ev. Nora burada kimin ya\u015Fad\u0131\u011F\u0131n\u0131 merak ediyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Nar a\u011Fac\u0131"
     area:
       serializedVersion: 2
@@ -76,6 +77,7 @@ MonoBehaviour:
       \xE7oktan \xE7imlere d\xFC\u015Fm\xFC\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

@@ -141,6 +141,7 @@ MonoBehaviour:
       Lumi yine de ona s\u0131k\u0131ca sar\u0131nm\u0131\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Solmu\u015F \xE7i\xE7ek"
     area:
       serializedVersion: 2
@@ -151,6 +152,7 @@ MonoBehaviour:
     text: "Lumi \xE7i\xE7e\u011Fi iki eliyle, incitmekten korkar gibi tutuyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

@@ -81,7 +81,7 @@ VO_08_Cesme_13_Nova.wav;Nova;Karakter diyaloğu;Hadi, sen de iç. Suyu buz gibi.
 VO_08_Cesme_14_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;İkisi avuçlarını doldurup yan yana su içti. Bir an için her şey eskisi gibiydi.;sıcak, özlemli;Mevcut
 VO_08_Cesme_15_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Nora başını kaldırdığında çeşmenin başında yalnızdı. Suda yalnızca kendi yansıması kalmıştı.;sessizliğe yakın, boşluk duygusu;Mevcut
 VO_07a_KusGelir_01_Nora.wav;Nora;Karakter diyaloğu;Bu da ne? Bana mı getirdin?;şaşkın, nazik (kuşa);Mevcut
-VO_07_IlkMektup_M01_Mektup.wav;Nora;Mektup;Aradığın şey, kaybettiğini sandığın yerde değil. Unuttuğun anıların arasında seni bekliyor.;gizemli, yumuşak;Mevcut
+VO_07_IlkMektup_M01_Mektup.wav;Nora;Mektup;Nora, Kaybettiklerini ararken kendini kaybetme. Bazen ihtiyacımız olan şey, aradığımızı bulmak değil, onun bizde bıraktıklarını görebilmektir. Yoluna devam et. Henüz hatırlaman gereken şeyler var.;gizemli, yumuşak;Yeni metin, kaydı bekleniyor
 VO_07_IlkMektup_01_NoraIc.wav;Nora;Nora iç ses;Devamı neden silinmiş?;tedirgin, meraklı;Mevcut
 VO_07_IlkMektup_02_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Kuş kanatlarını açtı ve sisin içinde gözden kayboldu.;sakin, uzaklaşan;Mevcut
 VO_09a_YolAyrimi_01_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Yol burada ayrılıyordu. Taş tabelanın bir okunda sekiz elli dokuz, ötekinde yirmi üç on iki yazıyordu.;durağan, gizemli;Mevcut
@@ -118,6 +118,9 @@ VO_11c_Agla_03_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Ağlamak yangını
 VO_11d_InkarEt_01_NoraIc.wav;Nora;Nora iç ses;Hayır. Bu olmadı. Bu gerçek değil.;reddeden, titreyen;Onaylandı (20 Aralık)
 VO_11d_InkarEt_02_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Arkasını dönüp koştu. Ama nereye kaçsa yanan ev yeniden karşısına çıktı.;telaşlı;Onaylandı (20 Aralık)
 VO_11d_InkarEt_03_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Sonunda durdu. Kapı açıktı.;durgun;Onaylandı (20 Aralık)
+VO_11e_YananEv_N01_NoraIc.wav;Nora;Nora iç ses;Çıkmak zorunda kaldım... Duman çok boğucuydu.;nefessiz, öksürükten kısılmış, çaresiz;Yeni metin, kaydı bekleniyor
+VO_11e_YananEv_N02_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Nora yere yığıldı ve ağlamaya başladı.;ağır, kırılgan;Yeni metin, kaydı bekleniyor
+VO_11e_YananEv_N03_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Ardından bayıldı.;çok sakin, alçak;Yeni metin, kaydı bekleniyor
 VO_11e_YananEv_01_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Nora artık o günü hatırlıyordu.;çok sakin, ağır;Mevcut
 VO_13_GercegiKabul_01_NoraIc.wav;Nora;Nora iç ses;Ben... Onu geri getirebileceğimi sanmıştım.;kırık, yavaş;Mevcut
 VO_13_GercegiKabul_02_NoraIc.wav;Nora;Nora iç ses;Keşke...;yarım kalan, fısıltı;Mevcut
@@ -128,8 +131,9 @@ VO_13b_GuzelAni_01_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Kâğıt gemil
 VO_12_MektubunKalani_01_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;İlk mektubu getiren kuş yeniden ortaya çıktı.;sakin;Mevcut
 VO_12_MektubunKalani_02_Nora.wav;Nora;Karakter diyaloğu;Yine sen...;yorgun, yumuşak (kuşa);Mevcut
 VO_12_MektubunKalani_03_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Nora mektubu açtı. Bu kez silinen satırlar yerindeydi.;sakin, beklentili;Mevcut
-VO_12_MektubunKalani_04_Mektup.wav;Nora;Mektup;Hatırlamak bazen acıtır. Çünkü bazı şeyler ne kadar istersen iste geri gelmez.;yumuşak, teselli eden;Mevcut
-VO_12_MektubunKalani_05_Mektup.wav;Nora;Mektup;Ama sevgi, birinin yanında olduğu zamanla sınırlı değildir. Yaşanan hiçbir güzel an boşa gitmez.;sıcak, umutlu;Mevcut
+VO_12_MektubunKalani_04_Mektup.wav;Nora;Mektup;Nora, Nova artık yanında olmayabilir. Ama birlikte yaşadığınız hiçbir güzel anı kaybolmadı.;yumuşak, teselli eden;Yeni metin, kaydı bekleniyor
+VO_12_MektubunKalani_05_Mektup.wav;Nora;Mektup;Bir insanın hayatı sona erebilir, ama dünyaya bıraktığı iyilik yaşamaya devam eder. Gelecek bir bilinmezdir ve onu en iyi şekilde değerlendirmelisin.;sıcak, umutlu;Yeni metin, kaydı bekleniyor
+VO_12_MektubunKalani_06_Mektup.wav;Nora;Mektup;Artık bırakabilirsin, Nora. Unutmak zorunda değilsin.;yumuşak, uğurlayan;Yeni metin, kaydı bekleniyor
 VO_14_KopruyeDonus_01_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Bir zamanlar geçişine izin vermeyen köprü artık önünde uzanıyordu. Nora'nın değiştiremediği geçmiş, ilk kez yoluna devam etmesine engel olmuyordu.;ferah, ağır;Mevcut
 VO_14_KopruyeDonus_02_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Nora ilk adımını attı. Taşlar bu kez yerinde durdu.;yavaş, umutlu;Mevcut
 VO_14_KopruyeDonus_03_Anlatici.wav;Genel anlatıcı;Genel anlatıcı;Sonra bir adım daha. Geride kalanları unutmadan karşıya geçti.;dingin, huzurlu;Mevcut

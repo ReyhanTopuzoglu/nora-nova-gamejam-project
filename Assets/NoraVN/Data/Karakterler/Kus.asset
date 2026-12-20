@@ -24,6 +24,7 @@ MonoBehaviour:
   - id: Normal
     portrait: {fileID: 21300000, guid: e991ba0f22d33fa4186886f9d710f434, type: 3}
   showInProfile: 1
+  cardStage: {fileID: 3811089182884736164, guid: 0662d5b8fa810574c921eb977b006312, type: 3}
   description: "Nora'ya mektup getiren ku\u015F. Mektubun nereden geldi\u011Fi bilinmiyor."
   cardOrder: 6
   cardTitle: Sessiz haberci

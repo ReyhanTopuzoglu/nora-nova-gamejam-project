@@ -49,6 +49,9 @@ namespace NoraVN
             SceneManager.SetActiveScene(home); yield return SceneManager.UnloadSceneAsync(scene);
         }
 
+        /// <summary>Hazır sahnenin içinden anı videosu oynatır, sonra aynı sahneye döner (Dilek Ağacı'ndaki kurdeleler).</summary>
+        public IEnumerator PlayMemory(VideoClip clip) { yield return fader.To(1); yield return PlayVideo(clip); yield return fader.To(0); }
+
         /// <summary>Videoyu karartmadan açar, sonuna kadar oynatır, karartarak kapatır. Açılamazsa hikâye takılmadan sürer.</summary>
         IEnumerator PlayVideo(VideoClip clip)
         {

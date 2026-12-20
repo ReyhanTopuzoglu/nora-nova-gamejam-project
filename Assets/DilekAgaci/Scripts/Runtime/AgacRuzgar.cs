@@ -15,9 +15,11 @@ namespace DilekAgaci
         public float Guc { get; private set; }
         static readonly int S = Shader.PropertyToID("_AgacSaat"), G = Shader.PropertyToID("_AgacGuc"), D = Shader.PropertyToID("_AgacDal");
 
-        public void Evaluate(float t)
+        public void Evaluate(float t) => Evaluate(t, t);
+        /// <summary>saat: salınımların zamanı. Ana kurdele bekletilirken de ilerler, esintinin gücü ise t'de kalır.</summary>
+        public void Evaluate(float t, float saat)
         {
-            Saat = t * hiz; Guc = guc.Evaluate(t) * genelGuc;
+            Saat = saat * hiz; Guc = guc.Evaluate(t) * genelGuc;
             Shader.SetGlobalFloat(S, Saat); Shader.SetGlobalFloat(G, Guc); Shader.SetGlobalFloat(D, dalMiktari);
         }
 

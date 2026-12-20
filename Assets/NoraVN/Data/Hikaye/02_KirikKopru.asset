@@ -88,6 +88,7 @@ MonoBehaviour:
       bo\u015Flu\u011Fa d\xF6k\xFClm\xFC\u015F. Kar\u015F\u0131 taraf sisin i\xE7inde."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: "Nora ne yaps\u0131n?"
   choices:
@@ -97,11 +98,5 @@ MonoBehaviour:
     - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
       amount: 1
     next: {fileID: 11400000, guid: 18e74e8aa3b80c34689b61ef35245715, type: 2}
-  - text: "Yerdeki y\u0131rt\u0131k sayfay\u0131 usulca d\xFCzeltsin."
-    decisionKey: kopru_karari
-    stats:
-    - stat: {fileID: 11400000, guid: ef085cf8b5c06474c9874dca9ed0693d, type: 2}
-      amount: 1
-    next: {fileID: 11400000, guid: 6ff552c0517ff134f9401ce1b4607b9a, type: 2}
   rewards: []
   next: {fileID: 11400000, guid: cdfaa6d2ff7ff7941aa20b360fa5ee5d, type: 2}

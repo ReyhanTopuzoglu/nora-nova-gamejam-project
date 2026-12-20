@@ -26,6 +26,13 @@ namespace Nora.YananEv
         public bool Yerde => kontrol.isGrounded;
         /// <summary>1 serbest, 0 durgun. Kiriş düşerken oyuncuyu hafifçe yavaşlatmak için kullanılır.</summary>
         public float HareketCarpani { get; set; } = 1f;
+        /// <summary>Açıkken klavye ve fare okunmaz; oyuncuyu sahne yürütür (nefes süresi dolunca evden çıkış).</summary>
+        public bool Kilitli { get; set; }
+        /// <summary>Kilitliyken kullanılan yürüme girdisi (x sağ, y ileri; -1..1).</summary>
+        public Vector2 OtomatikGirdi { get; set; }
+        /// <summary>Bakışı yönlendirir; o anki yumuşatmayla döner. Kilitliyken sahnenin kamerayı çevirmesi için.</summary>
+        public void BakisAyarla(float yon, float egim) { bakisHedef = new Vector2(yon, Mathf.Clamp(egim, -enFazlaDikey, enFazlaDikey)); }
+        public float Egim => bakis.y;
 
         Vector3 itme; float itmeSuresi, itmeZamani = 1f;
         /// <summary>Oyuncuyu verilen yöne kısa süre geriletir (kiriş koparken irkilip geri basma). Bakışa karışmaz, çarpışma geçerlidir.</summary>
@@ -57,6 +64,7 @@ namespace Nora.YananEv
         void Update()
         {
             var k = Keyboard.current; var f = Mouse.current;
+            if (Kilitli) { k = null; f = null; }
             if (k != null && k.escapeKey.wasPressedThisFrame) Kilitle(false);
             else if (imlecSerbest && f != null && f.leftButton.wasPressedThisFrame) Kilitle(true);
 
@@ -76,8 +84,9 @@ namespace Nora.YananEv
                 g.x = (k.dKey.isPressed ? 1f : 0f) - (k.aKey.isPressed ? 1f : 0f);
                 g.y = (k.wKey.isPressed ? 1f : 0f) - (k.sKey.isPressed ? 1f : 0f);
             }
+            if (Kilitli) g = OtomatikGirdi;
             g = Vector2.ClampMagnitude(g, 1f);
-            Kosuyor = k != null && k.shiftKey.isPressed && g.sqrMagnitude > 0.01f;
+            Kosuyor = !Kilitli && k != null && k.shiftKey.isPressed && g.sqrMagnitude > 0.01f;
             Vector3 hedef = (transform.right * g.x + transform.forward * g.y) * ((Kosuyor ? kosma : yurume) * HareketCarpani);
             yatay = Vector3.SmoothDamp(yatay, hedef, ref yatayTurev, ivme);
 

@@ -12,7 +12,7 @@ namespace NoraVN
     {
         [SerializeField] Button cardTemplate, close; [SerializeField] CanvasGroup window;
         [Header("Açılan kart")] [SerializeField] CanvasGroup detail; [SerializeField] RectTransform detailCard; [SerializeField] Button detailClose, detailCatcher;
-        [SerializeField] TMP_Text title, subtitle, description, quote; [SerializeField] Image figure, portrait; [SerializeField] GameObject portraitFrame;
+        [SerializeField] TMP_Text title, subtitle, description, quote; [SerializeField] Image figure, portrait; [SerializeField] GameObject portraitFrame; [SerializeField] RawImage stageImage;
         [SerializeField] float seconds = .28f;
         readonly Dictionary<CharacterDefinition, Button> buttons = new Dictionary<CharacterDefinition, Button>(); Coroutine moving; bool wired;
 
@@ -21,6 +21,8 @@ namespace NoraVN
         public bool Moving => moving != null;
         public Button CardButton(CharacterDefinition c) => buttons.TryGetValue(c, out var b) ? b : null;
         public int Count => buttons.Count;
+        /// <summary>Açık kartın hareketli sahnesi; hareketli kartı olmayan karakterde boş.</summary>
+        public CharacterCardStage Stage { get; private set; }
 
         void OnEnable()
         {
@@ -35,15 +37,18 @@ namespace NoraVN
             }
             Current = null; moving = null; detail.gameObject.SetActive(false); Run(Grow(window, (RectTransform)window.transform, (RectTransform)window.transform, true, null));
         }
-        void OnDisable() { moving = null; Current = null; }
+        void OnDisable() { moving = null; Current = null; DropStage(); }
+        void DropStage() { if (Stage) Destroy(Stage.gameObject); Stage = null; if (stageImage) { stageImage.texture = null; stageImage.enabled = false; } }
+        /// <summary>Sahne, oyunun kameralarının göremeyeceği uzak bir yerde kurulur ve yalnızca karta çizilir.</summary>
+        void RaiseStage(CharacterDefinition c) { DropStage(); if (!c.cardStage || !stageImage) return; Stage = Instantiate(c.cardStage, new Vector3(0, 5000, 0), Quaternion.identity); stageImage.color = new Color(1, 1, 1, 0); Stage.Open(stageImage); }
 
         public void Show(CharacterDefinition c)
         {
             if (Moving && Current) return; Current = c; title.Yaz(c.displayName); subtitle.Yaz(c.cardTitle); description.Yaz(c.cardText); quote.Yaz(c.quote);
-            var p = c.Pose(null); var s = p?.sprite; figure.gameObject.SetActive(s); figure.sprite = s; portraitFrame.SetActive(!s); portrait.sprite = c.Portrait(null);
-            detail.gameObject.SetActive(true); Run(Grow(detail, detailCard, From(c), true, null));
+            var p = c.Pose(null); var s = p?.sprite; figure.gameObject.SetActive(s && !(c.cardStage && stageImage)); figure.sprite = s; portraitFrame.SetActive(!s && !(c.cardStage && stageImage)); portrait.sprite = c.Portrait(null);
+            detail.gameObject.SetActive(true); RaiseStage(c); Run(Grow(detail, detailCard, From(c), true, null));
         }
-        public void HideCard() { if (!Current || Moving) return; Run(Grow(detail, detailCard, From(Current), false, () => { detail.gameObject.SetActive(false); Current = null; })); }
+        public void HideCard() { if (!Current || Moving) return; if (Stage) Stage.Pause(); Run(Grow(detail, detailCard, From(Current), false, () => { detail.gameObject.SetActive(false); Current = null; DropStage(); })); }
         public void Close() { if (Moving) return; Run(Grow(window, (RectTransform)window.transform, (RectTransform)window.transform, false, () => gameObject.SetActive(false))); }
         /// <summary>Esc: önce açık kart, sonra kart sayfası kapanır.</summary>
         public void Back() { if (Current) HideCard(); else Close(); }

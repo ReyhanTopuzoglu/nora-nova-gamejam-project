@@ -21,6 +21,9 @@ namespace DilekAgaci
         [Tooltip("Kurdele geçtikten sonra bekleme.")] public float bekleme = .2f;
         [HideInInspector] public float onizleme = 0f;
         public UnityEvent bitti;
+        [HideInInspector, Tooltip("Açıkken ana kurdele dalında bekler, ağaç esintide yaşamaya devam eder (oyunda kurdelelere tıklanırken).")] public bool beklet;
+        [Tooltip("Bekletilirse kurdelenin duracağı an; savrulmadan önce olmalı.")] public float beklemeAni = 2.6f;
+        float gecikme;
         [Header("Bağlantılar")]
         public AgacRuzgar ruzgar;
         public AgacKopukler kopukler;
@@ -34,7 +37,7 @@ namespace DilekAgaci
         public float Sure => (anaKurdele ? anaKurdele.Bitis : 10f) + (gecisOpakligi > 0 ? gecisSuresi - gecisOnce : 0) + bekleme;
 
         void Start() { if (Application.isPlaying && baslangictaOynat) Oynat(); }
-        public void Oynat() { Zaman = 0; Oynuyor = true; }
+        public void Oynat() { Zaman = gecikme = 0; Oynuyor = true; }
         public void Duraklat() => Oynuyor = false;
 
         void Update()
@@ -43,16 +46,18 @@ namespace DilekAgaci
             if (Oynuyor)
             {
                 bool once = Zaman < Sure; Zaman += Time.deltaTime * hiz;
+                if (beklet && Zaman > beklemeAni) { gecikme += Zaman - beklemeAni; Zaman = beklemeAni; }
                 if (once && Zaman >= Sure) { bitti?.Invoke(); if (dongu) Zaman = 0; }
             }
-            Evaluate(Zaman);
+            Evaluate(Zaman, Zaman + gecikme);
         }
 
-        public void Evaluate(float t)
+        public void Evaluate(float t) => Evaluate(t, t);
+        void Evaluate(float t, float saat)
         {
             if (!ruzgar) return;
-            ruzgar.Evaluate(t);
-            if (kamera) kamera.Evaluate(t);
+            ruzgar.Evaluate(t, saat);
+            if (kamera) kamera.Evaluate(saat);
             if (kopukler) kopukler.Evaluate(ruzgar);
             foreach (var k in kurdeleler) if (k) k.Evaluate(ruzgar);
             if (!anaKurdele) return;

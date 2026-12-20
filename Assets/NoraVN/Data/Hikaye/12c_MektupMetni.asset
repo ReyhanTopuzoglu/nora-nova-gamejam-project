@@ -28,8 +28,8 @@ MonoBehaviour:
   playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
-  - text: "\"Hat\u0131rlamak bazen ac\u0131t\u0131r. \xC7\xFCnk\xFC baz\u0131 \u015Feyler
-      ne kadar istersen iste geri gelmez.\""
+  - text: "Nora,\nNova art\u0131k yan\u0131nda olmayabilir. Ama birlikte ya\u015Fad\u0131\u011F\u0131n\u0131z
+      hi\xE7bir g\xFCzel an\u0131 kaybolmad\u0131."
     speaker: {fileID: 0}
     expression: 
     stage: []
@@ -38,10 +38,11 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
-    voice: {fileID: 8300000, guid: 2c036a6790fb38b4081aa4160bb8b6b1, type: 3}
-    pause: 0.8
-  - text: "\"Ama sevgi, birinin yan\u0131nda oldu\u011Fu zamanla s\u0131n\u0131rl\u0131
-      de\u011Fildir. Ya\u015Fanan hi\xE7bir g\xFCzel an bo\u015Fa gitmez.\""
+    voice: {fileID: 0}
+    pause: 0
+  - text: "Bir insan\u0131n hayat\u0131 sona erebilir, ama d\xFCnyaya b\u0131rakt\u0131\u011F\u0131
+      iyilik ya\u015Famaya devam eder. Gelecek bir bilinmezdir ve onu en iyi \u015Fekilde
+      de\u011Ferlendirmelisin."
     speaker: {fileID: 0}
     expression: 
     stage: []
@@ -50,7 +51,18 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
-    voice: {fileID: 8300000, guid: aaef8d00ec48dfe40a8d46cf9594e12a, type: 3}
+    voice: {fileID: 0}
+    pause: 0
+  - text: "Art\u0131k b\u0131rakabilirsin, Nora. Unutmak zorunda de\u011Filsin."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 0}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

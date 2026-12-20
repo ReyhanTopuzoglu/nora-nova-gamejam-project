@@ -15,7 +15,7 @@ yum = cv2.GaussianBlur(alt, (0, 0), 2)[..., None] / 255.; yum = np.maximum(yum, 
 m = cv2.max(ust, alt); al = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.5)
 save(np.dstack([q, al]), 'Cards', 'CARD_EvKoridor_Anahtarsiz.png'); print('yama', x0, y0, w, h)
 save(k.crop((int(76 * s), int(333 * s), int(180 * s), int(437 * s))).resize((256, 256), Image.LANCZOS), 'Cards', 'CARD_Anahtar.png')
-t = Image.open(G + 'tablo.png').convert('RGB'); t = t.crop((1, 1, t.width - 2, t.height - 1)); save(t.resize((t.width * 3, t.height * 3), Image.LANCZOS), 'Cards', 'CARD_Tablo.png'); print('tablo', t.size)
+# tablo artık tablo.py ile kurulur
 c = Image.fromarray(a).convert('RGBA'); r = Image.fromarray(np.dstack([q, al])); c.paste(r, (x0, y0), r); c.crop((20, 220, 320, 560)).resize((900, 1020)).convert('RGB').save('C:/Users/busra/AppData/Local/Temp/claude/s/685451826175/scratchpad/yama.png')
 
 # çatı katındaki saatin yakın görüntüsü: diyalog kutusu yerdeki saati örttüğü için kart olarak gösterilir

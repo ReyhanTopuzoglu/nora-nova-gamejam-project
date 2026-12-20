@@ -22,7 +22,7 @@ MonoBehaviour:
   ambience: {fileID: 0}
   ambienceVolume: 1
   cutsceneScene: NarAgaci
-  cutsceneMinSeconds: 10
+  cutsceneMinSeconds: 5.5
   cutsceneVoice: {fileID: 0}
   playedInScene: []
   memoryVideo: {fileID: 0}

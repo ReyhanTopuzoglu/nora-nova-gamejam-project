@@ -173,7 +173,7 @@ MonoBehaviour:
   - step: {fileID: 7020544374389624385}
     start: 8
   - step: {fileID: 7020544374389624384}
-    start: 10.6
+    start: 16.4
   idle:
   - {fileID: 7020544374389624383}
   sealTarget: {fileID: 7020544374389624382}
@@ -749,7 +749,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8045856393400045483, guid: 9124362844ca2c3428264d1480b35925, type: 3}
       propertyPath: m_fontSize
-      value: 3.2
+      value: 2.2
       objectReference: {fileID: 0}
     - target: {fileID: 8045856393400045483, guid: 9124362844ca2c3428264d1480b35925, type: 3}
       propertyPath: m_fontColor32.rgba

@@ -36,6 +36,7 @@ MonoBehaviour:
   - id: Uzgun
     portrait: {fileID: 21300000, guid: a7b645ce2a3d2c5408b75a291fb482c2, type: 3}
   showInProfile: 1
+  cardStage: {fileID: 6401791223274902919, guid: 0b6334c072491854b975b97d3d68601d, type: 3}
   description: "Kairos K\xF6pr\xFCs\xFC'nde ya\u015Fayan cin. Bu d\xFCnyaya ait olmayanlar\u0131
     hemen fark ediyor."
   cardOrder: 5

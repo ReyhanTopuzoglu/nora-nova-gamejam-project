@@ -71,6 +71,7 @@ MonoBehaviour:
     text: "Yosunlu ta\u015Fa tek bir s\xF6zc\xFCk kaz\u0131nm\u0131\u015F: LETHE."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Suda y\xFCzen fanus"
     area:
       serializedVersion: 2
@@ -82,6 +83,7 @@ MonoBehaviour:
       \u0130\xE7inde ne oldu\u011Fu buradan se\xE7ilmiyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: Kum saati
     area:
       serializedVersion: 2
@@ -92,6 +94,7 @@ MonoBehaviour:
     text: "Kumun yar\u0131s\u0131 a\u015Fa\u011F\u0131da, yar\u0131s\u0131 yukar\u0131da."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: Sandal
     area:
       serializedVersion: 2
@@ -102,6 +105,7 @@ MonoBehaviour:
     text: "K\u0131y\u0131ya ba\u011Flanm\u0131\u015F bo\u015F bir sandal."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

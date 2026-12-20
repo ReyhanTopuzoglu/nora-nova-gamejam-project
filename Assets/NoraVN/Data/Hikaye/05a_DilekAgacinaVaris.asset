@@ -107,6 +107,7 @@ MonoBehaviour:
       vurduk\xE7a beliriyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: Fenerler
     area:
       serializedVersion: 2
@@ -117,6 +118,7 @@ MonoBehaviour:
     text: "Yanlar\u0131nda kimse yok ama ikisi de yan\u0131yor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "\xDCst \xFCste kitaplar"
     area:
       serializedVersion: 2
@@ -127,6 +129,7 @@ MonoBehaviour:
     text: "A\u011Fac\u0131n k\xF6kleri kitaplar\u0131n aras\u0131na sar\u0131lm\u0131\u015F."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

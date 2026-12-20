@@ -1135,8 +1135,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NarAgaci.PomegranateDrop
   playOnStart: 1
-  fallDelay: 5
-  wobbleDuration: 2.6
+  fallDelay: 1.6
+  wobbleDuration: 1.6
   wobbleStartAngle: 0.8
   wobbleMaxAngle: 6.5
   wobbleFrequency: 1.1

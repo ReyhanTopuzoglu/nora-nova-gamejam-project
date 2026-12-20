@@ -15,7 +15,13 @@ namespace NoraVN
         public float Clock => clock;
         public int CallCount { get; private set; }
 
-        void Start() { Pose(); if (!FindFirstObjectByType<CutscenePlayer>()) Begin(); }
+        void Start() { Place(); Pose(); if (!FindFirstObjectByType<CutscenePlayer>()) Begin(); }
+        /// <summary>Kuş hikâyede iki kez gelir: ilkinde çeşmeye, sonunda kabullenmenin ardından Nora'nın bulunduğu yere. Arka plan düğümden alınır, su sesi yalnızca çeşmede duyulur.</summary>
+        void Place()
+        {
+            var story = FindFirstObjectByType<StoryManager>(); var bg = story && story.Node ? story.Node.background : null; if (!bg || !bg.sprite) return;
+            background.GetComponent<UnityEngine.UI.Image>().sprite = bg.sprite; if (bg.id != "Cesme") water.volume = 0;
+        }
         protected override void OnBegin() { running = true; water.Play(); }
         void Update()
         {

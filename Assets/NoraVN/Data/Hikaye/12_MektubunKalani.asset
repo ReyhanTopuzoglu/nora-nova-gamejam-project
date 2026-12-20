@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
   id: 12_MektubunKalani
   title: "Mektubun kalan\u0131"
-  authorNote: 
+  authorNote: "Nora kabullendikten hemen sonra ku\u015F yeniden u\xE7arak gelir ve
+    yar\u0131m mektubu tamamlamaya getirir."
   background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
   cast:
   - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -28,8 +29,8 @@ MonoBehaviour:
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1
-  cutsceneScene: 
-  cutsceneMinSeconds: 3
+  cutsceneScene: VN_KusMektup
+  cutsceneMinSeconds: 0
   cutsceneVoice: {fileID: 0}
   playedInScene: []
   memoryVideo: {fileID: 0}

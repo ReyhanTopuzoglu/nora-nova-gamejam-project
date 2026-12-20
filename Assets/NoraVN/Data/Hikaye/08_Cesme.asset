@@ -236,6 +236,7 @@ MonoBehaviour:
       kimse bilmiyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   - name: "Ta\u015F oymalar"
     area:
       serializedVersion: 2
@@ -247,6 +248,7 @@ MonoBehaviour:
       kalan\u0131n\u0131 tutuyor."
     sound: {fileID: 0}
     once: 0
+    hidden: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

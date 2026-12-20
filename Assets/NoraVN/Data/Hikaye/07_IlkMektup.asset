@@ -30,7 +30,7 @@ MonoBehaviour:
   ambienceVolume: 1
   cutsceneScene: LetterIntroduction
   cutsceneMinSeconds: 0
-  cutsceneVoice: {fileID: 8300000, guid: 5349c380f9522644db9662183b6b3629, type: 3}
+  cutsceneVoice: {fileID: 0}
   playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
