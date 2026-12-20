@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 0c_NarAnisi
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 0c_NarAnisi
+  title: "Nar a\u011Fac\u0131ndaki an\u0131"
+  authorNote: "Nora ile Nova'n\u0131n birlikte nar yedi\u011Fi an\u0131. \xD6nce
+    video oynar, sonra anlat\u0131m gelir."
+  background: {fileID: 11400000, guid: 0aaf7286e2c2e4d4eb0e6576781eb20a, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 32900000, guid: c1a9b2bff0e480d40800732edc03edf5, type: 3}
+  lines:
+  - text: "Nova nar\u0131 b\xFCy\xFCk bir heyecanla yiyordu. Taneler d\xF6rt bir
+      yana sa\xE7\u0131lm\u0131\u015Ft\u0131."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Nora g\xFCl\xFCmseyerek karde\u015Finin yana\u011F\u0131ndaki nar suyunu
+      sildi. Nova da ona avucundaki tanelerden uzatt\u0131."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Baz\u0131 an\u0131lar b\xFCy\xFCk olaylardan do\u011Fmaz. Birlikte yenilen
+      bir meyve, payla\u015F\u0131lan bir g\xFCl\xFCmseme, dal\u0131ndan d\xFC\u015Fen
+      bir nar..."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "\u0130nsan bazen en k\u0131ymetli an\u0131lar\u0131n\u0131 ya\u015Farken
+      onlar\u0131n ne kadar de\u011Ferli oldu\u011Funu bilmez."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 61662805db01bb04dbbe068653b0cae6, type: 2}

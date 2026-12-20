@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/NoraVN/Scenes/VN_AnaMenu.unity
+    guid: 97d1a4e2809164c4190d18892d60acc6
+  - enabled: 1
+    path: Assets/NoraVN/Scenes/VN_Yukleme.unity
+    guid: e2124a85f8233d247a1878a5a4fa0502
+  - enabled: 1
+    path: Assets/NoraVN/Scenes/VN_Oyun.unity
+    guid: f1fe17314d220fd448f6210335c8c220
+  - enabled: 1
+    path: Assets/NoraVN/Scenes/VN_Dusus.unity
+    guid: d55213fcdd90a7148a0f61635f33f47a
+  - enabled: 1
+    path: Assets/NoraVN/Scenes/VN_KusMektup.unity
+    guid: ccd17f50915f7e54aa0bf21b75b91eb3
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/PocketWatchPrototype.unity
+    guid: 9f012ebcd493d5049891a6da871a73f5
+  - enabled: 1
+    path: Assets/HospitalBird/Scenes/HospitalWindowBird.unity
+    guid: 04d6e35c0c98feb4fae1fff12be330a9
+  - enabled: 1
+    path: Assets/NovaCesme/Scenes/NovaCesmesi.unity
+    guid: 101f2a19b495f644ca345596a6cf8fd5
+  - enabled: 1
+    path: Assets/AniAgaci/Scenes/AniAgaci.unity
+    guid: 0f4a319440df14244bfd3478e5d91701
+  - enabled: 1
+    path: Assets/NarAgaci/Scenes/NarAgaci.unity
+    guid: c502951d6798e8a458a4e41fdbb99c4a
+  - enabled: 1
+    path: Assets/Fire/Scenes/HouseFire.unity
+    guid: fdf3a15a7c30c524ba584aab32802157
+  - enabled: 1
+    path: Assets/Letter/Scenes/LetterIntroduction.unity
+    guid: 71885e52a355c9d4592f9314f1cf1794
+  - enabled: 1
+    path: Assets/IkinciEvren/Scenes/IkinciEvrenTanitim.unity
+    guid: 84b956f617101c2478030b12a4426d40
+  - enabled: 1
+    path: Assets/DilekAgaci/Scenes/DilekAgaci.unity
+    guid: ed4b58c9c8cbe85499f908b718b005c9
+  - enabled: 1
+    path: Assets/Labirent/Scenes/LumiLabirent.unity
+    guid: 044e0492298711040808b801082c0ef1
+  - enabled: 1
+    path: Assets/Lethe/Scenes/LetheGolu.unity
+    guid: bd7ff89c85b628140a633f71e2c5277f
+  - enabled: 1
+    path: Assets/YananEv/Scenes/YananEv_BirinciKat.unity
+    guid: ff4077300720d604e8020fbf6fbd0c23
+  - enabled: 1
+    path: Assets/Mezarlik/Scenes/Mezarlik.unity
+    guid: 85f2f4a4e13fa014484617325f455248
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  m_UseUCBPForAssetBundles: 0

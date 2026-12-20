@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 11c_Agla
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 11c_Agla
+  title: "Nova'n\u0131n an\u0131s\u0131"
+  authorNote: "Se\xE7im: a\u011Flamaya ba\u015Fla."
+  background: {fileID: 11400000, guid: 1bd49df10a05c0445a7470ea1aca0ae0, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 8300000, guid: 16a59f4a449c227448ce17b5d379a15a, type: 3}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Nora dizlerinin \xFCzerine \xE7\xF6kt\xFC. G\xF6zya\u015Flar\u0131 alevlerin
+      \u0131\u015F\u0131\u011F\u0131n\u0131 bulan\u0131kla\u015Ft\u0131rd\u0131."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Nova h\xE2l\xE2 i\xE7eride..."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "A\u011Flamak yang\u0131n\u0131 s\xF6nd\xFCrmedi. Nora g\xF6zlerini silip
+      kap\u0131ya y\xFCr\xFCd\xFC."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 1
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: dde904a97f4299944a6c22c14a1377da, type: 2}

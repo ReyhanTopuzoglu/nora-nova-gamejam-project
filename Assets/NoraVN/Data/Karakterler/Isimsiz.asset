@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1e73bde66b74364ab00549d0945c80b, type: 3}
+  m_Name: Isimsiz
+  m_EditorClassIdentifier: NoraVN::NoraVN.CharacterDefinition
+  id: Isimsiz
+  displayName: Tempus
+  nameColor: {r: 0.93, g: 0.79, b: 0.56, a: 1}
+  placeholder: 0
+  defaultSlot: 3
+  stageHeight: 1090
+  stageBottom: -60
+  poses:
+  - id: On
+    sprite: {fileID: 21300000, guid: cb48693e8e55bfa4eaaf3c3f9a84e82b, type: 3}
+    scale: 1
+  - id: Yan
+    sprite: {fileID: 21300000, guid: 9665ce64849389f4a8922e59d3e7ee03, type: 3}
+    scale: 1
+  - id: Arka
+    sprite: {fileID: 21300000, guid: 720cf4d03b9b23a4db71195b3ea3e95c, type: 3}
+    scale: 1
+  expressions:
+  - id: Normal
+    portrait: {fileID: 21300000, guid: d92d29841a64cb44088566101187ca63, type: 3}
+  showInProfile: 1
+  description: "Fanuslar \xDClkesi'nin gizemli rehberi. Bu d\xFCnyan\u0131n kurallar\u0131n\u0131
+    biliyor."
+  traits: []

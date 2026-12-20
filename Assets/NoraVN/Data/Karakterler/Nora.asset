@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1e73bde66b74364ab00549d0945c80b, type: 3}
+  m_Name: Nora
+  m_EditorClassIdentifier: NoraVN::NoraVN.CharacterDefinition
+  id: Nora
+  displayName: Nora
+  nameColor: {r: 1, g: 0.78, b: 0.84, a: 1}
+  placeholder: 0
+  defaultSlot: 1
+  stageHeight: 900
+  stageBottom: -60
+  poses:
+  - id: On
+    sprite: {fileID: 21300000, guid: d67bd9a269e1bef46bae62d067875bc5, type: 3}
+    scale: 1
+  - id: Yan
+    sprite: {fileID: 21300000, guid: 81affa6c1447abb45a4ee15e122d814f, type: 3}
+    scale: 1
+  - id: Pelerin_On
+    sprite: {fileID: 21300000, guid: 328aa4e69f7bf9f4ab543d90835983ae, type: 3}
+    scale: 1
+  - id: Pelerin_Yan
+    sprite: {fileID: 21300000, guid: f3f34a5fb5a5f2d42a3a3551aabebef5, type: 3}
+    scale: 1
+  expressions:
+  - id: Normal
+    portrait: {fileID: 21300000, guid: fe474eeaf7703f34b8aea6d0cade5cda, type: 3}
+  - id: Mutlu
+    portrait: {fileID: 21300000, guid: 4ad5d267f5f33874a9fe3b5da8a084d0, type: 3}
+  - id: Uzgun
+    portrait: {fileID: 21300000, guid: 602581f1b1ddbe54f976343409b510de, type: 3}
+  - id: Saskin
+    portrait: {fileID: 21300000, guid: b9c639382a5513545afdd3a4f4079eb1, type: 3}
+  - id: Kizgin
+    portrait: {fileID: 21300000, guid: e63c07a3850f5c2418cc114cad4b7af1, type: 3}
+  - id: Endiseli
+    portrait: {fileID: 21300000, guid: 7fa028c4afcf2614b8e556ecfdbe4b25, type: 3}
+  showInProfile: 1
+  description: "K\xFC\xE7\xFCk bir k\xF6yde ya\u015Fayan merakl\u0131 bir k\u0131z.
+    Kar\u015F\u0131la\u015Ft\u0131\u011F\u0131 d\xFCnyay\u0131 oyuncuyla birlikte
+    ke\u015Ffediyor."
+  traits: []

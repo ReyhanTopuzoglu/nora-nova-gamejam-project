@@ -1,0 +1,1 @@
+{ "name": "NoraVN.Editor", "rootNamespace": "NoraVN.EditorTools", "references": ["NoraVN", "LetheGolu", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": true }

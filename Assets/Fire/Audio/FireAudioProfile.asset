@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb2280347a69c14499f6b85437a9bced, type: 3}
+  m_Name: FireAudioProfile
+  m_EditorClassIdentifier: Assembly-CSharp::Nora.Fire.Audio.FireAudioProfile
+  masterVolume: 1
+  groups:
+  - group: 0
+    volume: 0.9
+    maxVoices: 1
+    duckLevel: 0.7
+  - group: 1
+    volume: 0.45
+    maxVoices: 2
+    duckLevel: 0.6
+  - group: 2
+    volume: 0.8
+    maxVoices: 3
+    duckLevel: 1
+  - group: 3
+    volume: 0.75
+    maxVoices: 2
+    duckLevel: 1
+  loops:
+  - id: Fire_Bed
+    clip: {fileID: 8300000, guid: 16a59f4a449c227448ce17b5d379a15a, type: 3}
+    volume: 0.6
+    byIntensity: {x: 0.35, y: 1}
+  - id: Fire_Crackle
+    clip: {fileID: 8300000, guid: 514111d2ead95bc4aadd43a783bc9128, type: 3}
+    volume: 0.5
+    byIntensity: {x: 0.5, y: 1}
+  sounds:
+  - id: Fire_Pop
+    group: 1
+    clips:
+    - {fileID: 8300000, guid: ea801ba9ec4061140a9ec2f0c7bea89d, type: 3}
+    - {fileID: 8300000, guid: 84d9973899da6e44aa766a1e89da9176, type: 3}
+    - {fileID: 8300000, guid: 2e52304867d84b9459b9ea789f2e5903, type: 3}
+    - {fileID: 8300000, guid: 27736006bb5c3ba4a9601d046817f2d6, type: 3}
+    - {fileID: 8300000, guid: 268a4302fb2cfe146b84975b7ffe91af, type: 3}
+    - {fileID: 8300000, guid: 729fe4e714e150f4997d2325e083d4f2, type: 3}
+    volume: 0.8
+    volumeJitter: 0.25
+    pitch: {x: 0.88, y: 1.1}
+    panSpread: 0.5
+  - id: Fire_Snap
+    group: 1
+    clips:
+    - {fileID: 8300000, guid: 6ccd9921a07184642b84f276c43db669, type: 3}
+    - {fileID: 8300000, guid: 24fd4c8770be4da4a9a4ea904e7aaf11, type: 3}
+    - {fileID: 8300000, guid: ff7dc4d472776ae47b675037ad34436c, type: 3}
+    - {fileID: 8300000, guid: 548dc70d707ceef4189ddc206a6bdbfc, type: 3}
+    - {fileID: 8300000, guid: 3d78fe1ef164b0c44aac358513302639, type: 3}
+    - {fileID: 8300000, guid: de4ebd44eb77767429c20919993a9c20, type: 3}
+    volume: 0.6
+    volumeJitter: 0.25
+    pitch: {x: 0.9, y: 1.12}
+    panSpread: 0.6
+  - id: Beam_Crack
+    group: 2
+    clips:
+    - {fileID: 8300000, guid: f8e8a94e54819214586e97e98a7db7f6, type: 3}
+    - {fileID: 8300000, guid: 8d600f6c537e13741a2516ff092f0cc0, type: 3}
+    - {fileID: 8300000, guid: 071032208796a0b4aaed27f04773ccca, type: 3}
+    volume: 0.75
+    volumeJitter: 0.05
+    pitch: {x: 0.97, y: 1.03}
+    panSpread: 0
+  - id: Beam_Fall
+    group: 2
+    clips:
+    - {fileID: 8300000, guid: a9ce0c21d9903494497654ec6058e2d6, type: 3}
+    - {fileID: 8300000, guid: 9f0944cbbcf70d84599c692f5f5ff70b, type: 3}
+    - {fileID: 8300000, guid: 7589c65efded0664e8113da49a7c06eb, type: 3}
+    volume: 0.9
+    volumeJitter: 0.05
+    pitch: {x: 0.97, y: 1.03}
+    panSpread: 0
+  - id: Beam_Debris
+    group: 2
+    clips:
+    - {fileID: 8300000, guid: adc4252955d4d2c48a41761483699d76, type: 3}
+    - {fileID: 8300000, guid: 8ecabe42ac3656d4da085bfc064212c7, type: 3}
+    - {fileID: 8300000, guid: 2567dd4a4d66fca4fbf60b6eb3b5f9e5, type: 3}
+    volume: 0.4
+    volumeJitter: 0.1
+    pitch: {x: 0.95, y: 1.05}
+    panSpread: 0.1
+  - id: Glass_Break
+    group: 3
+    clips:
+    - {fileID: 8300000, guid: 4274e00a8eeadd541a1ade420a9badbe, type: 3}
+    - {fileID: 8300000, guid: bd8018d542cb75f49ab4cd607fb8e2a9, type: 3}
+    volume: 0.7
+    volumeJitter: 0
+    pitch: {x: 1, y: 1}
+    panSpread: 0

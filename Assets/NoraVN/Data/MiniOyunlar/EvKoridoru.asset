@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95f57d3787d09947baa42805af94ee4, type: 3}
+  m_Name: EvKoridoru
+  m_EditorClassIdentifier: NoraVN::NoraVN.MinigameDefinition
+  id: EvKoridoru
+  title: Evin Koridoru
+  instructions: "\xC7evreyi incele, anahtar\u0131 bul ve kap\u0131y\u0131 a\xE7."
+  prefab: {fileID: 6241760627084376835, guid: 525d0eec6d4cbfb4990cbe70c045d5bb, type: 3}
+  settings: {fileID: 11400000, guid: 63812dbaab20dd24e96171a986e0436b, type: 2}
+  rewards: []
+  placeholder: 1

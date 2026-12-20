@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 09c_CepSaati
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 09c_CepSaati
+  title: Cep saati
+  authorNote: "Cep saati sahnesi, hemen ard\u0131ndan 08:59 mini oyunu."
+  background: {fileID: 11400000, guid: 71638dfa11d3d014da304d1d5815676e, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: PocketWatchPrototype
+  cutsceneMinSeconds: 0
+  memoryVideo: {fileID: 0}
+  lines: []
+  inspectSpots: []
+  minigame: {fileID: 11400000, guid: 3c9d3e73b3ac9b545ae5473638e4e533, type: 2}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 77445c995bb3cd44dada445bd9ae169b, type: 2}

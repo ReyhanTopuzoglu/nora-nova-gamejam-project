@@ -1,0 +1,303 @@
+{
+ "ppu": 200,
+ "envelopeW": 1440,
+ "envelopeH": 870,
+ "parchmentW": 1536,
+ "parchmentH": 1024,
+ "parchmentCuts": [
+  0,
+  336,
+  671,
+  1007
+ ],
+ "sprites": [
+  {
+   "name": "Env_Pocket",
+   "w": 1440,
+   "h": 870,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Env_Interior",
+   "w": 1440,
+   "h": 870,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Env_FlapFront",
+   "w": 1440,
+   "h": 870,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Env_FlapShadow",
+   "w": 1440,
+   "h": 930,
+   "pivotX": 0.5,
+   "pivotY": 0.532258064516129,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Env_FlapBack",
+   "w": 1440,
+   "h": 870,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Env_Shadow",
+   "w": 1600,
+   "h": 1030,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Env_Decor",
+   "w": 1440,
+   "h": 1040,
+   "pivotX": 0.5,
+   "pivotY": 0.5817307692307692,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "BG_Velvet",
+   "w": 1920,
+   "h": 1080,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Seal_Cracks",
+   "w": 380,
+   "h": 363,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -35.0,
+   "offsetY": 43.5
+  },
+  {
+   "name": "Seal_Whole",
+   "w": 380,
+   "h": 363,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -35.0,
+   "offsetY": 43.5
+  },
+  {
+   "name": "Seal_Shard_00",
+   "w": 119,
+   "h": 118,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -45.5,
+   "offsetY": 14.0
+  },
+  {
+   "name": "Seal_Shard_01",
+   "w": 133,
+   "h": 83,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 75.5,
+   "offsetY": 28.5
+  },
+  {
+   "name": "Seal_Shard_02",
+   "w": 99,
+   "h": 164,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 35.5,
+   "offsetY": 128.0
+  },
+  {
+   "name": "Seal_Shard_03",
+   "w": 120,
+   "h": 151,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -34.0,
+   "offsetY": 142.5
+  },
+  {
+   "name": "Seal_Shard_04",
+   "w": 128,
+   "h": 120,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -143.0,
+   "offsetY": 99.0
+  },
+  {
+   "name": "Seal_Shard_05",
+   "w": 116,
+   "h": 135,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -126.0,
+   "offsetY": -25.5
+  },
+  {
+   "name": "Seal_Shard_06",
+   "w": 135,
+   "h": 87,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -69.5,
+   "offsetY": -75.5
+  },
+  {
+   "name": "Seal_Shard_07",
+   "w": 103,
+   "h": 105,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 37.5,
+   "offsetY": -51.5
+  },
+  {
+   "name": "Seal_Shard_08",
+   "w": 117,
+   "h": 150,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 91.5,
+   "offsetY": 132.0
+  },
+  {
+   "name": "Seal_Shard_09",
+   "w": 162,
+   "h": 96,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -90.0,
+   "offsetY": 172.0
+  },
+  {
+   "name": "Seal_Shard_10",
+   "w": 78,
+   "h": 132,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -171.0,
+   "offsetY": 30.0
+  },
+  {
+   "name": "Seal_Shard_11",
+   "w": 105,
+   "h": 53,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": -34.5,
+   "offsetY": -105.5
+  },
+  {
+   "name": "Seal_Shard_12",
+   "w": 62,
+   "h": 83,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 110.0,
+   "offsetY": -29.5
+  },
+  {
+   "name": "FX_SoftGlow",
+   "w": 256,
+   "h": 256,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "Parchment_Top_Front",
+   "w": 1536,
+   "h": 336,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": -344.0
+  },
+  {
+   "name": "Parchment_Top_Back",
+   "w": 1536,
+   "h": 336,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": -344.0
+  },
+  {
+   "name": "Parchment_Middle_Front",
+   "w": 1536,
+   "h": 335,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": -8.5
+  },
+  {
+   "name": "Parchment_Middle_Back",
+   "w": 1536,
+   "h": 335,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": -8.5
+  },
+  {
+   "name": "Parchment_Bottom_Front",
+   "w": 1536,
+   "h": 336,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 327.0
+  },
+  {
+   "name": "Parchment_Bottom_Back",
+   "w": 1536,
+   "h": 336,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 327.0
+  },
+  {
+   "name": "Parchment_Shadow",
+   "w": 1656,
+   "h": 1144,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  {
+   "name": "FX_White",
+   "w": 8,
+   "h": 8,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "offsetX": 0,
+   "offsetY": 0
+  }
+ ]
+}

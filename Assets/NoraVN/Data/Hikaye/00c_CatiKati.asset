@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 00c_CatiKati
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 00c_CatiKati
+  title: "\xC7at\u0131 kat\u0131"
+  authorNote: "Yerdeki saat g\xF6r\xFCl\xFCr ve al\u0131n\u0131r, ard\u0131ndan d\xFC\u015F\xFC\u015F
+    sahnesi gelir."
+  background: {fileID: 11400000, guid: 14704d84e517b6c47ac3d17fb695638e, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Merdivenin sonunda \xE7at\u0131 kat\u0131 vard\u0131. Perde r\xFCzg\xE2rla
+      k\u0131p\u0131rd\u0131yor, tahtalar\u0131n aras\u0131nda bir \u015Fey parl\u0131yordu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots:
+  - name: Cep saati
+    area:
+      serializedVersion: 2
+      x: 790
+      y: 800
+      width: 340
+      height: 280
+    text: "Kapa\u011F\u0131 a\xE7\u0131k, zinciri yere uzanm\u0131\u015F. Akreple
+      yelkovan hi\xE7 k\u0131p\u0131rdam\u0131yor."
+    sound: {fileID: 0}
+  - name: "\xC7atlak tahtalar"
+    area:
+      serializedVersion: 2
+      x: 1150
+      y: 880
+      width: 420
+      height: 180
+    text: "Tahtalar\u0131n birka\xE7\u0131 \xE7atlam\u0131\u015F. \xDCzerine basmak
+      pek g\xFCvenli g\xF6r\xFCnm\xFCyor."
+    sound: {fileID: 0}
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: a7a14a43e394ed4429d0607273cf015f, type: 2}

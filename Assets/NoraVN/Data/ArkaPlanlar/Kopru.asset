@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b30244352cf8da469a6597e4e759712, type: 3}
+  m_Name: Kopru
+  m_EditorClassIdentifier: NoraVN::NoraVN.BackgroundDefinition
+  id: Kopru
+  title: "Kairos K\xF6pr\xFCs\xFC"
+  sprite: {fileID: 21300000, guid: f063274cd6e72194b84fd7517d94f735, type: 3}
+  placeholder: 0
+  paintedCharacters:
+  - {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+  note: "G\xF6rselin i\xE7inde Nora s\u0131rt\u0131 d\xF6n\xFCk \xE7izili. Karaktersiz
+    s\xFCr\xFCm gelince yaln\u0131zca 'sprite' alan\u0131n\u0131 de\u011Fi\u015Ftir."

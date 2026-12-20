@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f82d77167207d64a9b832b13a1a3183, type: 3}
+  m_Name: LetterAudioProfile
+  m_EditorClassIdentifier: Assembly-CSharp::Nora.Letter.Audio.LetterAudioProfile
+  masterVolume: 1
+  groups:
+  - group: 0
+    volume: 0.9
+    maxVoices: 6
+    duckLevel: 1
+    duckedBy: 
+  - group: 1
+    volume: 0.7
+    maxVoices: 3
+    duckLevel: 1
+    duckedBy: 
+  - group: 2
+    volume: 0.6
+    maxVoices: 2
+    duckLevel: 1
+    duckedBy: 
+  - group: 3
+    volume: 0.3
+    maxVoices: 3
+    duckLevel: 0.6
+    duckedBy: 0200000000000000
+  sounds:
+  - id: Seal_Crackle
+    group: 0
+    clips:
+    - {fileID: 8300000, guid: 7091ac1fef5836f45b5250ad8d6334cd, type: 3}
+    volume: 0.8
+    volumeJitter: 0.05
+    pitch: {x: 1, y: 1}
+    panSpread: 0
+    cooldown: 0.2
+    softenOthersTo: 1
+  - id: Seal_Snap
+    group: 0
+    clips:
+    - {fileID: 8300000, guid: 637d10d28fe55ac4d85dd89d7dbbadf4, type: 3}
+    volume: 1
+    volumeJitter: 0.05
+    pitch: {x: 0.98, y: 1.02}
+    panSpread: 0
+    cooldown: 0.2
+    softenOthersTo: 1
+  - id: Seal_Debris
+    group: 0
+    clips:
+    - {fileID: 8300000, guid: ce19204881255b541b9876be32c63a20, type: 3}
+    - {fileID: 8300000, guid: a1ddba79e5bbb5e44bc21452d24d0db8, type: 3}
+    - {fileID: 8300000, guid: 0917bb432a659444690aee8c69626b05, type: 3}
+    - {fileID: 8300000, guid: 039a8e411b2e7494fa45e6679ee72d8a, type: 3}
+    volume: 0.5
+    volumeJitter: 0.25
+    pitch: {x: 0.9, y: 1.1}
+    panSpread: 0.3
+    cooldown: 0.04
+    softenOthersTo: 1
+  - id: Seal_Magic
+    group: 0
+    clips:
+    - {fileID: 8300000, guid: f73dfaebc23b662469ed7d51bc62c1c1, type: 3}
+    volume: 0.55
+    volumeJitter: 0.05
+    pitch: {x: 1, y: 1}
+    panSpread: 0
+    cooldown: 0.5
+    softenOthersTo: 1
+  - id: Paper_Flap
+    group: 1
+    clips:
+    - {fileID: 8300000, guid: f926d467219211c479479ab981f090e1, type: 3}
+    volume: 0.5
+    volumeJitter: 0.05
+    pitch: {x: 0.98, y: 1.02}
+    panSpread: 0
+    cooldown: 0.3
+    softenOthersTo: 1
+  - id: Paper_Slide
+    group: 1
+    clips:
+    - {fileID: 8300000, guid: 41b4c13576007c24d8dbc6deabffa357, type: 3}
+    volume: 0.8
+    volumeJitter: 0.05
+    pitch: {x: 1, y: 1}
+    panSpread: 0
+    cooldown: 0.3
+    softenOthersTo: 1
+  - id: Paper_Unfold_Top
+    group: 1
+    clips:
+    - {fileID: 8300000, guid: 407dc5da653dabf45b7157392faa5648, type: 3}
+    volume: 0.85
+    volumeJitter: 0.05
+    pitch: {x: 0.99, y: 1.01}
+    panSpread: 0.1
+    cooldown: 0.3
+    softenOthersTo: 0.35
+  - id: Paper_Unfold_Bottom
+    group: 1
+    clips:
+    - {fileID: 8300000, guid: bef839facb2cf894797c6be5452f0d81, type: 3}
+    volume: 0.85
+    volumeJitter: 0.05
+    pitch: {x: 0.96, y: 0.99}
+    panSpread: 0.1
+    cooldown: 0.3
+    softenOthersTo: 0.5
+  - id: Pen_Stroke
+    group: 2
+    clips:
+    - {fileID: 8300000, guid: 35e9b6bd83558b84ba977eae035154b7, type: 3}
+    - {fileID: 8300000, guid: aa2b0145c3bc3a34cb3e77f731287aef, type: 3}
+    - {fileID: 8300000, guid: 0970bbc52cca4e1488107f53603bf468, type: 3}
+    - {fileID: 8300000, guid: 2e9100967f1d41e4db9324a85bf3fbfd, type: 3}
+    - {fileID: 8300000, guid: 4148e820b265a4e46ac3c4dd658df595, type: 3}
+    - {fileID: 8300000, guid: 52bae5b7b9407d646abec5dde376167e, type: 3}
+    - {fileID: 8300000, guid: 3e371d7750169d140877015edee892d1, type: 3}
+    - {fileID: 8300000, guid: a0a49a1609bfc4d4fb5013a7e25a8f9d, type: 3}
+    volume: 0.9
+    volumeJitter: 0.15
+    pitch: {x: 0.94, y: 1.06}
+    panSpread: 0.08
+    cooldown: 0.05
+    softenOthersTo: 1
+  - id: Pen_Tap
+    group: 2
+    clips:
+    - {fileID: 8300000, guid: 02137811178b78e4d917a518d5206f0e, type: 3}
+    - {fileID: 8300000, guid: 031dbb2976b34f348bf5e3e32fb68340, type: 3}
+    volume: 0.6
+    volumeJitter: 0.1
+    pitch: {x: 0.95, y: 1.05}
+    panSpread: 0
+    cooldown: 0.1
+    softenOthersTo: 1
+  - id: Pixel_Chime
+    group: 3
+    clips:
+    - {fileID: 8300000, guid: 92304f6e35a50fa498cbb0f06041e7f9, type: 3}
+    - {fileID: 8300000, guid: a2da2425ba131d1468bf4c1114506cb7, type: 3}
+    - {fileID: 8300000, guid: 5faa34e95f1c01d4e96c0f9509466843, type: 3}
+    - {fileID: 8300000, guid: 36b97a14131e2c0449eddf21469ab541, type: 3}
+    - {fileID: 8300000, guid: b018f4f041065a04f85a1afd0b1b2cb4, type: 3}
+    - {fileID: 8300000, guid: ca4a4a57a57b5dd42903f6fea0f92f6e, type: 3}
+    volume: 0.55
+    volumeJitter: 0.2
+    pitch: {x: 1, y: 1}
+    panSpread: 0.45
+    cooldown: 0.3
+    softenOthersTo: 1
+  - id: Pixel_Drift
+    group: 3
+    clips:
+    - {fileID: 8300000, guid: bf0197da9a9695a4893672bcf3ebe911, type: 3}
+    - {fileID: 8300000, guid: 243d350c8aeb93c41addaf65406cc369, type: 3}
+    - {fileID: 8300000, guid: 43152f3ea75576a4d87f388d53f2f39d, type: 3}
+    volume: 0.6
+    volumeJitter: 0.1
+    pitch: {x: 0.97, y: 1.03}
+    panSpread: 0.3
+    cooldown: 2
+    softenOthersTo: 1
+  - id: Pixel_Swell
+    group: 3
+    clips:
+    - {fileID: 8300000, guid: 149cca434046f1e4aa31256af222a392, type: 3}
+    volume: 0.7
+    volumeJitter: 0
+    pitch: {x: 1, y: 1}
+    panSpread: 0
+    cooldown: 1
+    softenOthersTo: 1

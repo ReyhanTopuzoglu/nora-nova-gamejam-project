@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 02_KirikKopru
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 02_KirikKopru
+  title: "Kairos K\xF6pr\xFCs\xFC"
+  authorNote: "K\xF6pr\xFC g\xF6rselinde Nora \xE7izili, bu y\xFCzden karakter katman\u0131na
+    Nora eklenmez. Karaktersiz k\xF6pr\xFC gelirse Nora eklenebilir."
+  background: {fileID: 11400000, guid: 27f99552713d4ef46b658cc8652e08b9, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Nora, Kairos K\xF6pr\xFCs\xFC'ne ula\u015Ft\u0131. B\xFCy\xFCk ve \xE7ok
+      eski bir k\xF6pr\xFCyd\xFC. Bir yerden sonra ta\u015Flar bitiyor, yol bo\u015Flukta
+      kal\u0131yordu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Buradan kar\u015F\u0131ya ge\xE7emem."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Endiseli
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "K\xF6pr\xFCn\xFCn yar\u0131s\u0131 yok ki..."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Saskin
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bu k\xF6pr\xFCler yaln\u0131zca iki k\u0131y\u0131y\u0131 birbirine ba\u011Flamaz.
+      Bazen ge\xE7mi\u015Ften gelece\u011Fe ge\xE7menin de tek yoludur. Ancak baz\u0131
+      ge\xE7i\u015Fler, insan haz\u0131r olmadan tamamlanamaz."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots:
+  - name: "K\xF6pr\xFC"
+    area:
+      serializedVersion: 2
+      x: 780
+      y: 260
+      width: 460
+      height: 420
+    text: "Ta\u015Flar\u0131n aras\u0131 a\xE7\u0131lm\u0131\u015F, kenarlar\u0131
+      bo\u015Flu\u011Fa d\xF6k\xFClm\xFC\u015F. Kar\u015F\u0131 taraf sisin i\xE7inde."
+    sound: {fileID: 0}
+  minigame: {fileID: 0}
+  choicePrompt: "Nora ne yaps\u0131n?"
+  choices:
+  - text: "K\xF6pr\xFCn\xFCn kenar\u0131na yakla\u015Fs\u0131n."
+    decisionKey: kopru_karari
+    stats:
+    - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
+      amount: 1
+    next: {fileID: 0}
+  - text: "Yerdeki y\u0131rt\u0131k sayfay\u0131 usulca d\xFCzeltsin."
+    decisionKey: kopru_karari
+    stats:
+    - stat: {fileID: 11400000, guid: ef085cf8b5c06474c9874dca9ed0693d, type: 2}
+      amount: 1
+    next: {fileID: 0}
+  rewards: []
+  next: {fileID: 11400000, guid: cdfaa6d2ff7ff7941aa20b360fa5ee5d, type: 2}

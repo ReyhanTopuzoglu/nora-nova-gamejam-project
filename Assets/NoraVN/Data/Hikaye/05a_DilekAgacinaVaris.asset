@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 05a_DilekAgacinaVaris
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 05a_DilekAgacinaVaris
+  title: "Dilek A\u011Fac\u0131"
+  authorNote: "A\u011Fac\u0131n tan\u0131t\u0131m\u0131. Nora kurdeleye dokununca
+    haz\u0131r sahne ve an\u0131 videosu (05_DilekAgaci) ba\u015Flar."
+  background: {fileID: 11400000, guid: af9b507c3f58db44f9e96520e6c612de, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Nora, dallar\u0131ndan kurdeleler sarkan b\xFCy\xFCk bir a\u011Fac\u0131n
+      \xF6n\xFCnde durdu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Ne \xE7ok kurdele var!"
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Mutlu
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bu a\u011Fac\u0131n dallar\u0131ndaki her kurdele, bir zamanlar birinin
+      kalbinden ge\xE7en bir dile\u011Fi ta\u015F\u0131yor. Baz\u0131lar\u0131 ger\xE7ekle\u015Fmi\u015F,
+      baz\u0131lar\u0131 yar\u0131m kalm\u0131\u015F, baz\u0131lar\u0131ysa dile\u011Fi
+      dileyen ki\u015Fi taraf\u0131ndan bile unutulmu\u015F."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Yine de kurdeleler burada duruyor. \xC7\xFCnk\xFC unutulan bir dilek bile
+      bir zamanlar ger\xE7ekten istenmi\u015Ftir."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Nora elini uzatt\u0131 ve kurdelelerden birine dokundu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots:
+  - name: Kurdele
+    area:
+      serializedVersion: 2
+      x: 730
+      y: 330
+      width: 130
+      height: 270
+    text: "Kuma\u015F\u0131 incecik. \xDCzerindeki i\u015Flemeler \u0131\u015F\u0131k
+      vurduk\xE7a beliriyor."
+    sound: {fileID: 0}
+  - name: Fenerler
+    area:
+      serializedVersion: 2
+      x: 600
+      y: 600
+      width: 140
+      height: 260
+    text: "Yanlar\u0131nda kimse yok ama ikisi de yan\u0131yor."
+    sound: {fileID: 0}
+  - name: "\xDCst \xFCste kitaplar"
+    area:
+      serializedVersion: 2
+      x: 700
+      y: 870
+      width: 230
+      height: 150
+    text: "A\u011Fac\u0131n k\xF6kleri kitaplar\u0131n aras\u0131na sar\u0131lm\u0131\u015F."
+    sound: {fileID: 0}
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: e1a553bdae8b31343adb624f0f8cfce1, type: 2}

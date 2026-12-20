@@ -1,0 +1,289 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 09_FanuslarinUlkesi
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 09_FanuslarinUlkesi
+  title: "Fanuslar \xDClkesi"
+  authorNote: "Tempus ile burada kar\u015F\u0131la\u015F\u0131l\u0131r. B\xFCy\xFCte\xE7
+    a\xE7\u0131kken imle\xE7 bir fanusa yakla\u015Ft\u0131k\xE7a sesi y\xFCkselir."
+  background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Fanuslar \xDClkesi'ne ho\u015F geldin. Burada kaybolmu\u015F an\u0131lar,
+      unutulmu\u015F zamanlar ve geride b\u0131rak\u0131lm\u0131\u015F hik\xE2yeler
+      saklan\u0131r."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: 47fec5d778327b641a52755f8eb3509c, type: 3}
+    pause: 0
+  - text: "Her fanus bir zamanlar ya\u015Fanm\u0131\u015F bir \u015Feyin izini ta\u015F\u0131r.
+      Kimi bir \xE7ocu\u011Fun oyunca\u011F\u0131n\u0131, kimi yar\u0131m kalm\u0131\u015F
+      bir mektubu, kimi de y\u0131llard\u0131r hat\u0131rlanmayan bir g\xFCn\xFC
+      saklar."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: fb90b2534ca9b6243b4883bcb150bfb6, type: 3}
+    pause: 0
+  - text: "Burada hi\xE7bir an\u0131 b\xFCt\xFCn\xFCyle yok olmaz. Yaln\u0131zca
+      onu hat\u0131rlayan kalmayabilir."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: 5fd3cc90bb9d8b541a12649477fe046b, type: 3}
+    pause: 0
+  - text: Sen kimsin?
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Saskin
+    stage:
+    - character: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+      hide: 0
+      slot: 3
+      pose: Yan
+      offset: {x: 0, y: 0}
+      scale: 1
+      flip: 0
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 1
+  - text: "Ben Tempus. Buras\u0131 da Fanuslar \xDClkesi."
+    speaker: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Buradan \xE7\u0131kmak istiyorum. Eve d\xF6nmem gerekiyor."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Endiseli
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Burada \xE7ok vakit kaybettin Nora. Kal\u0131p daha fazla zaman harcamak
+      istiyorsan bana bir an\u0131n\u0131 satmal\u0131s\u0131n."
+    speaker: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "An\u0131m\u0131 m\u0131?"
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Saskin
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: 1a2f66bc2aeb3a64f8616b4b5063877c, type: 3}
+    pause: 0
+  - text: "Elbette k\xFC\xE7\xFCk han\u0131m. Zaman hi\xE7bir kar\u015F\u0131l\u0131k
+      olmadan verilmez."
+    speaker: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Ben an\u0131lar\u0131m\u0131 satmak istemiyorum."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Kizgin
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bazen insan geride b\u0131rakt\u0131\u011F\u0131 \u015Feyin ne kadar de\u011Ferli
+      oldu\u011Funu ancak yoluna devam etti\u011Finde anlar. Yolun a\xE7\u0131k olsun."
+    speaker: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: 47fec5d778327b641a52755f8eb3509c, type: 3}
+    pause: 0
+  inspectSpots:
+  - name: Oyuncak fanusu
+    area:
+      serializedVersion: 2
+      x: 80
+      y: 170
+      width: 345
+      height: 380
+    text: "Bir sallanan at ve bez bir tav\u015Fan. Cam \u0131l\u0131k, i\xE7eriden
+      hafif bir ezgi geliyor."
+    sound: {fileID: 8300000, guid: 57d504fae1bdc3a46832525875719023, type: 3}
+    once: 0
+  - name: Mektup fanusu
+    area:
+      serializedVersion: 2
+      x: 430
+      y: 350
+      width: 205
+      height: 260
+    text: "Kurdeleyle ba\u011Flanm\u0131\u015F mektuplar. Cam\u0131n ard\u0131ndan
+      g\xF6r\xFClebiliyor ama okunam\u0131yor."
+    sound: {fileID: 8300000, guid: a83f7c87b2d147d478f79aa90e76f86b, type: 3}
+    once: 0
+  - name: Gemi fanusu
+    area:
+      serializedVersion: 2
+      x: 920
+      y: 800
+      width: 115
+      height: 115
+    text: "K\xE2\u011F\u0131ttan k\xFC\xE7\xFCk bir gemi. Yakla\u015F\u0131nca dalga
+      sesi duyuluyor."
+    sound: {fileID: 8300000, guid: f9e51f2ea91322744812ba357e4fb9c2, type: 3}
+    once: 0
+  - name: "Bah\xE7e fanusu"
+    area:
+      serializedVersion: 2
+      x: 1690
+      y: 100
+      width: 150
+      height: 210
+    text: "\u0130\xE7inde k\xFC\xE7\xFCc\xFCk bir bah\xE7e var. Dallar hi\xE7 r\xFCzg\xE2r
+      yokken k\u0131p\u0131rd\u0131yor."
+    sound: {fileID: 8300000, guid: 1a0236af27a3ca14b94a1b595c98a893, type: 3}
+    once: 0
+  - name: Saat fanusu
+    area:
+      serializedVersion: 2
+      x: 80
+      y: 570
+      width: 330
+      height: 330
+    text: "Kapa\u011F\u0131 a\xE7\u0131k bir cep saati. Cam\u0131n i\xE7inde h\xE2l\xE2
+      i\u015Fliyor."
+    sound: {fileID: 8300000, guid: 787299338865b9d438f78f1c9db61911, type: 3}
+    once: 0
+  - name: "Ayakkab\u0131 fanusu"
+    area:
+      serializedVersion: 2
+      x: 430
+      y: 680
+      width: 210
+      height: 210
+    text: "Ba\u011Fc\u0131klar\u0131 ba\u011Fl\u0131 k\xFC\xE7\xFCk bir \xE7ift ayakkab\u0131.
+      \u0130ki bebe\u011Fin g\xFCl\xFC\u015F\xFC birbirine kar\u0131\u015F\u0131yor.
+      Kaybolmu\u015F bir bebeklik an\u0131s\u0131."
+    sound: {fileID: 8300000, guid: 6e1c27381e4228e4f87e594bc76aae6b, type: 3}
+    once: 0
+  - name: "G\xF6lge fanusu"
+    area:
+      serializedVersion: 2
+      x: 1660
+      y: 390
+      width: 215
+      height: 220
+    text: "A\u011Fac\u0131n alt\u0131nda yan yana oturan iki \xE7ocuk. Y\xFCzleri
+      se\xE7ilmiyor ama tatl\u0131 kahkahalar\u0131 duyuluyor."
+    sound: {fileID: 8300000, guid: 1c51f932c2d037a48aacd35681ed99b6, type: 3}
+    once: 0
+  - name: "I\u015F\u0131kl\u0131 a\u011Fa\xE7"
+    area:
+      serializedVersion: 2
+      x: 1060
+      y: 160
+      width: 350
+      height: 380
+    text: "En b\xFCy\xFCk fanus bu. Dallar\u0131 \u0131\u015F\u0131ktan yap\u0131lm\u0131\u015F
+      gibi. \u0130\xE7inde bir kutlama hi\xE7 bitmemi\u015F: alk\u0131\u015Flar,
+      havai fi\u015Fekler..."
+    sound: {fileID: 8300000, guid: c66055744349ed842be89471dddb41ac, type: 3}
+    once: 0
+  - name: Pencere fanusu
+    area:
+      serializedVersion: 2
+      x: 1400
+      y: 735
+      width: 160
+      height: 190
+    text: "Cams\u0131z pencereler. K\u0131r\u0131ld\u0131klar\u0131 an h\xE2l\xE2
+      burada sakl\u0131."
+    sound: {fileID: 8300000, guid: 1a2f66bc2aeb3a64f8616b4b5063877c, type: 3}
+    once: 1
+  - name: "\xC7ark fanusu"
+    area:
+      serializedVersion: 2
+      x: 1590
+      y: 640
+      width: 290
+      height: 330
+    text: "D\xF6nmeyi b\u0131rakm\u0131\u015F bir \xE7ark. Bir kaza an\u0131n\u0131n
+      g\xFCr\xFClt\xFCs\xFC i\xE7inde kapal\u0131 kalm\u0131\u015F."
+    sound: {fileID: 8300000, guid: f475fdac2ce2ed5459899f1b5eea9c77, type: 3}
+    once: 1
+  - name: Fincan fanusu
+    area:
+      serializedVersion: 2
+      x: 1560
+      y: 260
+      width: 120
+      height: 170
+    text: "So\u011Fumu\u015F bir fincan. Masada ba\u015Flayan bir kavgan\u0131n sesi
+      i\xE7inde kalm\u0131\u015F."
+    sound: {fileID: 8300000, guid: 8e7be13a215bff54d8b60c0a1f834378, type: 3}
+    once: 1
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: f1ec3bbd59a236a44a6e323488ac7a21, type: 2}

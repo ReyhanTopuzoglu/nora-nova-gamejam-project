@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189fa0dc4a5f2fa4b947329a75b44a67, type: 3}
+  m_Name: Ayar_SincapYolu
+  m_EditorClassIdentifier: NoraVN::NoraVN.RouteMapSettings
+  background: {fileID: 0}
+  startStop: 0
+  goalStop: 7
+  stops:
+  - name: "Ba\u015Flang\u0131\xE7"
+    position: {x: 0.08, y: 0.5}
+    exits: 010000000200000003000000
+    wrong: 0
+    message: "[Yer tutucu] \u0130lk ipucu. I\u015F\u0131kl\u0131 bir yol se\xE7."
+  - name: Yol A
+    position: {x: 0.27, y: 0.84}
+    exits: 
+    wrong: 1
+    message: "[Yer tutucu] Bu yol kapal\u0131, geri d\xF6n\xFCyorsun."
+  - name: Yol B
+    position: {x: 0.29, y: 0.5}
+    exits: 000000000400000005000000
+    wrong: 0
+    message: "[Yer tutucu] \u0130kinci ipucu."
+  - name: Yol C
+    position: {x: 0.27, y: 0.15}
+    exits: 
+    wrong: 1
+    message: "[Yer tutucu] Bu yol kapal\u0131, geri d\xF6n\xFCyorsun."
+  - name: Yol D
+    position: {x: 0.52, y: 0.74}
+    exits: 020000000600000007000000
+    wrong: 0
+    message: "[Yer tutucu] \xDC\xE7\xFCnc\xFC ipucu."
+  - name: Yol E
+    position: {x: 0.5, y: 0.24}
+    exits: 
+    wrong: 1
+    message: "[Yer tutucu] Bu yol kapal\u0131, geri d\xF6n\xFCyorsun."
+  - name: Yol F
+    position: {x: 0.74, y: 0.86}
+    exits: 
+    wrong: 1
+    message: "[Yer tutucu] Bu yol kapal\u0131, geri d\xF6n\xFCyorsun."
+  - name: "Sincab\u0131n evi"
+    position: {x: 0.88, y: 0.5}
+    exits: 
+    wrong: 0
+    message: 
+  goalMessage: "[Yer tutucu] Sincab\u0131n evine ula\u015Ft\u0131n."

@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 10_LetheNehri
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 10_LetheNehri
+  title: "Lethe G\xF6l\xFC"
+  authorNote: "G\xF6l\xFCn anlat\u0131m\u0131. Ard\u0131ndan haf\u0131za e\u015Fle\u015Ftirme
+    ve ta\u015Flardan atlama oyunu (10b) gelir."
+  background: {fileID: 11400000, guid: a1ab507c21d157b43964858def5e3d9f, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 8300000, guid: 2d34c54b9cda09c41b986dcd811043d1, type: 3}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Lethe G\xF6l\xFC... Bu suyun ad\u0131 unutmakla an\u0131l\u0131r. Buraya
+      ula\u015Fan an\u0131lar zamanla bi\xE7imlerini kaybeder. Baz\u0131lar\u0131
+      silinir, baz\u0131lar\u0131 birbirine kar\u0131\u015F\u0131r. Ama unutmak,
+      ya\u015Fanmam\u0131\u015F olmak demek de\u011Fildir."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Burada bir \u015Fey sakl\u0131."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Endiseli
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots:
+  - name: "Ta\u015F yaz\u0131t"
+    area:
+      serializedVersion: 2
+      x: 1520
+      y: 770
+      width: 370
+      height: 250
+    text: "Yosunlu ta\u015Fa tek bir s\xF6zc\xFCk kaz\u0131nm\u0131\u015F: LETHE."
+    sound: {fileID: 0}
+    once: 0
+  - name: "Suda y\xFCzen fanus"
+    area:
+      serializedVersion: 2
+      x: 1080
+      y: 590
+      width: 120
+      height: 110
+    text: "Suyun \xFCzerinde k\xFC\xE7\xFCk bir \u0131\u015F\u0131k y\xFCz\xFCyor.
+      \u0130\xE7inde ne oldu\u011Fu buradan se\xE7ilmiyor."
+    sound: {fileID: 0}
+    once: 0
+  - name: Kum saati
+    area:
+      serializedVersion: 2
+      x: 255
+      y: 600
+      width: 110
+      height: 160
+    text: "Kumun yar\u0131s\u0131 a\u015Fa\u011F\u0131da, yar\u0131s\u0131 yukar\u0131da."
+    sound: {fileID: 0}
+    once: 0
+  - name: Sandal
+    area:
+      serializedVersion: 2
+      x: 1560
+      y: 540
+      width: 330
+      height: 200
+    text: "K\u0131y\u0131ya ba\u011Flanm\u0131\u015F bo\u015F bir sandal."
+    sound: {fileID: 0}
+    once: 0
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 2c0416ba045c2cf419589009ec649786, type: 2}

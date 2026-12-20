@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 06a_TavsaninEvi
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 06a_TavsaninEvi
+  title: "Lumi'nin eve d\xF6n\xFC\u015F\xFC"
+  authorNote: "\xD6nce labirent oynan\u0131r (Assets/Labirent). Eve var\u0131nca
+    Lumi \xE7e\u015Fmenin yolunu tarif eder, sonra \xE7e\u015Fmeye ge\xE7ilir."
+  background: {fileID: 11400000, guid: 0c1bd29a533993449ba83482ee441339, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: LumiLabirent
+  cutsceneMinSeconds: 0
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Yolumu bulmama yard\u0131m ettin. Sana te\u015Fekk\xFCr ederim."
+    speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "\xD6nemli de\u011Fil. Evine ula\u015Fmana sevindim."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Mutlu
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "\xC7ok susad\u0131m."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Ben de kayboldum. Ama \xE7e\u015Fmenin yolunu biliyorum. \u0130stersen
+      sana g\xF6sterebilirim."
+    speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Kemerli y\u0131k\u0131nt\u0131lara do\u011Fru y\xFCr\xFC, su sesini izle.
+      Baloncuklar\u0131 g\xF6r\xFCnce gelmi\u015Fsin demektir."
+    speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards:
+  - stat: {fileID: 11400000, guid: ef085cf8b5c06474c9874dca9ed0693d, type: 2}
+    amount: 2
+  next: {fileID: 11400000, guid: 94d213bbbdf6a16499a6186f45387c38, type: 2}

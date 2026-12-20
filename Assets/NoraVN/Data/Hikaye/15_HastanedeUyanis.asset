@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 15_HastanedeUyanis
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 15_HastanedeUyanis
+  title: Hastane
+  authorNote: "\xD6nce ku\u015Flu pencere sahnesi oynar, sonra hastane odas\u0131nda
+    anne konu\u015Fur. Nora yatakta, bu y\xFCzden yaln\u0131zca portresi g\xF6r\xFCn\xFCr."
+  background: {fileID: 11400000, guid: f8c560ec49852a941b17a9665fe36e15, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 8300000, guid: 5776613d9220b1b419533b451f9c1128, type: 3}
+  cutsceneScene: HospitalWindowBird
+  cutsceneMinSeconds: 4
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: Anne...
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Buraday\u0131m can\u0131m."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage:
+    - character: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+      hide: 0
+      slot: 1
+      pose: 
+      offset: {x: 0, y: 0}
+      scale: 1
+      flip: 0
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: Nova...
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Annesi Nora'n\u0131n elini tuttu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 2.5
+  - text: "Onu kaybettik can\u0131m."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Nora her \u015Feyi hat\u0131rl\u0131yordu. Asl\u0131nda hep hat\u0131rl\u0131yordu.
+      Sadece bu b\xFCy\xFCk ac\u0131y\u0131 kabul etmek \xE7ok zordu. Nora ink\xE2r
+      etmeyi kolay sand\u0131, ama de\u011Fildi."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 2.5
+  - text: "Baz\u0131 \u015Feyler de\u011Fi\u015Fmemi\u015Fti. Nova geri d\xF6nmeyecekti.
+      Ama onunla payla\u015Ft\u0131\u011F\u0131 an\u0131lar Nora'n\u0131n i\xE7inde
+      ya\u015Famaya devam edecekti."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 1
+  - text: Anne... Saatimi tamir edebilir miyiz?
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 1
+  - text: "Annesi saate bakt\u0131."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 1
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 911e1da11f8d3584ea4623639cf4c35c, type: 2}

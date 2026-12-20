@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e745b2e760fcfd2459e0fd0a74ced830, type: 3}
+  m_Name: Ayar_YolAyrimi0859
+  m_EditorClassIdentifier: NoraVN::NoraVN.ClockCodeSettings
+  code: 0859
+  clockHour: 8
+  clockMinute: 59
+  background: {fileID: 21300000, guid: 53b4afc1506306543a3985ae166bf00d, type: 3}
+  clues: []
+  wrongMessage: "\u015Eifre yanl\u0131\u015F. Saate bir daha bak."
+  rightMessage: "Yol a\xE7\u0131ld\u0131. Nora: Demek arad\u0131\u011F\u0131m cevap
+    buradaym\u0131\u015F."
+  hintAfter: 3
+  extraHint: "Saatin g\xF6sterdi\u011Fi zaman\u0131 d\xF6rt rakamla yaz."

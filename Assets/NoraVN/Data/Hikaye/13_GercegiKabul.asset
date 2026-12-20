@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 13_GercegiKabul
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 13_GercegiKabul
+  title: "Ger\xE7e\u011Fi kabul etme"
+  authorNote: 
+  background: {fileID: 11400000, guid: c31561ce2dda43b4888ac16c34ee4843, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Ben... Onu geri getirebilece\u011Fimi sanm\u0131\u015Ft\u0131m."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Ke\u015Fke..."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 2.5
+  - text: "Ke\u015Fke o g\xFCn hi\xE7 ya\u015Fanmasayd\u0131."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Onu kaybettim. Ama birlikte ya\u015Fad\u0131\u011F\u0131m\u0131z hi\xE7bir
+      \u015Fey kaybolmad\u0131."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 3
+  - text: "Kabullenmek, unutmak de\u011Fildi. Nora bunu ilk kez anlayabiliyordu.
+      Ge\xE7mi\u015F de\u011Fi\u015Fmeyecekti. Ama ge\xE7mi\u015Fte ya\u015Fanan
+      sevgi, onunla birlikte ya\u015Famaya devam edebilirdi."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 1.5
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: "Nora \u015Fimdi ne yaps\u0131n?"
+  choices:
+  - text: "Bir an\u0131 hat\u0131rla."
+    decisionKey: kabul_karari
+    stats:
+    - stat: {fileID: 11400000, guid: 8779f4e3f0b35fa4494cbf76fe89937f, type: 2}
+      amount: 1
+    next: {fileID: 11400000, guid: 190bd1a059936bc4f98a78646ca8cdaf, type: 2}
+  - text: Derin bir nefes al, yola devam et.
+    decisionKey: kabul_karari
+    stats:
+    - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
+      amount: 1
+    next: {fileID: 11400000, guid: 5133ad72f59b77347a14cdea79dab7a2, type: 2}
+  rewards: []
+  next: {fileID: 11400000, guid: 5133ad72f59b77347a14cdea79dab7a2, type: 2}

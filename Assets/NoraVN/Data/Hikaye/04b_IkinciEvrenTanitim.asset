@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 04b_IkinciEvrenTanitim
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 04b_IkinciEvrenTanitim
+  title: "\u0130kinci evren"
+  authorNote: "K\xF6pr\xFC ciniyle konu\u015Fma bitince ikinci evren tan\u0131t\u0131m\u0131
+    oynar, sonra Dilek A\u011Fac\u0131'na ge\xE7ilir. Tan\u0131t\u0131mdan sonra
+    evrenin genel anlat\u0131m\u0131 gelir; erimi\u015F mumlar, duman bulutlar\u0131
+    ve di\u011Fer semboller b\xFCy\xFCte\xE7le incelenir."
+  background: {fileID: 11400000, guid: 511dd34f958be7645942c315dbfcd2f9, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: IkinciEvrenTanitim
+  cutsceneMinSeconds: 0
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Bu d\xFCnya unutulmu\u015F an\u0131lar\u0131n, kaybolmu\u015F zamanlar\u0131n
+      ve yar\u0131m kalm\u0131\u015F dileklerin birikti\u011Fi yerdi."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bu d\xFCnyan\u0131n da\u011Flar\u0131 ta\u015Ftan yap\u0131lmam\u0131\u015F.
+      Hepsi bir zamanlar yanm\u0131\u015F mumlar\u0131n birikmesiyle olu\u015Fmu\u015F.
+      Her mum, ya\u015Fanm\u0131\u015F bir zaman\u0131n izini ta\u015F\u0131yor.
+      Baz\u0131lar\u0131 \xE7oktan s\xF6nm\xFC\u015F, baz\u0131lar\u0131ysa eriyerek
+      geriye yaln\u0131zca izlerini b\u0131rakm\u0131\u015F."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bu d\xFCnyadaki \xE7i\xE7ekler bir zamanlar birinin dile\u011Fini, umudunu
+      ya da sevgisini ta\u015F\u0131rd\u0131. Zaman ge\xE7tik\xE7e unutulan dileklerle
+      birlikte renklerini kaybettiler. Ama solmu\u015F olmalar\u0131, bir zamanlar
+      hi\xE7 a\xE7mad\u0131klar\u0131 anlam\u0131na gelmiyor."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots:
+  - name: "Erimi\u015F mumlar"
+    area:
+      serializedVersion: 2
+      x: 1080
+      y: 225
+      width: 270
+      height: 190
+    text: "Erimi\u015F mumlar, bu d\xFCnyada ge\xE7en zaman\u0131n izleri. Bir kez
+      eriyen mum eski h\xE2line d\xF6nemiyor. T\u0131pk\u0131 ya\u015Fanan anlar\u0131n
+      yeniden ya\u015Fanamamas\u0131 gibi."
+    sound: {fileID: 0}
+  - name: "Duman bulutlar\u0131"
+    area:
+      serializedVersion: 2
+      x: 890
+      y: 0
+      width: 450
+      height: 180
+    text: "Yanan mumlar\u0131n dumanlar\u0131 g\xF6ky\xFCz\xFCnde toplan\u0131p bulutlara
+      d\xF6n\xFC\u015F\xFCr. Bir zamanlar burada ya\u015Fananlar da b\xF6yledir.
+      Olaylar sona erer, fakat geride b\u0131rakt\u0131klar\u0131 izler kaybolmaz."
+    sound: {fileID: 0}
+  - name: "Solmu\u015F \xE7i\xE7ek"
+    area:
+      serializedVersion: 2
+      x: 1650
+      y: 765
+      width: 160
+      height: 190
+    text: "Ba\u015F\u0131n\u0131 e\u011Fmi\u015F, yapraklar\u0131 kurumu\u015F. Yine
+      de sap\u0131ndan kopmam\u0131\u015F."
+    sound: {fileID: 0}
+  - name: Kopuk kemer
+    area:
+      serializedVersion: 2
+      x: 1100
+      y: 380
+      width: 320
+      height: 190
+    text: "K\xF6pr\xFCn\xFCn kopan ta\u015Flar\u0131 yere d\xFC\u015Fmemi\u015F,
+      havada as\u0131l\u0131 kalm\u0131\u015F."
+    sound: {fileID: 0}
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 5f4d2a8fed9eccc45bbe45b44d003350, type: 2}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fbaefda09aa7c945b908030a6ea2ba2, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: NoraVN::NoraVN.GameConfig
+  chapters:
+  - {fileID: 11400000, guid: 1848f1b01df48bc42a86701bf34a39bd, type: 2}
+  stats:
+  - {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
+  - {fileID: 11400000, guid: ef085cf8b5c06474c9874dca9ed0693d, type: 2}
+  - {fileID: 11400000, guid: 8779f4e3f0b35fa4494cbf76fe89937f, type: 2}
+  characters:
+  - {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+  - {fileID: 11400000, guid: 0677bd7aebed5b34b992d7f35a590cec, type: 2}
+  - {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+  - {fileID: 11400000, guid: 074050794eed2e444a7cf5ab8064a429, type: 2}
+  - {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
+  - {fileID: 11400000, guid: 75636e8a4ee81fc4e86765b4fca206d1, type: 2}
+  - {fileID: 11400000, guid: 0cb61932c7aa6184bb13a2c0bb9e99e0, type: 2}
+  - {fileID: 11400000, guid: cb3c3b81e7e7f2a4bbf82afd393df957, type: 2}
+  - {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+  menuScene: VN_AnaMenu
+  loadingScene: VN_Yukleme
+  gameScene: VN_Oyun

@@ -1,0 +1,1703 @@
+fileFormatVersion: 2
+guid: ddb22a4ab77bd4b4cab3b278a8f4b254
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1750140721052937840
+    second: T_Bitki_0
+  - first:
+      213: -7048627509371686967
+    second: T_Bitki_1
+  - first:
+      213: -5953075785520558988
+    second: T_Bitki_2
+  - first:
+      213: 3095490282576118044
+    second: T_Bitki_3
+  - first:
+      213: 8623483351937805
+    second: T_Bitki_4
+  - first:
+      213: 5514210872318281356
+    second: T_Bitki_5
+  - first:
+      213: -5937962216870937447
+    second: T_Bitki_6
+  - first:
+      213: -2915935242621494834
+    second: T_Bitki_7
+  - first:
+      213: 2205461627672459299
+    second: T_Bitki_8
+  - first:
+      213: -1625679439403220368
+    second: T_Bitki_9
+  - first:
+      213: -3013713471433214273
+    second: T_Bitki_10
+  - first:
+      213: -4655436198431593255
+    second: T_Bitki_11
+  - first:
+      213: -6823701341680754934
+    second: T_Bitki_12
+  - first:
+      213: 3271734238477759220
+    second: T_Bitki_13
+  - first:
+      213: 6246134539035918891
+    second: T_Bitki_14
+  - first:
+      213: 3292306574978262777
+    second: T_Bitki_15
+  - first:
+      213: 3065727567589170514
+    second: T_Bitki_16
+  - first:
+      213: 9106672919298639677
+    second: T_Bitki_17
+  - first:
+      213: 2346558852785259331
+    second: T_Bitki_18
+  - first:
+      213: -8234317539792042574
+    second: T_Bitki_19
+  - first:
+      213: -1393584561629496510
+    second: T_Bitki_20
+  - first:
+      213: -3873934543747409243
+    second: T_Bitki_21
+  - first:
+      213: -1567577047752583422
+    second: T_Bitki_22
+  - first:
+      213: 2454318666703805470
+    second: T_Bitki_23
+  - first:
+      213: 352857210896293366
+    second: T_Bitki_24
+  - first:
+      213: -4504399147043450673
+    second: T_Bitki_25
+  - first:
+      213: -7587220365663173794
+    second: T_Bitki_26
+  - first:
+      213: -6522870126919734151
+    second: T_Bitki_27
+  - first:
+      213: -4450004562402678848
+    second: T_Bitki_28
+  - first:
+      213: 1606412778829486222
+    second: T_Bitki_29
+  - first:
+      213: 7010898963316051565
+    second: T_Bitki_30
+  - first:
+      213: 1897254493625379387
+    second: T_Bitki_31
+  - first:
+      213: -8745082130915569735
+    second: T_Bitki_32
+  - first:
+      213: 4773220059974283660
+    second: T_Bitki_33
+  - first:
+      213: -8929015253694737105
+    second: T_Bitki_34
+  - first:
+      213: 7663836842790225150
+    second: T_Bitki_35
+  - first:
+      213: 1487374497028886103
+    second: T_Bitki_36
+  - first:
+      213: -1261586042827582549
+    second: T_Bitki_37
+  - first:
+      213: 8031676031760369577
+    second: T_Bitki_38
+  - first:
+      213: -4951516157619363156
+    second: T_Bitki_39
+  - first:
+      213: -2394540789781590700
+    second: T_Bitki_40
+  - first:
+      213: 4437376607741103038
+    second: T_Bitki_41
+  - first:
+      213: -3239136695587983750
+    second: T_Bitki_42
+  - first:
+      213: 2206841485203302778
+    second: T_Bitki_43
+  - first:
+      213: -8274082586262921453
+    second: T_Bitki_44
+  - first:
+      213: 4880352409247429491
+    second: T_Bitki_45
+  - first:
+      213: -528280393234052987
+    second: T_Bitki_46
+  - first:
+      213: 8685088138664282746
+    second: T_Bitki_47
+  - first:
+      213: 3564920519537037162
+    second: T_Bitki_48
+  - first:
+      213: 6122388432615046601
+    second: T_Bitki_49
+  - first:
+      213: 746104453464612984
+    second: T_Bitki_50
+  - first:
+      213: 8814521308157218572
+    second: T_Bitki_51
+  - first:
+      213: -8502709761486818620
+    second: T_Bitki_52
+  - first:
+      213: 6406418787632633913
+    second: T_Bitki_53
+  - first:
+      213: 5401189004346075690
+    second: T_Bitki_54
+  - first:
+      213: -1374925556622524569
+    second: T_Bitki_55
+  - first:
+      213: 7200855621938267281
+    second: T_Bitki_56
+  - first:
+      213: -5998143691910366
+    second: T_Bitki_57
+  - first:
+      213: 5111417861659534709
+    second: T_Bitki_58
+  - first:
+      213: 1533413516785236199
+    second: T_Bitki_59
+  - first:
+      213: 6749896262413179310
+    second: T_Bitki_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 1
+    alphaTestReferenceValue: 0.42
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 8
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 0
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: T_Bitki_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1544
+        width: 407
+        height: 500
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09191be694046b7e0800000000000000
+      internalID: -1750140721052937840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_1
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 1920
+        width: 223
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfaadd10ae3e2e90800000000000000
+      internalID: -7048627509371686967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_2
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 1543
+        width: 504
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47c41132d1d626da0800000000000000
+      internalID: -5953075785520558988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_3
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 1714
+        width: 301
+        height: 330
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c118f9ae20465fa20800000000000000
+      internalID: 3095490282576118044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_4
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 1818
+        width: 219
+        height: 218
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d033bed2303ae1000800000000000000
+      internalID: 8623483351937805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_5
+      rect:
+        serializedVersion: 2
+        x: 1603
+        y: 1799
+        width: 241
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c86c025a299668c40800000000000000
+      internalID: 5514210872318281356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_6
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 1693
+        width: 197
+        height: 276
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c77bd03de189da0800000000000000
+      internalID: -5937962216870937447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_7
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 1936
+        width: 42
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9d08b98548887d0800000000000000
+      internalID: -2915935242621494834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_8
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1664
+        width: 157
+        height: 217
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328fb235aaf5b9e10800000000000000
+      internalID: 2205461627672459299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_9
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 1825
+        width: 69
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07207bfb92d6079e0800000000000000
+      internalID: -1625679439403220368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_10
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 1684
+        width: 113
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6f968a0932d26d0800000000000000
+      internalID: -3013713471433214273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_11
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 1644
+        width: 86
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc6dfd6171946fb0800000000000000
+      internalID: -4655436198431593255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_12
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 1540
+        width: 326
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f13c388c75d41a0800000000000000
+      internalID: -6823701341680754934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_13
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 1610
+        width: 69
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f233fb94f8876d20800000000000000
+      internalID: 3271734238477759220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_14
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 1540
+        width: 274
+        height: 278
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22c882154abea650800000000000000
+      internalID: 6246134539035918891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_15
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 1639
+        width: 75
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f62345f26f90bd20800000000000000
+      internalID: 3292306574978262777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_16
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1077
+        width: 478
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d5644daf6ab8a20800000000000000
+      internalID: 3065727567589170514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_17
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 1424
+        width: 60
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37077855c6616e70800000000000000
+      internalID: 9106672919298639677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_18
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 1431
+        width: 108
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34340d018d6a09020800000000000000
+      internalID: 2346558852785259331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_19
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 1024
+        width: 253
+        height: 486
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b54de823d3d9bd80800000000000000
+      internalID: -8234317539792042574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_20
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 1024
+        width: 116
+        height: 442
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bfa97893ef8ace0800000000000000
+      internalID: -1393584561629496510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_21
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1234
+        width: 173
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa12d4be050d3ac0800000000000000
+      internalID: -3873934543747409243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_22
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 1174
+        width: 103
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207d6aefaf8de3ae0800000000000000
+      internalID: -1567577047752583422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_23
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 1061
+        width: 238
+        height: 312
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1c9d76e2dd7f0220800000000000000
+      internalID: 2454318666703805470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_24
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 1028
+        width: 262
+        height: 369
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd98e783c995e400800000000000000
+      internalID: 352857210896293366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_25
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 1024
+        width: 71
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc017e157d82d71c0800000000000000
+      internalID: -4504399147043450673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_26
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 1024
+        width: 80
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e538908b647c4b690800000000000000
+      internalID: -7587220365663173794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_27
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1024
+        width: 74
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c21f0ed2c1a75a0800000000000000
+      internalID: -6522870126919734151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_28
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 1024
+        width: 334
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7ee197d686e32c0800000000000000
+      internalID: -4450004562402678848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_29
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 1024
+        width: 159
+        height: 379
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8897c449ef1b4610800000000000000
+      internalID: 1606412778829486222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_30
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 1024
+        width: 35
+        height: 269
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e8b983677bb4160800000000000000
+      internalID: 7010898963316051565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_31
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1028
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3aed0de8e6645a10800000000000000
+      internalID: 1897254493625379387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_32
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 1054
+        width: 79
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf4927a22a33a680800000000000000
+      internalID: -8745082130915569735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_33
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 511
+        width: 509
+        height: 489
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c81398dda52ed3240800000000000000
+      internalID: 4773220059974283660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_34
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 534
+        width: 496
+        height: 462
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f251b794fe3c51480800000000000000
+      internalID: -8929015253694737105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_35
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 528
+        width: 471
+        height: 476
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef40017f00b6b5a60800000000000000
+      internalID: 7663836842790225150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_36
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 519
+        width: 489
+        height: 489
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ec16f793734a410800000000000000
+      internalID: 1487374497028886103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_37
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 20
+        width: 294
+        height: 489
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3dbaf9d22fd7ee0800000000000000
+      internalID: -1261586042827582549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_38
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 163
+        width: 288
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a788181cce367f60800000000000000
+      internalID: 8031676031760369577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_39
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 385
+        width: 26
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca2ad75f94ea84bb0800000000000000
+      internalID: -4951516157619363156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_40
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 421
+        width: 42
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d82e8a6d1e4ced0800000000000000
+      internalID: -2394540789781590700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_41
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 435
+        width: 33
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb4907b38ab49d30800000000000000
+      internalID: 4437376607741103038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_42
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 398
+        width: 56
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7eab8846564c03d0800000000000000
+      internalID: -3239136695587983750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_43
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 429
+        width: 64
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79632173a640ae10800000000000000
+      internalID: 2206841485203302778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_44
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 10
+        width: 483
+        height: 488
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f9d8bc9bd8c2d80800000000000000
+      internalID: -8274082586262921453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_45
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 385
+        width: 66
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3733ae3b8ae7ab340800000000000000
+      internalID: 4880352409247429491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_46
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 393
+        width: 54
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5880b7308cb2ba8f0800000000000000
+      internalID: -528280393234052987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_47
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 233
+        width: 168
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a0b0485a1a78870800000000000000
+      internalID: 8685088138664282746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_48
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 325
+        width: 99
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f81832354297130800000000000000
+      internalID: 3564920519537037162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_49
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 220
+        width: 226
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdfaf677d717f450800000000000000
+      internalID: 6122388432615046601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_50
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 34
+        width: 415
+        height: 331
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87068122c02ba5a00800000000000000
+      internalID: 746104453464612984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_51
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 166
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f82ddad68735a70800000000000000
+      internalID: 8814521308157218572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_52
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 156
+        width: 49
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2f45e658e400a80800000000000000
+      internalID: -8502709761486818620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_53
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 173
+        width: 98
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9385b37d1fb28e850800000000000000
+      internalID: 6406418787632633913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_54
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 32
+        width: 51
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a2bc068c0e4fa40800000000000000
+      internalID: 5401189004346075690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_55
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 14
+        width: 42
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f78ecad784bece0800000000000000
+      internalID: -1374925556622524569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_56
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 54
+        width: 33
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194418059049ee360800000000000000
+      internalID: 7200855621938267281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_57
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 34
+        width: 64
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2239ee758b0baeff0800000000000000
+      internalID: -5998143691910366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_58
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 48
+        width: 44
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575adc6b6776fe640800000000000000
+      internalID: 5111417861659534709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_59
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 70
+        width: 82
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e834c91877c74510800000000000000
+      internalID: 1533413516785236199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: T_Bitki_60
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 3
+        width: 105
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea9dfdf53e27cad50800000000000000
+      internalID: 6749896262413179310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      T_Bitki_0: -1750140721052937840
+      T_Bitki_1: -7048627509371686967
+      T_Bitki_10: -3013713471433214273
+      T_Bitki_11: -4655436198431593255
+      T_Bitki_12: -6823701341680754934
+      T_Bitki_13: 3271734238477759220
+      T_Bitki_14: 6246134539035918891
+      T_Bitki_15: 3292306574978262777
+      T_Bitki_16: 3065727567589170514
+      T_Bitki_17: 9106672919298639677
+      T_Bitki_18: 2346558852785259331
+      T_Bitki_19: -8234317539792042574
+      T_Bitki_2: -5953075785520558988
+      T_Bitki_20: -1393584561629496510
+      T_Bitki_21: -3873934543747409243
+      T_Bitki_22: -1567577047752583422
+      T_Bitki_23: 2454318666703805470
+      T_Bitki_24: 352857210896293366
+      T_Bitki_25: -4504399147043450673
+      T_Bitki_26: -7587220365663173794
+      T_Bitki_27: -6522870126919734151
+      T_Bitki_28: -4450004562402678848
+      T_Bitki_29: 1606412778829486222
+      T_Bitki_3: 3095490282576118044
+      T_Bitki_30: 7010898963316051565
+      T_Bitki_31: 1897254493625379387
+      T_Bitki_32: -8745082130915569735
+      T_Bitki_33: 4773220059974283660
+      T_Bitki_34: -8929015253694737105
+      T_Bitki_35: 7663836842790225150
+      T_Bitki_36: 1487374497028886103
+      T_Bitki_37: -1261586042827582549
+      T_Bitki_38: 8031676031760369577
+      T_Bitki_39: -4951516157619363156
+      T_Bitki_4: 8623483351937805
+      T_Bitki_40: -2394540789781590700
+      T_Bitki_41: 4437376607741103038
+      T_Bitki_42: -3239136695587983750
+      T_Bitki_43: 2206841485203302778
+      T_Bitki_44: -8274082586262921453
+      T_Bitki_45: 4880352409247429491
+      T_Bitki_46: -528280393234052987
+      T_Bitki_47: 8685088138664282746
+      T_Bitki_48: 3564920519537037162
+      T_Bitki_49: 6122388432615046601
+      T_Bitki_5: 5514210872318281356
+      T_Bitki_50: 746104453464612984
+      T_Bitki_51: 8814521308157218572
+      T_Bitki_52: -8502709761486818620
+      T_Bitki_53: 6406418787632633913
+      T_Bitki_54: 5401189004346075690
+      T_Bitki_55: -1374925556622524569
+      T_Bitki_56: 7200855621938267281
+      T_Bitki_57: -5998143691910366
+      T_Bitki_58: 5111417861659534709
+      T_Bitki_59: 1533413516785236199
+      T_Bitki_6: -5937962216870937447
+      T_Bitki_60: 6749896262413179310
+      T_Bitki_7: -2915935242621494834
+      T_Bitki_8: 2205461627672459299
+      T_Bitki_9: -1625679439403220368
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

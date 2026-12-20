@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 05_DilekAgaci
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 05_DilekAgaci
+  title: "Dilek A\u011Fac\u0131"
+  authorNote: "Kurdeleler an\u0131lar\u0131 temsil eder. Kurdele kameraya gelince
+    an\u0131 videosu oynar: anne ile baban\u0131n tan\u0131\u015Fmas\u0131."
+  background: {fileID: 11400000, guid: af9b507c3f58db44f9e96520e6c612de, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: DilekAgaci
+  cutsceneMinSeconds: 11.6
+  memoryVideo: {fileID: 32900000, guid: 8b5bc791dfde6214a9b6c8e501cb370d, type: 3}
+  lines:
+  - text: Bu... Annem ve babam.
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Saskin
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bu an\u0131y\u0131 hat\u0131rl\u0131yorum."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Mutlu
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Baz\u0131 dilekler ger\xE7ekle\u015Fti\u011Finde bir an\u0131ya d\xF6n\xFC\u015F\xFCr.
+      \u0130nsan bazen sahip oldu\u011Fu mutlulu\u011Fun da bir zamanlar diledi\u011Fi
+      bir \u015Fey oldu\u011Funu unutur."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0.8
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 028944e77e932d74d98fe327601f2510, type: 2}

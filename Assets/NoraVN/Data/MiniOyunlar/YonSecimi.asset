@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95f57d3787d09947baa42805af94ee4, type: 3}
+  m_Name: YonSecimi
+  m_EditorClassIdentifier: NoraVN::NoraVN.MinigameDefinition
+  id: YonSecimi
+  title: "Hangi y\xF6ne gideceksin?"
+  instructions: 
+  prefab: {fileID: 6584742095873695214, guid: d0394e53308975243b0d195f4a437f5e, type: 3}
+  settings: {fileID: 11400000, guid: ef6d5c0fa09ddf24a86c8fc1546381a8, type: 2}
+  rewards: []
+  placeholder: 1

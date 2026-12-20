@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1e73bde66b74364ab00549d0945c80b, type: 3}
+  m_Name: Nova
+  m_EditorClassIdentifier: NoraVN::NoraVN.CharacterDefinition
+  id: Nova
+  displayName: Nova
+  nameColor: {r: 0.7, g: 0.82, b: 1, a: 1}
+  placeholder: 0
+  defaultSlot: 3
+  stageHeight: 900
+  stageBottom: -60
+  poses:
+  - id: On
+    sprite: {fileID: 21300000, guid: 939a1613ef173ba46a14c03f89b8461a, type: 3}
+    scale: 1
+  - id: Yan
+    sprite: {fileID: 21300000, guid: 901232d00608a5b49b7b63afdd0906cb, type: 3}
+    scale: 1
+  expressions:
+  - id: Normal
+    portrait: {fileID: 21300000, guid: 32d4e75edad14794da9b8231488ace7f, type: 3}
+  - id: Yan
+    portrait: {fileID: 21300000, guid: 8bc4ecc5bf944db4b9ce677fdec8c163, type: 3}
+  - id: Mutlu
+    portrait: {fileID: 21300000, guid: 5f5e74da0d274f2438479599fc34efd1, type: 3}
+  - id: Saskin
+    portrait: {fileID: 21300000, guid: 22e15267f29791f4aa0571fe286b73ec, type: 3}
+  - id: Dusunceli
+    portrait: {fileID: 21300000, guid: 02778fecee8584345896e97af2a34620, type: 3}
+  - id: Kizgin
+    portrait: {fileID: 21300000, guid: d6a5ce79ced2b634f8b569fea6587a2c, type: 3}
+  showInProfile: 1
+  description: "Nora'n\u0131n ikiz karde\u015Fi."
+  traits: []

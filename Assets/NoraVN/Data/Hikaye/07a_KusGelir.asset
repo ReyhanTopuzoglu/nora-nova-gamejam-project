@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 07a_KusGelir
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 07a_KusGelir
+  title: "Ku\u015F"
+  authorNote: "\xC7e\u015Fmeden sonra ku\u015F gelir, sesi duyulur. Ard\u0131ndan
+    mektup sahnesi a\xE7\u0131l\u0131r."
+  background: {fileID: 11400000, guid: e6d6c34b9da568e41bd47e898fc8b0d6, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: VN_KusMektup
+  cutsceneMinSeconds: 0
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Bu da ne? Bana m\u0131 getirdin?"
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Saskin
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: fc4c51681dddd054c9ecdc4f05a7d269, type: 2}

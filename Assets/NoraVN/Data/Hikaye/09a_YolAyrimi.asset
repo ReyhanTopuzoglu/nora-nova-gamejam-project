@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 09a_YolAyrimi
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 09a_YolAyrimi
+  title: "Yol ayr\u0131m\u0131"
+  authorNote: "Fanuslar\u0131n \xFClkesine varmadan \xF6nceki yol ayr\u0131m\u0131.
+    Y\xF6n se\xE7imi burada; yaln\u0131zca saat do\u011Fru."
+  background: {fileID: 11400000, guid: 71638dfa11d3d014da304d1d5815676e, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Yol burada ayr\u0131l\u0131yordu. Ta\u015F tabelan\u0131n bir okunda 08.59,
+      \xF6tekinde 23.12 yaz\u0131yordu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: "Bu yollar\u0131n hangisine gitmeliyim?"
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Endiseli
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  - text: Tabeladaki bir adres mi?
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Saskin
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    pause: 0
+  inspectSpots:
+  - name: Tabela
+    area:
+      serializedVersion: 2
+      x: 730
+      y: 560
+      width: 560
+      height: 200
+    text: "Oklar iki ayr\u0131 y\xF6ne bak\u0131yor. Yer ad\u0131 yok, yaln\u0131zca
+      say\u0131lar var."
+    sound: {fileID: 0}
+  - name: "Pusula ta\u015F\u0131"
+    area:
+      serializedVersion: 2
+      x: 880
+      y: 350
+      width: 190
+      height: 190
+    text: "Yuvarlak ta\u015F\u0131n ortas\u0131na bir y\u0131ld\u0131z kaz\u0131nm\u0131\u015F."
+    sound: {fileID: 0}
+  minigame: {fileID: 11400000, guid: 5a5467cd6369c0f48a5bf6c25dfb7280, type: 2}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: c36216a03d8c3cb449c969b4c7ded20b, type: 2}

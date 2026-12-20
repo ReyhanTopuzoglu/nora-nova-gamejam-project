@@ -1,0 +1,21 @@
+[TAMAM] Başlangıç noktası yürünebilir
+[TAMAM] Geçitler kapalıyken hedefe ulaşılamıyor
+[TAMAM] İlk çiçekli geçide başlangıçtan ulaşılıyor
+[TAMAM] Sembol kapısı çiçekli geçitten önce erişilemez
+[TAMAM] Çiçekli geçit açılınca sembol kapısına ulaşılıyor
+[TAMAM] plaka_ay sembolüne ulaşılıyor
+[TAMAM] plaka_yildiz sembolüne ulaşılıyor
+[TAMAM] plaka_kum sembolüne ulaşılıyor
+[TAMAM] ipucu2 (kure) kapıdan önce incelenebiliyor
+[TAMAM] ipucu1 (bank1) kapıdan önce incelenebiliyor
+[TAMAM] ipucu3 (heykel_melek) kapıdan önce incelenebiliyor
+[TAMAM] sir1 gizli odası yalnızca kendi geçidiyle açılıyor
+[TAMAM] sir2 gizli odası yalnızca kendi geçidiyle açılıyor
+[TAMAM] Sembol kapısı kapalıyken hedefe ulaşılamıyor
+[TAMAM] Bütün zorunlu geçitler açılınca hedefe ulaşılıyor
+En kısa çözüm: 205 döşeme; yürünebilir konum: 1175
+[TAMAM] Fizik: geçitler kapalıyken hedef kapalı
+[TAMAM] Fizik: yalnız çiçekli geçitle hedef kapalı, kapı önü açık
+[TAMAM] Fizik: iki geçitle hedefe ulaşılıyor
+[TAMAM] Fizik: duvar içine ya da bahçeye sızıntı yok
+Fizik konumları: 2099 / 4560 / 6043

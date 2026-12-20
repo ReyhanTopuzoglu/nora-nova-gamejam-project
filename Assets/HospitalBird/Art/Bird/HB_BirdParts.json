@@ -1,0 +1,286 @@
+{
+ "HB_Bird_Head": {
+  "rect": [
+   477,
+   81,
+   837,
+   270
+  ],
+  "pivot_ref": [
+   690.0,
+   236.0
+  ],
+  "pivot01": [
+   0.5916666666666667,
+   0.17989417989417988
+  ],
+  "scale": 1.0,
+  "note": "boyun eklemi"
+ },
+ "HB_Bird_NeckFill": {
+  "rect": [
+   572,
+   180,
+   758,
+   296
+  ],
+  "pivot_ref": [
+   690.0,
+   236.0
+  ],
+  "pivot01": [
+   0.6344086021505376,
+   0.5172413793103448
+  ],
+  "scale": 1.0,
+  "note": ""
+ },
+ "HB_Bird_Tassel": {
+  "rect": [
+   712,
+   396,
+   751,
+   527
+  ],
+  "pivot_ref": [
+   733.0,
+   404.0
+  ],
+  "pivot01": [
+   0.5384615384615384,
+   0.9389312977099237
+  ],
+  "scale": 1.0,
+  "note": "kolye askısı"
+ },
+ "HB_Bird_Body": {
+  "rect": [
+   -201,
+   -11,
+   979,
+   1234
+  ],
+  "pivot_ref": [
+   548.0,
+   640.0
+  ],
+  "pivot01": [
+   0.6347457627118644,
+   0.4771084337349397
+  ],
+  "scale": 1.0,
+  "note": "ayak hizası"
+ },
+ "_anchors": {
+  "hip_far": [
+   522,
+   548
+  ],
+  "hip_near": [
+   566,
+   548
+  ],
+  "neck": [
+   690,
+   236
+  ],
+  "tassel": [
+   733,
+   404
+  ],
+  "feet": [
+   548,
+   640
+  ],
+  "tail_root": [
+   470,
+   585
+  ],
+  "shoulder": [
+   600,
+   318
+  ],
+  "beak_tip": [
+   830,
+   210
+  ]
+ },
+ "HB_Bird_WingS0": {
+  "rect": [
+   1012,
+   112,
+   1306,
+   247
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   0.9319727891156463,
+   0.37777777777777777
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 0: 172-188 derece",
+  "angle_mid": 180.0
+ },
+ "HB_Bird_WingS1": {
+  "rect": [
+   998,
+   56,
+   1286,
+   198
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   1.0,
+   0.014084507042253502
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 1: 163-172 derece",
+  "angle_mid": 167.5
+ },
+ "HB_Bird_WingS2": {
+  "rect": [
+   993,
+   16,
+   1287,
+   198
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   0.9965986394557823,
+   0.01098901098901095
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 2: 156-163 derece",
+  "angle_mid": 159.5
+ },
+ "HB_Bird_WingS3": {
+  "rect": [
+   993,
+   2,
+   1287,
+   198
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   0.9965986394557823,
+   0.010204081632653073
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 3: 150-156 derece",
+  "angle_mid": 153.0
+ },
+ "HB_Bird_WingS4": {
+  "rect": [
+   1006,
+   1,
+   1286,
+   197
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   1.0,
+   0.005102040816326481
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 4: 144-150 derece",
+  "angle_mid": 147.0
+ },
+ "HB_Bird_WingS5": {
+  "rect": [
+   1022,
+   1,
+   1288,
+   198
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   0.9924812030075187,
+   0.010152284263959421
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 5: 138-144 derece",
+  "angle_mid": 141.0
+ },
+ "HB_Bird_WingS6": {
+  "rect": [
+   1069,
+   3,
+   1288,
+   198
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   0.9908675799086758,
+   0.01025641025641022
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 6: 130-138 derece",
+  "angle_mid": 134.0
+ },
+ "HB_Bird_WingS7": {
+  "rect": [
+   1205,
+   103,
+   1306,
+   199
+  ],
+  "pivot_ref": [
+   1286.0,
+   196.0
+  ],
+  "pivot01": [
+   0.801980198019802,
+   0.03125
+  ],
+  "scale": 1.0,
+  "note": "kanat dilimi 7: 110-130 derece",
+  "angle_mid": 120.0
+ },
+ "_wing": {
+  "shoulder_ref": [
+   1286.0,
+   196.0
+  ],
+  "slices": 8,
+  "rest_dir_deg": 146.0,
+  "note": "kanat dilimleri omuz etrafında döner; dilim 0 iç/örtü, son dilim kanat ucu"
+ },
+ "HB_Bird_Leg": {
+  "rect": [
+   0,
+   0,
+   90,
+   110
+  ],
+  "pivot01": [
+   0.4888888888888889,
+   0.9272727272727272
+  ],
+  "sole01": [
+   0.5111111111111111,
+   0.054545454545454564
+  ],
+  "note": "pivot kalça; taban (parmak altı) sole01"
+ }
+}

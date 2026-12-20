@@ -1,0 +1,1 @@
+{ "name": "NoraVN", "rootNamespace": "NoraVN", "references": ["Unity.TextMeshPro", "UnityEngine.UI", "Unity.InputSystem"], "autoReferenced": true }

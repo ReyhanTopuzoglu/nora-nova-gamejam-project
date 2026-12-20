@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b30244352cf8da469a6597e4e759712, type: 3}
+  m_Name: KagitGemiler
+  m_EditorClassIdentifier: NoraVN::NoraVN.BackgroundDefinition
+  id: KagitGemiler
+  title: "K\xE2\u011F\u0131t gemiler"
+  sprite: {fileID: 21300000, guid: e397e7e6d98740143be31b410575b290, type: 3}
+  placeholder: 0
+  paintedCharacters:
+  - {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+  - {fileID: 11400000, guid: 0677bd7aebed5b34b992d7f35a590cec, type: 2}
+  note: "An\u0131 videosunun son karesi."
