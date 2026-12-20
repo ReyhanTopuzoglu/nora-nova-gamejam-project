@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 16a59f4a449c227448ce17b5d379a15a, type: 3}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Nora dizlerinin \xFCzerine \xE7\xF6kt\xFC. G\xF6zya\u015Flar\u0131 alevlerin
@@ -41,6 +44,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 18c2d0e8e17cb0140b3d900fc834a257, type: 3}
     pause: 0
   - text: "Nova h\xE2l\xE2 i\xE7eride..."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -51,6 +55,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d1e46fbca625a9647ba826a88a816991, type: 3}
     pause: 0
   - text: "A\u011Flamak yang\u0131n\u0131 s\xF6nd\xFCrmedi. Nora g\xF6zlerini silip
       kap\u0131ya y\xFCr\xFCd\xFC."
@@ -62,6 +67,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 35ee4b2ccebfcc3409f6162af327816e, type: 3}
     pause: 1
   inspectSpots: []
   minigame: {fileID: 0}

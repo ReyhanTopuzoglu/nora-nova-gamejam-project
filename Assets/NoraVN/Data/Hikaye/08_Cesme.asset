@@ -28,8 +28,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 978c59171f8b03f48965a9e8c3203089, type: 3}
+  ambienceVolume: 0.35
   cutsceneScene: NovaCesmesi
   cutsceneMinSeconds: 4
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Y\u0131k\u0131nt\u0131lar\u0131n aras\u0131nda eski, zarif bir \xE7e\u015Fme
@@ -43,6 +46,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d2fe45073f8538b42a2934040ff412f5, type: 3}
     pause: 0
   - text: "Nora avu\xE7lar\u0131n\u0131 doldurup i\xE7ti. Su durulunca y\xFCzeyde
       bir yans\u0131ma belirdi. Ba\u015F\u0131n\u0131 kald\u0131rd\u0131 ve ta\u015Fa
@@ -55,6 +59,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 54b2cc32f36c3fb48b19c83ec5383755, type: 3}
     pause: 0
   - text: Nova...
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -65,6 +70,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 73d9e61aa5f45254ea2807e635df8461, type: 3}
     pause: 0
   - text: Bu isim neden burada?
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -75,6 +81,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 95c0b1d59cfea7446a642ebb1496caad, type: 3}
     pause: 2
   - text: "\xC7e\u015Fmenin \xF6b\xFCr yan\u0131nda tan\u0131d\u0131k bir ses duyuldu.
       Nova orada duruyordu."
@@ -93,6 +100,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 07610a1ab90c4654b8e8debfe583846a, type: 3}
     pause: 1
   - text: "Sen de mi susad\u0131n?"
     speaker: {fileID: 11400000, guid: 0677bd7aebed5b34b992d7f35a590cec, type: 2}
@@ -103,6 +111,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d3cffb95cb404924b91c9818a241950f, type: 3}
     pause: 0
   - text: "Nova! Sen buradayd\u0131n."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -113,6 +122,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e3e0bd20c0c3b8e40a9d7cba14801fbb, type: 3}
     pause: 0
   - text: "Bu \xE7e\u015Fmenin sesini duydum. Bana evi hat\u0131rlatt\u0131."
     speaker: {fileID: 11400000, guid: 0677bd7aebed5b34b992d7f35a590cec, type: 2}
@@ -123,6 +133,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 775b9f2c7605d9a41b26edf2875212ce, type: 3}
     pause: 0
   - text: "Ta\u015Fta senin ad\u0131n yaz\u0131yor. Neden?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -133,6 +144,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: fe4fdde56cfc19b4eb32f5fb148ce128, type: 3}
     pause: 0
   - text: "Bilmiyorum. Belki biri beni unutmas\u0131n istemi\u015Ftir."
     speaker: {fileID: 11400000, guid: 0677bd7aebed5b34b992d7f35a590cec, type: 2}
@@ -143,6 +155,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 79f8ffcbf0ccadf48a6d1e668f7968ef, type: 3}
     pause: 0
   - text: "\xC7e\u015Fmeler \xE7ok anlaml\u0131 ve sembolik \u015Feyler, de\u011Fil
       mi Nora?"
@@ -154,6 +167,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 99b3624d8f5a02f48844cdff17857b21, type: 3}
     pause: 0
   - text: "Belki onu yapt\u0131ran ki\u015Fi bu d\xFCnyadan g\xF6\xE7t\xFC ve art\u0131k
       yok. Ama iyili\u011Fi y\xFCr\xFCyor, ad\u0131 an\u0131l\u0131yor..."
@@ -165,6 +179,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c4f538893562fde4bb040aacb2841d84, type: 3}
     pause: 0
   - text: "Hadi, sen de i\xE7. Suyu buz gibi."
     speaker: {fileID: 11400000, guid: 0677bd7aebed5b34b992d7f35a590cec, type: 2}
@@ -175,6 +190,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c288d0242c0459642be0858feb86def9, type: 3}
     pause: 0
   - text: "\u0130kisi avu\xE7lar\u0131n\u0131 doldurup yan yana su i\xE7ti. Bir an
       i\xE7in her \u015Fey eskisi gibiydi."
@@ -186,6 +202,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c12dd8a6101ff76478c542dce5a5a2b6, type: 3}
     pause: 1
   - text: "Nora ba\u015F\u0131n\u0131 kald\u0131rd\u0131\u011F\u0131nda \xE7e\u015Fmenin
       ba\u015F\u0131nda yaln\u0131zd\u0131. Suda yaln\u0131zca kendi yans\u0131mas\u0131
@@ -205,6 +222,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 5fa8f2c6e8e26ec4a9cede0921fb3ed4, type: 3}
     pause: 2
   inspectSpots:
   - name: Musluk
@@ -217,6 +235,7 @@ MonoBehaviour:
     text: "Su ince ince ak\u0131yor. Ne zamand\u0131r akt\u0131\u011F\u0131n\u0131
       kimse bilmiyor."
     sound: {fileID: 0}
+    once: 0
   - name: "Ta\u015F oymalar"
     area:
       serializedVersion: 2
@@ -227,6 +246,7 @@ MonoBehaviour:
     text: "Zaman kenarlar\u0131n\u0131 a\u015F\u0131nd\u0131rm\u0131\u015F. Sarma\u015F\u0131klar
       kalan\u0131n\u0131 tutuyor."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

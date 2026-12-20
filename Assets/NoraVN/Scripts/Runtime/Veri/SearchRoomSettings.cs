@@ -9,7 +9,7 @@ namespace NoraVN
     {
         public string name; public HotspotKind kind;
         [Tooltip("Görseldeki yeri, 1920x1080'e göre: sol, üst, genişlik, yükseklik.")] public Rect area;
-        [TextArea, Tooltip("Tıklanınca görünen metin. Kapıda: anahtar yokken görünen metin.")] public string message;
+        [TextArea, Tooltip("Tıklanınca görünen metin. Kapıda: anahtar yokken görünen metin.")] public string message; [Tooltip("Metnin seslendirmesi. Boş olabilir.")] public AudioClip voice;
     }
     /// <summary>Odada anahtar arama: hangi görsel, nerelere tıklanır, ne yazar.</summary>
     [CreateAssetMenu(menuName = "Nora VN/Mini Oyun Ayarı/Anahtar Arama", fileName = "AnahtarArama")]

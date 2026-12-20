@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,9 +35,9 @@ namespace LumiLabirent
         public void DuraklamaGoster(bool a) => duraklama.SetActive(a);
         public void KontrolleriGoster(float sure) { kontroller.SetActive(true); kontrolSonu = Time.time + sure; }
         public void KontrolleriGizle() => kontroller.SetActive(false);
-        public void MesajGoster(string m, float sure = 9) { KontrolleriGizle(); mesajMetni.text = m; mesaj.SetActive(true); mesajSonu = Time.time + sure; }
+        public void MesajGoster(string m, float sure = 9) { KontrolleriGizle(); mesajMetni.text = Dil.T(m); mesaj.SetActive(true); mesajSonu = Time.time + sure; }
         public void MesajKapat() { if (mesaj) mesaj.SetActive(false); }
-        public void BitisGoster(float sn) { bitis.SetActive(true); bitisSuresi.text = $"Süre: {(int)sn / 60}:{(int)sn % 60:00}"; }
+        public void BitisGoster(float sn) { bitis.SetActive(true); bitisSuresi.text = Dil.T($"Süre: {(int)sn / 60}:{(int)sn % 60:00}"); }
 
         /// <summary>0 kapalı, 1 açık.</summary>
         public IEnumerator Iris(float bas, float son, float sure, Transform merkez)

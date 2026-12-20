@@ -17,10 +17,12 @@ namespace NoraVN
         [Header("Ses")]
         [Tooltip("Boş ve 'keepMusic' kapalıysa müzik susar.")] public AudioClip music;
         [Tooltip("Müzik boşken önceki müzik devam etsin.")] public bool keepMusic = true;
-        public AudioClip ambience;
+        public AudioClip ambience; [Range(0, 1), Tooltip("Ortam sesinin bu düğümdeki düzeyi.")] public float ambienceVolume = 1;
         [Header("Hazır Unity sahnesi (isteğe bağlı)")]
         [Tooltip("Build Settings'teki sahne adı. Diyaloglardan önce oynatılır, sonra geri dönülür.")] public string cutsceneScene;
         [Tooltip("'Devam' düğmesi kaç saniye sonra çıksın.")] public float cutsceneMinSeconds = 3;
+        [Tooltip("Hazır sahnenin içinde okunan ses (mektup). Ne zaman başlayacağını sahnenin köprüsü bilir.")] public AudioClip cutsceneVoice;
+        [Tooltip("Bu düğümlerin satırları, sesleri ve mini oyun puanları hazır sahnenin içinde oynanır (3B ev). Sahnenin köprüsü okur.")] public List<StoryNode> playedInScene = new List<StoryNode>();
         [Header("Anı videosu (isteğe bağlı)")]
         [Tooltip("Hazır sahneden sonra, diyaloglardan önce oynar; bitince hikâye kendiliğinden devam eder.")] public VideoClip memoryVideo;
         [Header("Diyaloglar")]

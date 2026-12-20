@@ -77,13 +77,15 @@ namespace NoraVN.EditorTools
         }
 
         // ------------------------------------------------------------------ ortak paneller
-        static SettingsPanel Ayarlar(Transform ust)
+        public static SettingsPanel Ayarlar(Transform ust, ProfilePanel kartlar)
         {
-            var p = UI.Pencere(ust, "AyarlarPaneli", "Ayarlar", 900, 700, out var kok); var s = kok.AddComponent<SettingsPanel>(); var k = new Slider[4]; string[] ad = { "Ana ses", "Müzik", "Efektler", "Yazı hızı" };
+            var p = UI.Pencere(ust, "AyarlarPaneli", "Ayarlar", 900, 880, out var kok); var s = kok.AddComponent<SettingsPanel>(); var k = new Slider[4]; string[] ad = { "Ana ses", "Müzik", "Efektler", "Yazı hızı" };
             for (int i = 0; i < 4; i++) { UI.Metin(p, "Ad_" + i, ad[i], 36, UI.Yazi, TextAlignmentOptions.Left).rectTransform.Yer(0, 1, 90, -150 - i * 84, 260, 50); k[i] = UI.Kaydirici(p, "Kaydirici_" + i, i == 3 ? 15 : 0, i == 3 ? 100 : 1); ((RectTransform)k[i].transform).Yer(1, 1, -90, -158 - i * 84, 440, 36); }
             UI.Metin(p, "Ad_Tam", "Tam ekran", 36, UI.Yazi, TextAlignmentOptions.Left).rectTransform.Yer(0, 1, 90, -486, 260, 50); var z = UI.Resim(p, "TamEkran", "UI/UI_Dugme", UI.Mor, true); z.rectTransform.Yer(1, 1, -478, -486, 52, 52); z.pixelsPerUnitMultiplier = 2.4f;
             var t = z.gameObject.AddComponent<Toggle>(); var i2 = UI.Resim(z.transform, "Isaret", "UI/UI_Daire", UI.Altin); i2.rectTransform.Dolu(12, 12, 12, 12); t.graphic = i2; t.targetGraphic = z; var n = t.navigation; n.mode = Navigation.Mode.None; t.navigation = n;
-            var b = UI.Dugme(p, "Kapat", "Tamam"); ((RectTransform)b.transform).Yer(.5f, 0, 0, 44, 260, 72); UI.Bagla(s, "master", k[0], "music", k[1], "effects", k[2], "textSpeed", k[3], "fullscreen", t, "close", b); kok.SetActive(false); return s;
+            UI.Metin(p, "Ad_Dil", "Dil / Language", 36, UI.Yazi, TextAlignmentOptions.Left).rectTransform.Yer(0, 1, 90, -570, 280, 50); var dl = UI.Kutu(p, "Diller").Yer(1, 1, -90, -562, 440, 66); var hl = dl.gameObject.AddComponent<HorizontalLayoutGroup>(); hl.spacing = 16; hl.childControlHeight = hl.childControlWidth = true;
+            var ds = UI.Dugme(dl, "DilSablonu", "", 34); var kd = UI.Dugme(p, "KartlarDugmesi", "Karakter Kartları"); ((RectTransform)kd.transform).Yer(.5f, 1, 0, -660, 440, 72);
+            var b = UI.Dugme(p, "Kapat", "Tamam"); ((RectTransform)b.transform).Yer(.5f, 0, 0, 44, 260, 72); UI.Bagla(s, "languageTemplate", ds, "cardsButton", kd, "cards", kartlar, "master", k[0], "music", k[1], "effects", k[2], "textSpeed", k[3], "fullscreen", t, "close", b); var so = new SerializedObject(s); so.FindProperty("selected").colorValue = UI.Altin; so.FindProperty("unselected").colorValue = UI.A(UI.Soluk, .75f); so.ApplyModifiedPropertiesWithoutUndo(); kok.SetActive(false); return s;
         }
         static ConfirmDialog Onay(Transform ust)
         {
@@ -93,20 +95,59 @@ namespace NoraVN.EditorTools
         }
 
         // ------------------------------------------------------------------ ana menü
+        /// <summary>Büşra'nın giriş görseli (Tools/VNArt/anamenu.py). Düğmeler görseldeki çerçevelerin içindedir ve görselle birlikte ölçeklenir; yazıları dile göre oyun yazar.</summary>
+        static Button[] GirisEkrani(Transform t)
+        {
+            var arka = TamEkran(t, "Arka", "Backgrounds/BG_AnaMenu"); arka.transform.SetAsFirstSibling(); var b = new Button[4]; string[] ad = { "Yeni Oyun", "Devam Et", "Ayarlar", "Çıkış" }; float[] y = { 445, 565, 684, 802 }; var yazi = new Color(.99f, .85f, .76f);
+            for (int i = 0; i < 4; i++)
+            {
+                var c = UI.Resim(arka.transform, "Dugme_" + i, "UI/UI_MenuCerceve", Color.white, true); var r = c.rectTransform; r.anchorMin = r.anchorMax = new Vector2(425f / 1920, 1 - y[i] / 1080); r.pivot = new Vector2(.5f, .5f); r.sizeDelta = new Vector2(430, 108); r.anchoredPosition = Vector2.zero;
+                b[i] = c.gameObject.AddComponent<Button>(); UI.Renkler(b[i]); var k = b[i].colors; k.normalColor = k.selectedColor = UI.A(UI.Altin, 0); k.highlightedColor = UI.A(UI.Altin, .2f); k.pressedColor = UI.A(UI.Altin, .34f); k.disabledColor = new Color(.2f, .14f, .3f, .45f); b[i].colors = k;
+                UI.Metin(c.transform, "Yazi", ad[i], 42, yazi).rectTransform.Dolu(70, 0, 70, 0);
+            }
+            return b;
+        }
+        /// <summary>Var olan ana menü sahnesinde yalnızca arka planı, başlığı ve düğmeleri yeni giriş görseliyle değiştirir.</summary>
+        public static void GirisEkraniKur()
+        {
+            EditorSceneManager.OpenScene(VNYol.Menu); Transform t = null; foreach (var g in EditorSceneManager.GetActiveScene().GetRootGameObjects()) if (g.name == "MenuCanvas") t = g.transform;
+            foreach (var ad in new[] { "Arka", "Golge", "Baslik", "Cizgi", "Dugme_0", "Dugme_1", "Dugme_2", "Dugme_3" }) { var e = t.Find(ad); if (e) Object.DestroyImmediate(e.gameObject); }
+            var b = GirisEkrani(t); UI.Bagla(Object.FindFirstObjectByType<MainMenu>(), "start", b[0], "resume", b[1], "settings", b[2], "quit", b[3]); EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); Kaydet(VNYol.Menu); EditorApplication.Exit(0);
+        }
         static void AnaMenu()
         {
-            YeniSahne(); var t = UI.Tuval("MenuCanvas", 0).transform; TamEkran(t, "Arka", "Backgrounds/BG_IkinciEvren"); Golge(t, "Golge", Vector2.zero, new Vector2(.6f, 1), .96f, true);
-            UI.Metin(t, "Baslik", "Nora", 210, UI.Yazi, TextAlignmentOptions.Left).rectTransform.Yer(0, .5f, 150, 270, 800, 240); UI.Resim(t, "Cizgi", null, UI.A(UI.Altin, .8f)).rectTransform.Yer(0, .5f, 158, 140, 400, 2);
-            var b = new Button[4]; string[] ad = { "Oyuna Başla", "Devam Et", "Ayarlar", "Çıkış" }; for (int i = 0; i < 4; i++) { b[i] = UI.Dugme(t, "Dugme_" + i, ad[i], 42); ((RectTransform)b[i].transform).Yer(0, .5f, 150, 60 - i * 104, 420, 86); }
-            var m = new GameObject("AnaMenu").AddComponent<MainMenu>(); UI.Bagla(m, "start", b[0], "resume", b[1], "settings", b[2], "quit", b[3], "settingsPanel", Ayarlar(t), "confirm", Onay(t)); Kaydet(VNYol.Menu);
+            YeniSahne(); var t = UI.Tuval("MenuCanvas", 0).transform; var b = GirisEkrani(t);
+            var m = new GameObject("AnaMenu").AddComponent<MainMenu>(); UI.Bagla(m, "start", b[0], "resume", b[1], "settings", b[2], "quit", b[3], "confirm", Onay(t)); MenuPanelleri(t, m); Kaydet(VNYol.Menu);
+        }
+        /// <summary>Uzun bölüm adları tek satırda kalsın diye yazı gerekirse biraz küçülür.</summary>
+        static void DugumYazisi(TMP_Text t) { t.textWrappingMode = TextWrappingModes.NoWrap; t.enableAutoSizing = true; t.fontSizeMax = 30; t.fontSizeMin = 22; }
+        /// <summary>Ayarlar ve karakter kartları (ana menü). Kartlar ayarların üstünde durur.</summary>
+        static void MenuPanelleri(Transform t, MainMenu m) { var k = Kartlar(t); var a = Ayarlar(t, k); k.transform.SetAsLastSibling(); UI.Bagla(m, "settingsPanel", a, "cards", k); }
+        /// <summary>Var olan ana menü ve oyun sahnelerinde yalnızca Ayarlar ile Karakter Kartları panellerini yeniler; sahnelerin geri kalanına dokunmaz.</summary>
+        public static void KartVeDilKur()
+        {
+            Transform Bul(string ad) { foreach (var g in EditorSceneManager.GetActiveScene().GetRootGameObjects()) if (g.name == ad) return g.transform; throw new System.Exception(ad + " yok"); } void Sil(Transform t, string ad) { var e = t.Find(ad); if (e) Object.DestroyImmediate(e.gameObject); }
+            EditorSceneManager.OpenScene(VNYol.Menu); var mt = Bul("MenuCanvas"); Sil(mt, "AyarlarPaneli"); Sil(mt, "KartPaneli"); MenuPanelleri(mt, Object.FindFirstObjectByType<MainMenu>()); mt.Find("OnayPenceresi").SetAsLastSibling(); Kaydet(VNYol.Menu);
+            EditorSceneManager.OpenScene(VNYol.Oyun); var t2 = Bul("OyunCanvas"); Sil(t2, "AyarlarPaneli"); Sil(t2, "ProfilPaneli"); Sil(t2, "KartPaneli"); var kart = Kartlar(t2); var ayar = Ayarlar(t2, kart); kart.transform.SetAsLastSibling(); t2.Find("BolumSonu").SetAsLastSibling(); t2.Find("OnayPenceresi").SetAsLastSibling();
+            UI.Bagla(Object.FindFirstObjectByType<UIManager>(), "profilePanel", kart.gameObject, "settingsPanel", ayar); t2.Find("UstMenu/MenuListesi/Secenek_0/Yazi").GetComponent<TMP_Text>().text = "Karakter Kartları"; DugumYazisi(t2.Find("UstMenu/DugumAdi/Yazi").GetComponent<TMP_Text>()); EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); Kaydet(VNYol.Oyun);
         }
         // ------------------------------------------------------------------ yükleme ekranı
+        /// <summary>Yalnızca yükleme sahnesini yeniden kurar; öteki sahnelere dokunmaz.</summary>
+        public static void RunYukleme() { AssetDatabase.Refresh(); var k = (TextureImporter)AssetImporter.GetAtPath(VNYol.Sanat + "/UI/UI_Kosu.png"); k.maxTextureSize = 4096; k.SaveAndReimport(); Yukleme(); EditorApplication.Exit(0); }
         static void Yukleme()
         {
-            YeniSahne(); var t = UI.Tuval("YuklemeCanvas", 0).transform; TamEkran(t, "Arka", "Backgrounds/BG_DilekAgaci"); Golge(t, "Golge", Vector2.zero, new Vector2(1, .55f), .98f);
-            UI.Metin(t, "Yazi", "Yükleniyor", 44, UI.Soluk).rectTransform.Yer(.5f, 0, 0, 210, 600, 60); var y = UI.Metin(t, "Yuzde", "%0", 64, UI.Yazi); y.rectTransform.Yer(.5f, 0, 0, 132, 400, 80);
-            var z = UI.Resim(t, "CubukZemin", null, UI.A(UI.Mor, .9f)); z.rectTransform.Yer(.5f, 0, 0, 106, 1100, 10); var d = UI.Resim(z.transform, "Cubuk", "UI/UI_Beyaz", UI.Altin); d.rectTransform.Dolu(); d.type = Image.Type.Filled; d.fillMethod = Image.FillMethod.Horizontal; d.fillAmount = 0;
-            UI.Bagla(new GameObject("Yukleme").AddComponent<LoadingScreen>(), "bar", d, "percent", y); Kaydet(VNYol.Yukleme);
+            // Büşra'nın görseli (2026-12-20): Tools/VNArt/yukleme_katman.py ve yukleme_kosu.py
+            YeniSahne(); var t = UI.Tuval("YuklemeCanvas", 0).transform; TamEkran(t, "Arka", "Backgrounds/BG_Yukleme"); Color krem = new Color32(243, 198, 139, 255), lacivert = new Color32(50, 51, 73, 255);
+            RectTransform Koy(RectTransform r, float x, float ust, float w, float h, Vector2 pivot) { r.anchorMin = r.anchorMax = new Vector2(.5f, .5f); r.pivot = pivot; r.sizeDelta = new Vector2(w, h); r.anchoredPosition = new Vector2(x - 960, 540 - ust); return r; }   // 1920x1080 görsel konumu
+            var ibre = UI.Resim(t, "Ibre", "UI/UI_Yukleme_Ibre", Color.white); Koy(ibre.rectTransform, 411.4f, 413.8f, 149, 217, new Vector2(50.4f / 149, 1 - 170.8f / 217));
+            var cubuk = Koy(UI.Kutu(t, "Cubuk"), 188, 538, 1568, 54, new Vector2(0, 1)); void Kenar(string ad, Vector2 a, Vector2 b, Vector2 boy) { var r = UI.Resim(cubuk, ad, "UI/UI_Beyaz", krem).rectTransform; r.anchorMin = a; r.anchorMax = b; r.pivot = (a + b) / 2; r.sizeDelta = boy; r.anchoredPosition = Vector2.zero; }
+            Kenar("Ust", new Vector2(0, 1), Vector2.one, new Vector2(0, 5)); Kenar("Alt", Vector2.zero, new Vector2(1, 0), new Vector2(0, 5)); Kenar("Sol", Vector2.zero, new Vector2(0, 1), new Vector2(5, 0)); Kenar("Sag", new Vector2(1, 0), Vector2.one, new Vector2(5, 0));
+            var d = UI.Resim(cubuk, "Dolgu", "UI/UI_Beyaz", krem); d.rectTransform.Dolu(); d.type = Image.Type.Filled; d.fillMethod = Image.FillMethod.Horizontal; d.fillAmount = 0;
+            var dolu = UI.Kutu(cubuk, "PariltiAlani"); dolu.Dolu(); dolu.gameObject.AddComponent<RectMask2D>(); var par = UI.Resim(dolu, "Parilti", "UI/UI_Beyaz", new Color(1, .95f, .85f, .55f)).rectTransform; par.anchorMin = par.anchorMax = new Vector2(0, .5f); par.sizeDelta = new Vector2(70, 130); par.localEulerAngles = new Vector3(0, 0, -24);
+            var toz = UI.Kutu(cubuk, "Toz"); toz.Dolu(); Image Parca(string ad, float w, float h) { var i2 = UI.Resim(toz, ad, "UI/UI_Yukleme_" + ad, Color.white); i2.rectTransform.anchorMin = i2.rectTransform.anchorMax = new Vector2(0, 1); i2.rectTransform.sizeDelta = new Vector2(w, h); return i2; } var tz = Parca("Toz", 52, 47); var yl = Parca("Yildiz", 26, 24);
+            var kos = UI.Kutu(cubuk, "Cocuk").gameObject.AddComponent<RawImage>(); kos.texture = UI.Sp("UI/UI_Kosu").texture; kos.raycastTarget = false; kos.uvRect = new Rect(0, .5f, 1 / 6f, .5f); var kr = kos.rectTransform; kr.anchorMin = kr.anchorMax = new Vector2(0, 1); kr.pivot = new Vector2(.5f, 28f / 585); kr.sizeDelta = new Vector2(274, 320.6f); kr.anchoredPosition = new Vector2(-124, 3);
+            var yz = UI.Metin(t, "Yazi", "Yükleniyor", 50, lacivert); Koy(yz.rectTransform, 960, 628, 700, 70, new Vector2(.5f, 1)); var y = UI.Metin(t, "Yuzde", "%0", 40, lacivert); Koy(y.rectTransform, 960, 700, 400, 56, new Vector2(.5f, 1));
+            var yk = new GameObject("Yukleme").AddComponent<LoadingScreen>(); UI.Bagla(yk, "bar", d, "percent", y, "fill", dolu, "shimmer", par, "hand", ibre.rectTransform, "runner", kos, "label", yz, "dustRoot", toz, "dust", tz, "star", yl); var so = new SerializedObject(yk); so.FindProperty("maxSpeed").floatValue = .4f; so.ApplyModifiedPropertiesWithoutUndo(); Kaydet(VNYol.Yukleme);
         }
         // ------------------------------------------------------------------ oyun
         static T Yonetici<T>(Transform ust) where T : Component { var g = new GameObject(typeof(T).Name); g.transform.SetParent(ust); return g.AddComponent<T>(); }
@@ -137,10 +178,10 @@ namespace NoraVN.EditorTools
             var mini = UI.Kutu(hik, "MiniOyunlar").Dolu(); UI.Bagla(mgm, "layer", mini);
 
             // üst menü
-            var ust = UI.Kutu(t, "UstMenu").Dolu(); var ustG = ust.gameObject.AddComponent<CanvasGroup>(); var bas = UI.Resim(ust, "DugumAdi", "UI/UI_Dugme", UI.A(UI.Koyu, .6f)); bas.rectTransform.Yer(0, 1, 36, -30, 380, 56); var basY = UI.Metin(bas.transform, "Yazi", "", 30, UI.Soluk); basY.rectTransform.Dolu(16, 0, 16, 0);
+            var ust = UI.Kutu(t, "UstMenu").Dolu(); var ustG = ust.gameObject.AddComponent<CanvasGroup>(); var bas = UI.Resim(ust, "DugumAdi", "UI/UI_Dugme", UI.A(UI.Koyu, .6f)); bas.rectTransform.Yer(0, 1, 36, -30, 380, 56); var basY = UI.Metin(bas.transform, "Yazi", "", 30, UI.Soluk); basY.rectTransform.Dolu(16, 0, 16, 0); DugumYazisi(basY);
             var tut = UI.Resim(ust, "MenuDisi", null, Color.clear, true); tut.rectTransform.Dolu(); var tutB = tut.gameObject.AddComponent<Button>(); tutB.transition = Selectable.Transition.None; tut.gameObject.SetActive(false);
             var mb = UI.Simge(ust, "MenuDugmesi", "UI/UI_Menu", 72); ((RectTransform)mb.transform).Yer(1, 1, -36, -24, 72, 72); var ml = UI.Resim(ust, "MenuListesi", "UI/UI_Panel", A97(), true); ml.rectTransform.Yer(1, 1, -36, -108, 430, 446);
-            string[] mad = { "Karakter Profili", "Özellikler ve Puanlar", "Ayarlar", "Ana Menüye Dön", "Oyundan Çık" }; var md = new Button[5]; for (int i = 0; i < 5; i++) { md[i] = UI.Dugme(ml.transform, "Secenek_" + i, mad[i], 34, false); ((RectTransform)md[i].transform).Yer(.5f, 1, 0, -22 - i * 81, 384, 72); } ml.gameObject.SetActive(false);
+            string[] mad = { "Karakter Kartları", "Özellikler ve Puanlar", "Ayarlar", "Ana Menüye Dön", "Oyundan Çık" }; var md = new Button[5]; for (int i = 0; i < 5; i++) { md[i] = UI.Dugme(ml.transform, "Secenek_" + i, mad[i], 34, false); ((RectTransform)md[i].transform).Yer(.5f, 1, 0, -22 - i * 81, 384, 72); } ml.gameObject.SetActive(false);
 
             // büyüteç modu
             var inc = UI.Resim(t, "Inceleme", null, Color.clear, true); inc.rectTransform.Dolu(); UI.Bagla(inc.gameObject.AddComponent<InspectView>(), "backgrounds", bgm, "canvas", tuval); var don = UI.Dugme(inc.transform, "GeriDon", "Geri dön"); ((RectTransform)don.transform).Yer(0, 1, 36, -30, 240, 72);
@@ -150,7 +191,7 @@ namespace NoraVN.EditorTools
             var bil = UI.Resim(t, "Bildirim", "UI/UI_Panel", A97()); bil.rectTransform.Yer(1, 1, -36, -112, 330, 84); var bilG = bil.gameObject.AddComponent<CanvasGroup>(); bilG.alpha = 0; bilG.blocksRaycasts = false; var bilY = UI.Metin(bil.transform, "Yazi", "", 34, UI.Altin); bilY.rectTransform.Dolu(16, 6, 16, 6); bilY.enableAutoSizing = true; bilY.fontSizeMin = 18; bilY.fontSizeMax = 34;
 
             // paneller
-            var prof = Profil(t, out var profK); var puan = Puanlar(t, out var puanK); var ayar = Ayarlar(t);
+            var puan = Puanlar(t, out var puanK); var prof = Kartlar(t); var ayar = Ayarlar(t, prof); prof.transform.SetAsLastSibling();
             var sonP = UI.Pencere(t, "BolumSonu", "Bölüm 1 bitti", 800, 360, out var son); UI.Metin(sonP, "Mesaj", "[Yer tutucu] Bölüm sonu metni", 36, UI.Yazi).rectTransform.Yer(.5f, 1, 0, -136, 680, 80); var sonB = UI.Dugme(sonP, "AnaMenu", "Ana menüye dön"); ((RectTransform)sonB.transform).Yer(.5f, 0, 0, 44, 360, 76); son.SetActive(false); var onay = Onay(t);
 
             // en üst: hazır sahne düğmesi ve karartma
@@ -161,18 +202,33 @@ namespace NoraVN.EditorTools
             UI.Bagla(cut, "gameCanvas", tuval, "gameCamera", kam, "fader", sf, "continueButton", dev, "videoLayer", vk.gameObject, "videoImage", vi, "video", vp, "videoSound", vs);
             UI.Bagla(stm, "backgrounds", bgm, "characters", chm, "dialogue", dlm, "choices", scm, "minigames", mgm, "cutscenes", cut, "fader", sf);
             UI.Bagla(uim, "dialogue", dlm, "backgrounds", bgm, "story", stm, "menuButton", mb, "menuCatcher", tutB, "menuList", ml.gameObject, "profileButton", md[0], "statsButton", md[1], "settingsButton", md[2], "mainMenuButton", md[3], "quitButton", md[4],
-                "profilePanel", prof, "statsPanel", puan, "profileClose", profK, "statsClose", puanK, "settingsPanel", ayar, "confirm", onay, "inspectButton", buyutec, "inspectBack", don, "inspectRoot", inc.gameObject, "hiddenWhileInspecting", new Object[] { hikG, ustG },
+                "profilePanel", prof.gameObject, "statsPanel", puan, "statsClose", puanK, "settingsPanel", ayar, "confirm", onay, "inspectButton", buyutec, "inspectBack", don, "inspectRoot", inc.gameObject, "hiddenWhileInspecting", new Object[] { hikG, ustG },
                 "nodeTitle", basY, "toast", bilY, "toastGroup", bilG, "endPanel", son, "endMenuButton", sonB);
             VNInceleme.Kur(); Kaydet(VNYol.Oyun);
         }
         static Color A97() => Color.white;
 
-        static GameObject Profil(Transform ust, out Button kapat)
+        /// <summary>Karakter kartları: 4x2 küçük kart ve üstünde büyüyerek açılan tek kart. Görseller karakter dosyalarındaki hâliyle kullanılır.</summary>
+        static ProfilePanel Kartlar(Transform ust)
         {
-            var p = UI.Pencere(ust, "ProfilPaneli", "Karakter Profili", 1440, 900, out var kok); var c = kok.AddComponent<ProfilePanel>(); var sol = UI.Kutu(p, "Sekmeler").Yer(0, 1, 60, -136, 300, 680); var v = sol.gameObject.AddComponent<VerticalLayoutGroup>(); v.spacing = 12; v.childControlHeight = v.childControlWidth = true; v.childForceExpandHeight = false;
-            var s = UI.Dugme(sol, "SekmeSablonu", "Karakter", 32, false); s.gameObject.AddComponent<LayoutElement>().preferredHeight = 72; var f = UI.Resim(p, "Figur", null, Color.white); f.rectTransform.Yer(0, 0, 400, 50, 460, 730); f.preserveAspect = true;
-            var ad = UI.Metin(p, "Ad", "", 64, UI.Altin, TextAlignmentOptions.Left); ad.rectTransform.Yer(0, 1, 900, -140, 480, 84); var ac = UI.Metin(p, "Aciklama", "", 34, UI.Yazi, TextAlignmentOptions.TopLeft); ac.rectTransform.Yer(0, 1, 900, -236, 480, 220); var oz = UI.Metin(p, "Ozellikler", "", 34, UI.Soluk, TextAlignmentOptions.TopLeft); oz.rectTransform.Yer(0, 1, 900, -470, 480, 240);
-            kapat = UI.Dugme(p, "Kapat", "Kapat"); ((RectTransform)kapat.transform).Yer(1, 0, -60, 44, 240, 72); UI.Bagla(c, "tabTemplate", s, "title", ad, "description", ac, "traits", oz, "figure", f); kok.SetActive(false); return kok;
+            Color petrol = new Color(.13f, .33f, .4f), lavanta = new Color(.8f, .72f, .96f), kartRengi = new Color(.24f, .17f, .36f);
+            var p = UI.Pencere(ust, "KartPaneli", "Karakter Kartları", 1560, 980, out var kok); var c = kok.AddComponent<ProfilePanel>(); var pg = p.gameObject.AddComponent<CanvasGroup>();
+            var l = UI.Kutu(p, "Kartlar").Yer(.5f, 1, 0, -130, 1420, 728); var g = l.gameObject.AddComponent<GridLayoutGroup>(); g.cellSize = new Vector2(334, 354); g.spacing = new Vector2(28, 20); g.constraint = GridLayoutGroup.Constraint.FixedColumnCount; g.constraintCount = 4;
+            Image Portre(Transform u, string ad, float boy) { var d = UI.Resim(u, ad, "UI/UI_Daire", petrol); d.rectTransform.sizeDelta = new Vector2(boy, boy); d.gameObject.AddComponent<Mask>().showMaskGraphic = true; var y = UI.Resim(d.transform, "Yuz", null, Color.white); y.rectTransform.Dolu(boy * .035f, 0, boy * .035f, boy * .03f); y.preserveAspect = true; UI.Resim(d.transform, "Cizgi", "UI/UI_DaireCizgi", UI.Altin).rectTransform.Dolu(); return d; }
+            TMP_Text Sigan(TMP_Text t, float enAz) { t.enableAutoSizing = true; t.fontSizeMax = t.fontSize; t.fontSizeMin = enAz; return t; }
+
+            var s = UI.Dugme(l, "KartSablonu", null, 34); s.image.color = kartRengi; var zem = UI.Resim(s.transform, "AltIsik", "UI/UI_Gecis", UI.A(petrol, .55f)); zem.rectTransform.Dolu(6, 6, 6, 150); zem.transform.SetAsFirstSibling();
+            Portre(s.transform, "Portre", 208).rectTransform.Yer(.5f, 1, 0, -18, 208, 208); Sigan(UI.Metin(s.transform, "Ad", "", 40, UI.Altin), 26).rectTransform.Yer(.5f, 0, 0, 66, 300, 52); Sigan(UI.Metin(s.transform, "Unvan", "", 27, lavanta), 18).rectTransform.Yer(.5f, 0, 0, 24, 304, 42);
+            var kapat = UI.Dugme(p, "Kapat", "Kapat"); ((RectTransform)kapat.transform).Yer(.5f, 0, 0, 30, 240, 72);
+
+            var ac = UI.Resim(kok.transform, "AcikKart", null, new Color(.05f, .03f, .09f, .72f), true); ac.rectTransform.Dolu(); var ag = ac.gameObject.AddComponent<CanvasGroup>(); var dis = ac.gameObject.AddComponent<Button>(); dis.transition = Selectable.Transition.None; var nv = dis.navigation; nv.mode = Navigation.Mode.None; dis.navigation = nv;
+            var k = UI.Resim(ac.transform, "Kart", "UI/UI_Panel", Color.white, true).rectTransform; k.Yer(.5f, .5f, 0, 0, 1240, 780); var sol = UI.Resim(k, "Vitrin", "UI/UI_Dugme", UI.A(petrol, .8f)); sol.rectTransform.Yer(0, .5f, 36, 0, 440, 708); sol.gameObject.AddComponent<Mask>().showMaskGraphic = true; UI.Resim(sol.transform, "Isik", "UI/UI_Gecis", UI.A(new Color(.45f, .34f, .62f), .85f)).rectTransform.Dolu();
+            var f = UI.Resim(sol.transform, "Figur", null, Color.white); f.rectTransform.Dolu(14, 14, 14, 22); f.preserveAspect = true; var po = Portre(k, "BuyukPortre", 384); po.rectTransform.Yer(0, .5f, 64, 0, 384, 384);
+            var cz = UI.Resim(k, "VitrinCizgi", "UI/UI_DugmeCizgi", UI.A(UI.Altin, .6f)); cz.rectTransform.Yer(0, .5f, 36, 0, 440, 708);
+            var ad2 = Sigan(UI.Metin(k, "Ad", "", 76, UI.Altin, TextAlignmentOptions.Left), 44); ad2.rectTransform.Yer(0, 1, 524, -56, 660, 92); var un = Sigan(UI.Metin(k, "Unvan", "", 38, lavanta, TextAlignmentOptions.Left), 26); un.rectTransform.Yer(0, 1, 526, -148, 660, 52); UI.Resim(k, "AyracCizgi", null, UI.A(UI.Altin, .5f)).rectTransform.Yer(0, 1, 526, -214, 640, 2);
+            var me = Sigan(UI.Metin(k, "Tanitim", "", 38, UI.Yazi, TextAlignmentOptions.TopLeft), 28); me.rectTransform.Yer(0, 1, 526, -240, 650, 220); me.lineSpacing = 6; var so = UI.Resim(k, "SozZemini", "UI/UI_Dugme", UI.A(kartRengi, .9f)); so.rectTransform.Yer(0, 1, 524, -478, 660, 150); UI.Resim(so.transform, "Serit", null, UI.Altin).rectTransform.Yer(0, .5f, 22, 0, 4, 96);
+            var sz = Sigan(UI.Metin(so.transform, "Soz", "", 36, lavanta, TextAlignmentOptions.Left), 26); sz.rectTransform.Dolu(46, 10, 24, 10); var kk = UI.Dugme(k, "Kapat", "Kapat"); ((RectTransform)kk.transform).Yer(1, 0, -56, 44, 240, 72);
+            UI.Bagla(c, "cardTemplate", s, "close", kapat, "window", pg, "detail", ag, "detailCard", k, "detailClose", kk, "detailCatcher", dis, "title", ad2, "subtitle", un, "description", me, "quote", sz, "figure", f, "portrait", po.transform.Find("Yuz").GetComponent<Image>(), "portraitFrame", po.gameObject); ac.gameObject.SetActive(false); kok.SetActive(false); return c;
         }
         static GameObject Puanlar(Transform ust, out Button kapat)
         {

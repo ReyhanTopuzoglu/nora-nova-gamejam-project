@@ -1,3 +1,4 @@
+using NoraDili;
 using System;
 using TMPro;
 using UnityEngine;
@@ -23,20 +24,24 @@ namespace NoraVN
         public int VisibleCharacters => body.maxVisibleCharacters;
         float shown; int total; CardReveal reveal;
 
-        void Awake() { clickArea.Clicked += Advance; Hide(); box.alpha = 0; }
+        void Awake() { clickArea.Clicked += Advance; Dil.Degisti += OnLanguage; Hide(); box.alpha = 0; }
 
         public void Show(StoryLine line)
         {
             var s = line.speaker; bool narrator = !s; IsOpen = true;
-            namePlate.SetActive(!narrator); if (s) { nameText.text = s.displayName; nameText.color = s.nameColor; }
+            namePlate.SetActive(!narrator); if (s) { nameText.Yaz(s.displayName); nameText.color = s.nameColor; }
             var p = s ? s.Portrait(line.expression) : null; portraitFrame.SetActive(p); portrait.sprite = p;
             bodyRect.offsetMin = new Vector2(p ? insetWithPortrait : insetNarrator, bodyRect.offsetMin.y);
             body.color = narrator ? narratorColor : speakerColor; body.alignment = narrator ? TextAlignmentOptions.Center : TextAlignmentOptions.TopLeft;
             cardRoot.SetActive(line.card); card.sprite = line.card;
             if (reveal) Destroy(reveal); if (line.card && line.cardFrom) { reveal = card.gameObject.AddComponent<CardReveal>(); reveal.Begin(card, line.cardFrom, line.cardSparkle); }
-            body.text = line.text; body.maxVisibleCharacters = 0; body.ForceMeshUpdate(); total = body.textInfo.characterCount;
+            body.Yaz(line.text); body.maxVisibleCharacters = 0; Measure();
             shown = 0; IsTyping = total > 0; arrow.enabled = !IsTyping;
         }
+        void Measure() { body.ForceMeshUpdate(); total = body.textInfo.characterCount; }
+        /// <summary>Dil değişince yazı alanı yenilenmiştir; harf sayısı yeniden ölçülür.</summary>
+        void OnLanguage() { if (IsOpen) Measure(); }
+        void OnDestroy() => Dil.Degisti -= OnLanguage;
         public void Hide() { IsOpen = IsTyping = false; cardRoot.SetActive(false); }
 
         public void Advance()

@@ -28,8 +28,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Yol burada ayr\u0131l\u0131yordu. Ta\u015F tabelan\u0131n bir okunda 08.59,
@@ -42,6 +45,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e3b7cf07f2d9a534e83b89fa6eb35566, type: 3}
     pause: 0
   - text: "Bu yollar\u0131n hangisine gitmeliyim?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -52,6 +56,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e0cd376bd3b610148a5c892a1cce82d7, type: 3}
     pause: 0
   - text: Tabeladaki bir adres mi?
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -62,6 +67,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e47cd0da49962e5409819f839d845942, type: 3}
     pause: 0
   inspectSpots:
   - name: Tabela
@@ -74,6 +80,7 @@ MonoBehaviour:
     text: "Oklar iki ayr\u0131 y\xF6ne bak\u0131yor. Yer ad\u0131 yok, yaln\u0131zca
       say\u0131lar var."
     sound: {fileID: 0}
+    once: 0
   - name: "Pusula ta\u015F\u0131"
     area:
       serializedVersion: 2
@@ -83,6 +90,7 @@ MonoBehaviour:
       height: 190
     text: "Yuvarlak ta\u015F\u0131n ortas\u0131na bir y\u0131ld\u0131z kaz\u0131nm\u0131\u015F."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 11400000, guid: 5a5467cd6369c0f48a5bf6c25dfb7280, type: 2}
   choicePrompt: 
   choices: []

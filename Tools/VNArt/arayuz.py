@@ -3,7 +3,7 @@ F='C:/Users/busra/UnityProjects/Nora-letter-preview/Assets/Letter/Fonts/Cormoran
 # --- arka planlar (Büşra'nın kendi görselleri, yalnızca 16:9 kadraja alındı)
 BG={'Kopru':(src('3db339b7'),.5),'IkinciEvren':(glob.glob(DL+'B*Kitaplar Denizi*')[0],.5),'AniAgaci':(glob.glob(DL+'*Baloncuk A*.png')[0],.5),
     'Tavsan':(src('46f86bea'),.45),'NarAgaci':(glob.glob(DL+'Akdeniz*Nar*')[0],.5),'Hastane':(UP+'Nora-bird-preview-cikti/6_bekleme.png',.5)}
-BG['FanuslarUlkesi']=(UP+'Nora-vn-cikti/Gelen-gorseller/fanuslar_ulkesi.png',.5)
+BG['FanuslarUlkesi']=(UP+'Nora-vn-cikti/Gelen-gorseller/fanuslar_ulkesi_yeni.jpg',.5)
 BG['CatiKati']=(UP+'Nora-vn-cikti/Gelen-gorseller/cati_kati.png',.5)
 BG['TabloOdasi']=(UP+'Nora-vn-cikti/Gelen-gorseller/tablo_odasi.png',.5)
 BG['LetheNehri']=(UP+'Nora-vn-cikti/Gelen-gorseller/lethe_golu.jpg',.5)

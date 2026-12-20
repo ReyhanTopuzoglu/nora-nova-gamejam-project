@@ -28,8 +28,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Bu pelerini giy. Burada yabanc\u0131 oldu\u011Fun hemen anla\u015F\u0131lmas\u0131n."
@@ -41,6 +44,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 2ec080ba82025a84d811595f4c66a661, type: 3}
     pause: 0
   - text: "Cin elini havada \xE7evirdi. Koyu renkli, alt\u0131n kenarl\u0131 bir
       pelerin usulca Nora'n\u0131n omuzlar\u0131na kondu."
@@ -52,6 +56,7 @@ MonoBehaviour:
     cardFrom: {fileID: 21300000, guid: d67bd9a269e1bef46bae62d067875bc5, type: 3}
     cardSparkle: {fileID: 21300000, guid: c5a7bcd9cf6ae6b4cb957ea745132a01, type: 3}
     sound: {fileID: 8300000, guid: 692aabd8e132d16419bbd187dde95887, type: 3}
+    voice: {fileID: 8300000, guid: d805d6d90750bc847ac6c38ea58d386c, type: 3}
     pause: 0
   - text: "P\xFCf! B\xF6yle daha iyi. Dikkatli ol. Herkese g\xFCvenme."
     speaker: {fileID: 11400000, guid: 0cb61932c7aa6184bb13a2c0bb9e99e0, type: 2}
@@ -62,6 +67,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 48ae8d4cffef60c4799c69cd067eaf83, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

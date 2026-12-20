@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -42,21 +43,21 @@ namespace NoraVN
         {
             if (Solved) return; for (int i = 0; i < order.Length; i++) order[i] = i; int e = order.Length - 1, prev = -1;
             for (int m = 0; m < s.shuffleMoves || IsSolved(); m++) { int k; do k = Random.Range(0, order.Length); while (!Near(k, e) || k == prev); (order[k], order[e]) = (order[e], order[k]); prev = e; e = k; }
-            last.alpha = 0; last.blocksRaycasts = false; MoveCount = 0; feedback.text = ""; Draw(true);
+            last.alpha = 0; last.blocksRaycasts = false; MoveCount = 0; feedback.Yaz(""); Draw(true);
         }
-        void Draw(bool instant) { moves.text = "Hamle: " + MoveCount; if (instant) for (int i = 0; i < order.Length; i++) tiles[order[i]].anchoredPosition = Pos(i); }
+        void Draw(bool instant) { moves.Yaz("Hamle: " + MoveCount); if (instant) for (int i = 0; i < order.Length; i++) tiles[order[i]].anchoredPosition = Pos(i); }
         void Update() { if (tiles == null || order == null) return; for (int i = 0; i < order.Length; i++) if (tiles[order[i]]) tiles[order[i]].anchoredPosition = Vector2.Lerp(tiles[order[i]].anchoredPosition, Pos(i), 1 - Mathf.Exp(-slideSpeed * Time.unscaledDeltaTime)); }
         public void ClickTile(int tile)
         {
-            if (Solved) return; int p = System.Array.IndexOf(order, tile), e = Empty; if (!Near(p, e)) { feedback.text = "Yalnızca boşluğun yanındaki parça kayar."; return; }
-            (order[p], order[e]) = (order[e], order[p]); MoveCount++; feedback.text = ""; GameManager.Instance.Audio.PlayEffect(slideSound); Draw(false); if (IsSolved()) { Solved = true; StartCoroutine(Reveal()); }
+            if (Solved) return; int p = System.Array.IndexOf(order, tile), e = Empty; if (!Near(p, e)) { feedback.Yaz("Yalnızca boşluğun yanındaki parça kayar."); return; }
+            (order[p], order[e]) = (order[e], order[p]); MoveCount++; feedback.Yaz(""); GameManager.Instance.Audio.PlayEffect(slideSound); Draw(false); if (IsSolved()) { Solved = true; StartCoroutine(Reveal()); }
         }
-        void ToggleNumbers() { showNumbers = !showNumbers; for (int i = 0; i < labels.Length; i++) labels[i].transform.parent.gameObject.SetActive(showNumbers); numbersLabel.text = showNumbers ? "Numaraları gizle" : "Numaraları göster"; }
+        void ToggleNumbers() { showNumbers = !showNumbers; for (int i = 0; i < labels.Length; i++) labels[i].transform.parent.gameObject.SetActive(showNumbers); numbersLabel.Yaz(showNumbers ? "Numaraları gizle" : "Numaraları göster"); }
         IEnumerator Reveal()
         {
             if (showNumbers) ToggleNumbers(); numbers.gameObject.SetActive(false); shuffle.gameObject.SetActive(false); yield return new WaitForSecondsRealtime(.35f);
             for (float t = 0; t < 1; t += Time.unscaledDeltaTime / .8f) { last.alpha = t; foreach (var q in tiles) q.sizeDelta = cell - Vector2.one * 4 * (1 - t); yield return null; }
-            last.alpha = 1; foreach (var q in tiles) q.sizeDelta = cell + Vector2.one; cell = board.sizeDelta / n; feedback.text = s.solvedMessage; finish.gameObject.SetActive(true);
+            last.alpha = 1; foreach (var q in tiles) q.sizeDelta = cell + Vector2.one; cell = board.sizeDelta / n; feedback.Yaz(s.solvedMessage); finish.gameObject.SetActive(true);
         }
         public void Finish() { if (Solved) Complete(); }
     }

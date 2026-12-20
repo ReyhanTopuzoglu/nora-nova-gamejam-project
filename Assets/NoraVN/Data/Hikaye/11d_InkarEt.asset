@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 16a59f4a449c227448ce17b5d379a15a, type: 3}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Hay\u0131r. Bu olmad\u0131. Bu ger\xE7ek de\u011Fil."
@@ -40,6 +43,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 3a42d0a445cdce748a3b1bdb4836eed9, type: 3}
     pause: 0
   - text: "Arkas\u0131n\u0131 d\xF6n\xFCp ko\u015Ftu. Ama nereye ka\xE7sa yanan ev
       yeniden kar\u015F\u0131s\u0131na \xE7\u0131kt\u0131."
@@ -51,6 +55,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 6a2510e0c63014142984640dec2522f2, type: 3}
     pause: 0
   - text: "Sonunda durdu. Kap\u0131 a\xE7\u0131kt\u0131."
     speaker: {fileID: 0}
@@ -61,6 +66,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 7d57d3fdcd0b7a14394b8cedc215674a, type: 3}
     pause: 1
   inspectSpots: []
   minigame: {fileID: 0}

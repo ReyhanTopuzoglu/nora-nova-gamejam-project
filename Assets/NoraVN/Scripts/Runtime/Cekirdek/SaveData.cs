@@ -15,7 +15,7 @@ namespace NoraVN
     }
     [Serializable] public class SettingsData
     {
-        public float master = 1, music = .8f, effects = .9f;
-        public float charsPerSecond = 42; public bool fullscreen = true;
+        public float master = 1, music = .8f, effects = .9f, voice = 1;
+        public float charsPerSecond = 42; public bool fullscreen = true; public string language = "tr";
     }
 }

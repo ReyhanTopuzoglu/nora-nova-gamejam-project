@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Merdivenin sonunda \xE7at\u0131 kat\u0131 vard\u0131. Perde r\xFCzg\xE2rla
@@ -35,6 +38,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 6aace59da7d704e47a0e16ecab4145a4, type: 3}
     pause: 0
   inspectSpots:
   - name: Cep saati
@@ -47,6 +51,7 @@ MonoBehaviour:
     text: "Kapa\u011F\u0131 a\xE7\u0131k, zinciri yere uzanm\u0131\u015F. Akreple
       yelkovan hi\xE7 k\u0131p\u0131rdam\u0131yor."
     sound: {fileID: 0}
+    once: 0
   - name: "\xC7atlak tahtalar"
     area:
       serializedVersion: 2
@@ -57,6 +62,7 @@ MonoBehaviour:
     text: "Tahtalar\u0131n birka\xE7\u0131 \xE7atlam\u0131\u015F. \xDCzerine basmak
       pek g\xFCvenli g\xF6r\xFCnm\xFCyor."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

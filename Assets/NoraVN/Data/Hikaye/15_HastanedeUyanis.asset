@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 5776613d9220b1b419533b451f9c1128, type: 3}
+  ambienceVolume: 1
   cutsceneScene: HospitalWindowBird
   cutsceneMinSeconds: 4
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: Anne...
@@ -34,6 +37,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 1c90ba2626cf71d4890f1d28df5d81e6, type: 3}
     pause: 0
   - text: "Buraday\u0131m can\u0131m."
     speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
@@ -51,6 +55,42 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c2a2b079c539d0b4587ebe25486bb1a8, type: 3}
+    pause: 0
+  - text: "D\xFC\u015Ft\xFC\u011F\xFCnde ba\u015F\u0131n\u0131 \xE7ok sert \xE7arpm\u0131\u015Fs\u0131n.
+      Ama endi\u015Felenmene gerek yok."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 6dd0683316874224aabe0478e3662921, type: 3}
+    pause: 0
+  - text: "Ba\u015F\u0131na diki\u015F at\u0131ld\u0131, tedbir ama\xE7l\u0131 bir
+      s\xFCre uyutuldun."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: bed61f746dba665459dddfaa521add4b, type: 3}
+    pause: 0
+  - text: "Ba\u015F\u0131n nas\u0131l, ac\u0131yor mu?"
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 1c66690a3f3d46b4a9ddbb27afa6c052, type: 3}
     pause: 0
   - text: Nova...
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -61,6 +101,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c0c6b5a136259ab4ea61c3b8b9708f33, type: 3}
     pause: 0
   - text: "Annesi Nora'n\u0131n elini tuttu."
     speaker: {fileID: 0}
@@ -71,6 +112,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 0}
     pause: 2.5
   - text: "Onu kaybettik can\u0131m."
     speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
@@ -81,6 +123,31 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 04efd3b252bc4804292d4efb367ace9a, type: 3}
+    pause: 0
+  - text: "Senin i\xE7in ne kadar zor oldu\u011Funun fark\u0131nday\u0131m. Siz bir
+      elman\u0131n iki yar\u0131s\u0131s\u0131n\u0131z."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 071969800832092448bfee7fc3264483, type: 3}
+    pause: 0
+  - text: "Ama onun \xF6lm\xFC\u015F olmas\u0131, onu unutmam\u0131z anlam\u0131na
+      gelmiyor. Nova an\u0131lar\u0131m\u0131zda ya\u015Fayacak bir tanem."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 0239d04d612a8ab429517dd9c1585e1e, type: 3}
     pause: 0
   - text: "Nora her \u015Feyi hat\u0131rl\u0131yordu. Asl\u0131nda hep hat\u0131rl\u0131yordu.
       Sadece bu b\xFCy\xFCk ac\u0131y\u0131 kabul etmek \xE7ok zordu. Nora ink\xE2r
@@ -93,6 +160,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c86d390043d83cb45a3bc321a40d6842, type: 3}
     pause: 2.5
   - text: "Baz\u0131 \u015Feyler de\u011Fi\u015Fmemi\u015Fti. Nova geri d\xF6nmeyecekti.
       Ama onunla payla\u015Ft\u0131\u011F\u0131 an\u0131lar Nora'n\u0131n i\xE7inde
@@ -105,6 +173,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 536810bafef002a4bb4bd29568c99458, type: 3}
     pause: 1
   - text: Anne... Saatimi tamir edebilir miyiz?
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -115,6 +184,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 07391934ae9a10f4b9dd4f89027d016a, type: 3}
     pause: 1
   - text: "Annesi saate bakt\u0131."
     speaker: {fileID: 0}
@@ -125,7 +195,41 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 0}
     pause: 1
+  - text: "Tabii ki yapt\u0131r\u0131r\u0131z Nora."
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: b284e7ba79527784fbbc06e09ef20031, type: 3}
+    pause: 0
+  - text: "Anne... Nova'y\u0131 g\xF6rmeye gidebilir miyiz?"
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 3e320d80800eeb44ead3931631b4eaeb, type: 3}
+    pause: 0
+  - text: Tamam, mezara gidelim ve ona dua edelim bir tanem.
+    speaker: {fileID: 11400000, guid: bfa4ccc71adffcc4fad79e7f00b4618b, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c920384d63b06a546944b58297fb64a7, type: 3}
+    pause: 0
   inspectSpots: []
   minigame: {fileID: 0}
   choicePrompt: 

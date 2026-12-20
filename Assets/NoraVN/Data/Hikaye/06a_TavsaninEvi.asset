@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: LumiLabirent
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Yolumu bulmama yard\u0131m ettin. Sana te\u015Fekk\xFCr ederim."
@@ -34,6 +37,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: cfbd39731436fc24ba7b91adacfacc4a, type: 3}
     pause: 0
   - text: "\xD6nemli de\u011Fil. Evine ula\u015Fmana sevindim."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -44,6 +48,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: fc2bd63a8ab131647a3efa7461d3e40b, type: 3}
     pause: 0
   - text: "\xC7ok susad\u0131m."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -54,6 +59,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 8af21554af122a349a85a07a26adea5a, type: 3}
     pause: 0
   - text: "Ben de kayboldum. Ama \xE7e\u015Fmenin yolunu biliyorum. \u0130stersen
       sana g\xF6sterebilirim."
@@ -65,6 +71,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 8692d6a2c40e9ba47a86148b130a51c4, type: 3}
     pause: 0
   - text: "Kemerli y\u0131k\u0131nt\u0131lara do\u011Fru y\xFCr\xFC, su sesini izle.
       Baloncuklar\u0131 g\xF6r\xFCnce gelmi\u015Fsin demektir."
@@ -76,6 +83,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 6c67726fb2435874086a7814225b490f, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

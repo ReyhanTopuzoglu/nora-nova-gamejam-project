@@ -27,4 +27,9 @@ MonoBehaviour:
   description: "Evinin yolunu bulamayan, sevimli ama h\xFCz\xFCnl\xFC bir tav\u015Fan.
     Boynunda y\u0131pranm\u0131\u015F bir atk\u0131 var, elinde solmu\u015F bir \xE7i\xE7ek
     ta\u015F\u0131yor."
+  cardOrder: 3
+  cardTitle: "Yolunu arayan tav\u015Fan"
+  cardText: "Boynunda y\u0131pranm\u0131\u015F bir atk\u0131, elinde solmu\u015F
+    bir \xE7i\xE7ek var. Evinden \xE7ok uzakla\u015Ft\u0131 ve geri d\xF6nemiyor."
+  quote: "\"\u0130yiyim demek isterdim...\""
   traits: []

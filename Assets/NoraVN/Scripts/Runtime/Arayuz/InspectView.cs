@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -26,7 +27,7 @@ namespace NoraVN
 
         void OnEnable()
         {
-            Select(null); if (!story || !story.Node) return; spots = story.Node.inspectSpots;
+            Select(null); if (!story || !story.Node) return; spots = story.Node.inspectSpots.FindAll(s => !s.hidden);
             foreach (var s in spots)
             {
                 var m = Instantiate(markerTemplate, picture); m.name = "Isaret_" + s.name; m.gameObject.SetActive(true); m.raycastTarget = false; markers.Add(m);
@@ -47,7 +48,7 @@ namespace NoraVN
             foreach (var s in spots) if (s.area.Contains(p) && (best == null || s.area.width * s.area.height < best.area.width * best.area.height)) best = s;
             Select(best);
         }
-        void Select(InspectSpot s) { Selected = s; panel.SetActive(s != null); if (s != null) { title.text = s.name; body.text = s.text; } }
+        void Select(InspectSpot s) { Selected = s; panel.SetActive(s != null); if (s != null) { title.Yaz(s.name); body.Yaz(s.text); } }
         Vector2 ToPicture(Vector2 screen)
         {
             RectTransformUtility.ScreenPointToLocalPointInRectangle(picture, screen, Cam, out var l); var r = picture.rect;

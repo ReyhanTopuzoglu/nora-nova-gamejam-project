@@ -21,8 +21,12 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: Mezarlik
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene:
+  - {fileID: 11400000, guid: 559e57b30243eff41be9c5cc606a6cda, type: 2}
   memoryVideo: {fileID: 0}
   lines: []
   inspectSpots: []

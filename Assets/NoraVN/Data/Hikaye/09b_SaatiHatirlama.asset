@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Bir dakika... Saat yine kar\u015F\u0131ma \xE7\u0131kt\u0131."
@@ -40,6 +43,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 2746e1b2ac394ff4d8dd788837d283a6, type: 3}
     pause: 0
   - text: "Akl\u0131ma ald\u0131\u011F\u0131m saat geldi ve cebime bakt\u0131m."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -50,6 +54,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: b9a88e8ded5f01448bbaec4152de12d0, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

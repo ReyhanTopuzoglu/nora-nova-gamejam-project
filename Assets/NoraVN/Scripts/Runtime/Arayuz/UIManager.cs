@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace NoraVN
         [SerializeField] DialogueManager dialogue; [SerializeField] BackgroundManager backgrounds; [SerializeField] StoryManager story;
         [Header("Üst menü")] [SerializeField] Button menuButton; [SerializeField] Button menuCatcher; [SerializeField] GameObject menuList;
         [SerializeField] Button profileButton, statsButton, settingsButton, mainMenuButton, quitButton;
-        [Header("Paneller")] [SerializeField] GameObject profilePanel; [SerializeField] GameObject statsPanel; [SerializeField] Button profileClose, statsClose;
+        [Header("Paneller")] [SerializeField] GameObject profilePanel; [SerializeField] GameObject statsPanel; [SerializeField] Button statsClose;
         [SerializeField] SettingsPanel settingsPanel; [SerializeField] ConfirmDialog confirm;
         [Header("Büyüteç")] [SerializeField] Button inspectButton; [SerializeField] Button inspectBack; [SerializeField] GameObject inspectRoot; [SerializeField] CanvasGroup[] hiddenWhileInspecting; [SerializeField, Tooltip("Bu olayda incelenecek nesne varsa büyüteçte görünen işaret.")] GameObject inspectBadge;
         [Header("Diğer")] [SerializeField] TMP_Text nodeTitle; [SerializeField] TMP_Text toast; [SerializeField] CanvasGroup toastGroup; [SerializeField] GameObject endPanel; [SerializeField] Button endMenuButton;
@@ -29,11 +30,11 @@ namespace NoraVN
             mainMenuButton.onClick.AddListener(() => { CloseMenu(); confirm.Ask("Ana menüye dönülsün mü? İlerlemen kaydedilecek.", "Ana menü", game.ToMainMenu); });
             quitButton.onClick.AddListener(() => { CloseMenu(); confirm.Ask("Oyundan çıkmak istiyor musun? İlerlemen kaydedilecek.", "Çık", game.QuitGame); });
             inspectButton.onClick.AddListener(() => SetInspect(true)); inspectBack.onClick.AddListener(() => SetInspect(false));
-            profileClose.onClick.AddListener(() => profilePanel.SetActive(false)); statsClose.onClick.AddListener(() => statsPanel.SetActive(false));
+            statsClose.onClick.AddListener(() => statsPanel.SetActive(false));
             endMenuButton.onClick.AddListener(game.ToMainMenu);
-            story.NodeStarted += n => { nodeTitle.text = n.title; if (inspectBadge) inspectBadge.SetActive(n.inspectSpots.Count > 0); }; story.ChapterFinished += () => endPanel.SetActive(true); game.Stats.Changed += OnStat;
+            story.NodeStarted += n => { nodeTitle.Yaz(n.title); if (inspectBadge) inspectBadge.SetActive(n.inspectSpots.Exists(s => !s.hidden)); }; story.ChapterFinished += () => endPanel.SetActive(true); game.Stats.Changed += OnStat; Dil.Degisti += WriteToast;
         }
-        void OnDestroy() { if (game && game.Stats) game.Stats.Changed -= OnStat; }
+        void OnDestroy() { Dil.Degisti -= WriteToast; if (game && game.Stats) game.Stats.Changed -= OnStat; }
         void Update()
         {
             dialogue.Paused = Blocked; var k = Keyboard.current;
@@ -44,8 +45,8 @@ namespace NoraVN
         void Open(GameObject panel) { CloseMenu(); panel.SetActive(true); }
         void Back()
         {
-            if (Inspecting) SetInspect(false); else if (confirm.IsOpen) confirm.Close(); else if (settingsPanel.gameObject.activeSelf) settingsPanel.Close();
-            else if (profilePanel.activeSelf) profilePanel.SetActive(false); else if (statsPanel.activeSelf) statsPanel.SetActive(false); else if (!endPanel.activeSelf) ToggleMenu();
+            if (Inspecting) SetInspect(false); else if (confirm.IsOpen) confirm.Close(); else if (profilePanel.activeSelf) profilePanel.GetComponent<ProfilePanel>().Back(); else if (settingsPanel.gameObject.activeSelf) settingsPanel.Close();
+            else if (statsPanel.activeSelf) statsPanel.SetActive(false); else if (!endPanel.activeSelf) ToggleMenu();
         }
         public void SetInspect(bool on)
         {
@@ -54,10 +55,11 @@ namespace NoraVN
         }
         void OnStat(StatDefinition s, int d)
         {
-            string line = $"{s.displayName}  {(d > 0 ? "+" : "-")}{Mathf.Abs(d)}";
-            if (toastRoutine != null) { StopCoroutine(toastRoutine); toast.text += "\n" + line; } else toast.text = line;
+            if (toastRoutine != null) StopCoroutine(toastRoutine); else gains.Clear(); gains.Add((s, d)); WriteToast();
             toastRoutine = StartCoroutine(Toast());
         }
+        readonly System.Collections.Generic.List<(StatDefinition stat, int delta)> gains = new System.Collections.Generic.List<(StatDefinition, int)>();
+        void WriteToast() => toast.text = string.Join("\n", gains.ConvertAll(g => $"{Dil.T(g.stat.displayName)}  {(g.delta > 0 ? "+" : "-")}{Mathf.Abs(g.delta)}"));
         IEnumerator Toast()
         {
             toastGroup.alpha = 1; yield return new WaitForSecondsRealtime(2.2f);

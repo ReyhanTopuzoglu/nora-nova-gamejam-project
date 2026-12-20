@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 32900000, guid: 10c194df0d087714586976bd21e997d6, type: 3}
   lines:
   - text: "K\xE2\u011F\u0131t gemiler suyun \xFCzerinde yan yana uzakla\u015Ft\u0131.
@@ -35,6 +38,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 1250f101df24ad945915793e684aea97, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

@@ -28,10 +28,24 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 2d34c54b9cda09c41b986dcd811043d1, type: 3}
+  ambienceVolume: 1
   cutsceneScene: LetheGolu
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
-  lines: []
+  lines:
+  - text: "Bir an bir \u015Fey hat\u0131rlar gibi oldum. Sonra su onu geri ald\u0131."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e88e4f9238fd19e4cadb43036d5b45fb, type: 3}
+    pause: 0
   inspectSpots: []
   minigame: {fileID: 0}
   choicePrompt: 

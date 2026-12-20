@@ -20,8 +20,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Uzakta, nar a\u011Fa\xE7lar\u0131n\u0131n birbirine g\xF6lge etti\u011Fi
@@ -35,6 +38,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 3fe865def8758a24a9bc33844744c69a, type: 3}
     pause: 0
   - text: "Fakat baz\u0131 anlar vard\u0131r ki insan onlar\u0131 s\u0131radan bir
       g\xFCn san\u0131r. Y\u0131llar sonra bile hat\u0131rlayaca\u011F\u0131 bir
@@ -47,6 +51,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 3a06962629a84424a89d778ab7f73c3e, type: 3}
     pause: 0
   inspectSpots:
   - name: Ev
@@ -59,6 +64,7 @@ MonoBehaviour:
     text: "Sarma\u015F\u0131klar\u0131n sard\u0131\u011F\u0131 eski bir ta\u015F
       ev. Nora burada kimin ya\u015Fad\u0131\u011F\u0131n\u0131 merak ediyor."
     sound: {fileID: 0}
+    once: 0
   - name: "Nar a\u011Fac\u0131"
     area:
       serializedVersion: 2
@@ -69,6 +75,7 @@ MonoBehaviour:
     text: "Dallar\u0131 narlarla dolu. Olgunla\u015Fanlar\u0131n birka\xE7\u0131
       \xE7oktan \xE7imlere d\xFC\u015Fm\xFC\u015F."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

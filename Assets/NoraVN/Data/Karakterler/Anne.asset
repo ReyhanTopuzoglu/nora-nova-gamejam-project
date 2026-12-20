@@ -28,4 +28,8 @@ MonoBehaviour:
     portrait: {fileID: 21300000, guid: 431c3f5eefcbde0458f08db41e09b79e, type: 3}
   showInProfile: 1
   description: "Nora ile Nova'n\u0131n annesi."
+  cardOrder: 7
+  cardTitle: "Yuvan\u0131n sesi"
+  cardText: "Nora ile Nova'n\u0131n annesi. En zor anda Nora'n\u0131n yan\u0131ndad\u0131r."
+  quote: "\"Buraday\u0131m can\u0131m.\""
   traits: []

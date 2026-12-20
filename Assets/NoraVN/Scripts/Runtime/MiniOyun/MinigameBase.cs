@@ -1,3 +1,4 @@
+using NoraDili;
 using System;
 using TMPro;
 using UnityEngine;
@@ -13,8 +14,8 @@ namespace NoraVN
         [SerializeField] TMP_Text title, instructions; [SerializeField] protected TMP_Text feedback; bool done;
         public event Action Completed;
         public MinigameDefinition Definition { get; private set; }
-        public string Feedback => feedback.text;
-        public void Begin(MinigameDefinition d) { Definition = d; title.text = d.title; instructions.text = d.instructions; feedback.text = ""; OnBegin(); }
+        public string Feedback => Dil.Kaynak(feedback);
+        public void Begin(MinigameDefinition d) { Definition = d; title.Yaz(d.title); instructions.Yaz(d.instructions); feedback.Yaz(""); OnBegin(); Dil.Etiketle(gameObject); }
         protected abstract void OnBegin();
         protected void Complete() { if (done) return; done = true; Completed?.Invoke(); }
         protected T Settings<T>() where T : ScriptableObject

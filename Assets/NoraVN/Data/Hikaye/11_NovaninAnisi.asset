@@ -29,8 +29,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 16a59f4a449c227448ce17b5d379a15a, type: 3}
+  ambienceVolume: 1
   cutsceneScene: HouseFire
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: Nova...
@@ -42,6 +45,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 17dc3d9ff35b4924c98759b3926f2177, type: 3}
     pause: 2
   inspectSpots: []
   minigame: {fileID: 0}

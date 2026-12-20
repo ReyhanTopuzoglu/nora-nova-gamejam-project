@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 32900000, guid: c1a9b2bff0e480d40800732edc03edf5, type: 3}
   lines:
   - text: "Nova nar\u0131 b\xFCy\xFCk bir heyecanla yiyordu. Taneler d\xF6rt bir
@@ -35,6 +38,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e12875a6926862a4189eff3b848b8d46, type: 3}
     pause: 0
   - text: "Nora g\xFCl\xFCmseyerek karde\u015Finin yana\u011F\u0131ndaki nar suyunu
       sildi. Nova da ona avucundaki tanelerden uzatt\u0131."
@@ -46,6 +50,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 648b17e143ac14c469344120106de50e, type: 3}
     pause: 0
   - text: "Baz\u0131 an\u0131lar b\xFCy\xFCk olaylardan do\u011Fmaz. Birlikte yenilen
       bir meyve, payla\u015F\u0131lan bir g\xFCl\xFCmseme, dal\u0131ndan d\xFC\u015Fen
@@ -58,6 +63,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 9140a9011688dd842b38631127ffbb17, type: 3}
     pause: 0
   - text: "\u0130nsan bazen en k\u0131ymetli an\u0131lar\u0131n\u0131 ya\u015Farken
       onlar\u0131n ne kadar de\u011Ferli oldu\u011Funu bilmez."
@@ -69,10 +75,22 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 2cf0dd7cb22fbde41bf5e2a38dbfa1ff, type: 3}
+    pause: 0
+  - text: "Bu ev sanki susarak \xE7a\u011F\u0131r\u0131yor beni. Bir bak\u0131p \xE7\u0131kaca\u011F\u0131m."
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 11400000, guid: 328936cd2b203ee4dbf12647f1ac1a3a, type: 2}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 525698341a7b282499c91e3bf90bbff3, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []
   rewards: []
-  next: {fileID: 11400000, guid: 61662805db01bb04dbbe068653b0cae6, type: 2}
+  next: {fileID: 11400000, guid: b1ccd8a1005674a47a6b0dacc65e5fdd, type: 2}

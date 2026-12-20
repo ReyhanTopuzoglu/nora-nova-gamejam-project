@@ -17,7 +17,7 @@ namespace LumiLabirent
 
         /// <summary>Doluysa labirent görsel romanın içinde oynuyor: bitiş paneli çıkmaz, çıkış ana menüye döner.</summary>
         System.Action cikis;
-        public void HikayeyeBagla(System.Action cikisEylemi, float sesDuzeyi) { cikis = cikisEylemi; SesYoneticisi.Ornek.genel = sesDuzeyi; Ui.cikisYazisi.text = "Q: ana menüye dön"; }
+        public void HikayeyeBagla(System.Action cikisEylemi, float sesDuzeyi) { cikis = cikisEylemi; SesYoneticisi.Ornek.genel = sesDuzeyi; Ui.cikisYazisi.text = NoraDili.Dil.T("Q: ana menüye dön"); }
         void Cik() { Time.timeScale = 1; if (cikis != null) cikis(); else Application.Quit(); }
 
         static ArayuzYoneticisi Ui => ArayuzYoneticisi.Ornek;
@@ -73,10 +73,20 @@ namespace LumiLabirent
         IEnumerator Atla()
         {
             if (Durum == OyunDurumu.Baslangic) yield return Basla(); yield return new WaitForSeconds(.5f);
-            oyuncu.GetComponent<Rigidbody2D>().position = (Vector2)FindFirstObjectByType<HedefKapisi>().transform.position + Vector2.down * 1.5f; yield return new WaitForSeconds(.5f); oyuncu.HedefeYuru(FindFirstObjectByType<HedefKapisi>().transform.position);
+            Vector2 ev = FindFirstObjectByType<HedefKapisi>().transform.position; var govde = oyuncu.GetComponent<Rigidbody2D>(); IEnumerator KapiyaGit() { govde.position = ev + Vector2.down * 1.5f; yield return new WaitForSeconds(.5f); oyuncu.HedefeYuru(ev); yield return new WaitForSeconds(1.5f); }
+            yield return KapiyaGit(); if (Durum != OyunDurumu.Oynanis || !Ui.mesaj.activeSelf) Debug.LogError("Labirent: görevler bitmeden evin kapısı açıldı"); else Debug.Log("[NoraVN] labirent: kapı görevler bitmeden kapalı kaldı, kalan " + Ui.harita.EvdenOnceKalan); yield return new WaitForSeconds(2.5f);
+            govde.position = ev + Vector2.down * 1.5f; yield return new WaitForSeconds(.3f); foreach (var i in FindObjectsByType<IpucuNesnesi>(FindObjectsSortMode.None)) if (i.gorev) i.Etkiles(); var k = FindFirstObjectByType<SembolKapisi>(); foreach (var t in FindObjectsByType<SembolTasi>(FindObjectsSortMode.None)) if (t.sembol == k.dogruSembol) t.Etkiles();
+            yield return new WaitForSeconds(.5f); yield return KapiyaGit();
         }
 
-        public void HedefeUlasildi(HedefKapisi hedef) { if (Durum == OyunDurumu.Oynanis) StartCoroutine(Bitir(hedef)); }
+        [TextArea] public string kapaliKapiMetni = "Kapı açılmıyor. Önce haritadaki kırmızı görevleri tamamla.\nKalan görev: ";
+        /// <summary>Görevler bitmeden eve varılırsa kapı kapalı kalır, kaç görev kaldığı yazılır.</summary>
+        public void HedefeUlasildi(HedefKapisi hedef)
+        {
+            if (Durum != OyunDurumu.Oynanis) return; int kalan = Ui.harita.EvdenOnceKalan;
+            if (kalan > 0) { kapaliUyari = true; SesYoneticisi.Ornek.Carpma(.7f); Ui.MesajGoster(kapaliKapiMetni + kalan, 6); } else StartCoroutine(Bitir(hedef));
+        }
+        bool kapaliUyari; public void HedeftenUzaklasildi() { if (!kapaliUyari) return; kapaliUyari = false; if (Durum == OyunDurumu.Oynanis) Ui.MesajKapat(); }
 
         IEnumerator Bitir(HedefKapisi hedef)
         {

@@ -35,4 +35,9 @@ MonoBehaviour:
   showInProfile: 1
   description: "Fanuslar \xDClkesi'nin gizemli rehberi. Bu d\xFCnyan\u0131n kurallar\u0131n\u0131
     biliyor."
+  cardOrder: 4
+  cardTitle: "Fanuslar \xDClkesi'nin rehberi"
+  cardText: "Unutulan an\u0131lar\u0131n d\xFC\u015Ft\xFC\u011F\xFC \xFClkede ya\u015Far.
+    Bu d\xFCnyan\u0131n kurallar\u0131n\u0131 bilir."
+  quote: "\"Zaman hi\xE7bir kar\u015F\u0131l\u0131k olmadan verilmez.\""
   traits: []

@@ -28,8 +28,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: DilekAgaci
   cutsceneMinSeconds: 11.6
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 32900000, guid: 8b5bc791dfde6214a9b6c8e501cb370d, type: 3}
   lines:
   - text: Bu... Annem ve babam.
@@ -41,6 +44,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 4ba9b07be758084438337bd9de022b7f, type: 3}
     pause: 0
   - text: "Bu an\u0131y\u0131 hat\u0131rl\u0131yorum."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -51,6 +55,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: dd98c2696bd480e4aac5480ba3cbba38, type: 3}
     pause: 0
   - text: "Baz\u0131 dilekler ger\xE7ekle\u015Fti\u011Finde bir an\u0131ya d\xF6n\xFC\u015F\xFCr.
       \u0130nsan bazen sahip oldu\u011Fu mutlulu\u011Fun da bir zamanlar diledi\u011Fi
@@ -63,6 +68,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 1bbd06388f80f6343985a6fbc62eaa5e, type: 3}
     pause: 0.8
   inspectSpots: []
   minigame: {fileID: 0}

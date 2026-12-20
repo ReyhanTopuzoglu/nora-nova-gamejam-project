@@ -28,6 +28,11 @@ MonoBehaviour:
     portrait: {fileID: 21300000, guid: fa214799697489f4491db9894af603c1, type: 3}
   showInProfile: 1
   description: "Nora ile Nova'n\u0131n babas\u0131."
+  cardOrder: 8
+  cardTitle: Sakin liman
+  cardText: "Nora ile Nova'n\u0131n babas\u0131. Sakin, anlay\u0131\u015Fl\u0131
+    ve \xE7ocuklar\u0131na d\xFC\u015Fk\xFCnd\xFCr."
+  quote: "\"G\xFCven, bazen sessizce yan\u0131nda durmakt\u0131r.\""
   traits:
   - "Sakin ve anlay\u0131\u015Fl\u0131"
   - Sevecen

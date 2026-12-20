@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 kopya() { mkdir -p "$2"; (cd "$1" && find . -type f -not -path '*/Editor/*' -not -name 'Editor.meta' -not -name 'SonrakiBolum_YerTutucu*' -not -path '*/Fonts/*' -not -name 'Fonts.meta' -print0 | tar --null -T - -cf -) | tar -C "$2" -xf -; cp "$1.meta" "$2.meta"; }
 [ -f Assets/Lethe/Scripts/LetheYoneticisi.cs ] && cp Assets/Lethe/Scripts/LetheYoneticisi.cs /tmp/LetheYoneticisi.cs
 kopya ../Nora-yanan-ev-preview/Assets/YananEv Assets/YananEv
-kopya ../Nora-mezarlik-preview/Assets/TerkEv Assets/TerkEv
+# TerkEv mezarlıktan kopyalanmaz: buradaki sürüm 3B evle geldi ve daha yeni.
 kopya ../Nora-mezarlik-preview/Assets/Mezarlik Assets/Mezarlik
 kopya ../Nora-lethe-golu/Assets/Lethe Assets/Lethe
 [ -f /tmp/LetheYoneticisi.cs ] && mv /tmp/LetheYoneticisi.cs Assets/Lethe/Scripts/LetheYoneticisi.cs

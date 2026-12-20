@@ -24,7 +24,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 50c7439f6c4247e458db3b2b7170e736, type: 3}
     scale: 1
   expressions: []
-  showInProfile: 1
+  showInProfile: 0
   description: "[Yer tutucu] Karakter tan\u0131t\u0131m\u0131 buraya gelecek. G\xF6rseli
     bekleniyor."
   traits: []

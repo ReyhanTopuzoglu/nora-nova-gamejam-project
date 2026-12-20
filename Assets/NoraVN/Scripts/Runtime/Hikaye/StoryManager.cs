@@ -34,12 +34,13 @@ namespace NoraVN
                 if (first && !cutscene) StartCoroutine(fader.To(0));
                 first = false; if (game.Save.Current.chapterFinished) { ChapterFinished?.Invoke(); yield break; }
                 if (cutscene) yield return cutscenes.Play(node.cutsceneScene, node.cutsceneMinSeconds, node.memoryVideo, StayDark(node));
+                game.Audio.StopVoice();
                 for (int i = line; i < node.lines.Count; i++) yield return PlayLine(node, i);
                 Line = node.lines.Count; game.Save.Current.lineIndex = Line; dialogue.Hide(); characters.Highlight(null);
 
                 if (node.minigame && !game.Save.Current.completedMinigames.Contains(node.minigame.id))
                 {
-                    game.SaveGame(); bool done = false; minigames.Launch(node.minigame, () => done = true); while (!done) yield return null;
+                    game.SaveGame(); bool done = false; minigames.Launch(node.minigame, () => done = true); while (!done) yield return null; game.Audio.StopVoice();
                     game.Save.Current.completedMinigames.Add(node.minigame.id); game.Stats.Apply(node.minigame.rewards); game.SaveGame();
                 }
                 var next = node.next;
@@ -65,15 +66,16 @@ namespace NoraVN
             backgrounds.Show(node.background, instant); characters.SetCast(node.cast, instant); characters.Highlight(null);
             for (int i = 0; i < line && i < node.lines.Count; i++) { backgrounds.Show(node.lines[i].background, true); characters.Apply(node.lines[i].stage, true); }
             if (node.music || !node.keepMusic) game.Audio.PlayMusic(node.music);
-            game.Audio.PlayAmbience(node.ambience);
+            game.Audio.PlayAmbience(node.ambience, node.ambienceVolume);
         }
         IEnumerator PlayLine(StoryNode node, int i)
         {
             var l = node.lines[i]; Line = i; game.Save.Current.lineIndex = i;
             backgrounds.Show(l.background, false); characters.Apply(l.stage, false); characters.Highlight(l.speaker); game.Audio.PlayEffect(l.sound);
             if (l.pause > 0) { dialogue.Hide(); for (float t = 0; t < l.pause; t += dialogue.Paused ? 0 : Time.unscaledDeltaTime) yield return null; }
-            advanced = false; dialogue.Show(l); while (!advanced) yield return null;
+            advanced = false; dialogue.Show(l); game.Audio.PlayVoice(l.voice); while (!advanced) { game.Audio.HoldVoice(dialogue.Paused); yield return null; } game.Audio.StopVoice();
         }
+        void OnDestroy() { if (game) game.Audio.StopVoice(); }
         void OnApplicationQuit() { if (game) game.SaveGame(); }
     }
 }

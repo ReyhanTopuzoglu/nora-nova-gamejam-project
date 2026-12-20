@@ -28,8 +28,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: YananEv_BirinciKat
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Nora art\u0131k o g\xFCn\xFC hat\u0131rl\u0131yordu."
@@ -41,6 +44,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 8dd1a1d4ef1694e49adfadbd69232998, type: 3}
     pause: 1.5
   inspectSpots: []
   minigame: {fileID: 0}

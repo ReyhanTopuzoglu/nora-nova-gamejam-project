@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Ben... Onu geri getirebilece\u011Fimi sanm\u0131\u015Ft\u0131m."
@@ -40,6 +43,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e52fd5141d7e5384196cbc5497a49f08, type: 3}
     pause: 0
   - text: "Ke\u015Fke..."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -50,6 +54,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 56c8dca8f4688944285e1b28ac2786df, type: 3}
     pause: 2.5
   - text: "Ke\u015Fke o g\xFCn hi\xE7 ya\u015Fanmasayd\u0131."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -60,6 +65,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 4d078e06e13ad1c43ae7aad3e14efd93, type: 3}
     pause: 0
   - text: "Onu kaybettim. Ama birlikte ya\u015Fad\u0131\u011F\u0131m\u0131z hi\xE7bir
       \u015Fey kaybolmad\u0131."
@@ -71,6 +77,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: f734751343bf04443aa4522fb3a11e3e, type: 3}
     pause: 3
   - text: "Kabullenmek, unutmak de\u011Fildi. Nora bunu ilk kez anlayabiliyordu.
       Ge\xE7mi\u015F de\u011Fi\u015Fmeyecekti. Ama ge\xE7mi\u015Fte ya\u015Fanan
@@ -83,6 +90,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: afaca20b530f11943bb6e5b5330eca0b, type: 3}
     pause: 1.5
   inspectSpots: []
   minigame: {fileID: 0}

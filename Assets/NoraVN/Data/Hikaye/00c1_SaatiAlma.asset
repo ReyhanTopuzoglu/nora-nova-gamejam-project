@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Nora e\u011Filip saati yerden ald\u0131."
@@ -34,6 +37,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 8300000, guid: b84e1742717ac654bb8b96d7ade0a385, type: 3}
+    voice: {fileID: 0}
     pause: 0
   - text: "Ne kadar g\xFCzel bir saat! Kimin acaba?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -44,6 +48,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: da49fde55c58ff1458fb2d71b11d9355, type: 3}
     pause: 0
   - text: "Burada m\u0131 d\xFC\u015F\xFCrd\xFC, yoksa b\u0131rakt\u0131 m\u0131?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -54,6 +59,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e6db2a3682167574fb712570c29ce9dc, type: 3}
     pause: 0
   - text: "Peki durmu\u015F mu? Saat 08.59."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -64,6 +70,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: cb1ad17d7c00d6e47acedc378bbb10f1, type: 3}
     pause: 0
   - text: "Zaman\u0131 g\xF6stermesi gereken bir saat, sanki zaman\u0131n kendisini
       kaybetmi\u015Fti."
@@ -75,6 +82,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 714fe01c67b831143a7128a1ce1fecd4, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

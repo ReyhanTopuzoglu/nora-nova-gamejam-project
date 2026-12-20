@@ -14,6 +14,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using LetheGolu;
+using NoraDili;
 using Object = UnityEngine.Object;
 
 namespace NoraVN.EditorTools
@@ -31,9 +32,62 @@ namespace NoraVN.EditorTools
 
         public static void RunCommandLine()
         {
-            string k = Path.Combine(Cikti, "test-kayit"); if (Directory.Exists(k)) Directory.Delete(k, true); Directory.CreateDirectory(k);
-            SessionState.SetBool(Anahtar, true); EditorSceneManager.OpenScene(VNYol.Menu); Bagla(); EditorApplication.EnterPlaymode();
+            string k = Path.Combine(Cikti, "test-kayit"); if (Directory.Exists(k)) Directory.Delete(k, true); Directory.CreateDirectory(k); DilYaz(k);
+            SessionState.SetBool(Anahtar, true); EditorUtility.audioMasterMute = true; EditorSceneManager.OpenScene(VNYol.Menu); Bagla(); EditorApplication.EnterPlaymode();
         }
+        /// <summary>Yalnızca tamamlanan mektubu dener (kısa test).</summary>
+        public static void RunMektup() { SessionState.SetBool(Anahtar + ".Mektup", true); Kisa("12b_MektupTamamlaniyor"); }
+        static IEnumerator YalnizMektup() { yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node && Bul<CutscenePlayer>().Sequence, "mektup"); yield return Sahne(Bul<CutscenePlayer>(), Bul<StoryManager>().Node, "12b"); yield return Bekle(() => Bul<StoryManager>().Node.id.StartsWith("14"), "köprü"); }
+        /// <summary>Yalnızca mezarlığı dener (kısa test).</summary>
+        public static void RunMezar() { SessionState.SetBool(Anahtar + ".Mezar", true); Kisa("16_Mezarlik"); }
+        static IEnumerator YalnizMezar() { yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node, "devam et"); yield return MezarSenaryosu(); yield return Bekle(() => Ad("BolumSonu") && Ad("BolumSonu").activeSelf, "bölüm sonu"); Kontrol("mezarlıktan sonra bölüm sonu açılıyor", Ad("BolumSonu").activeSelf); }
+        /// <summary>Yalnızca 3B evi dener: evin başındaki bir kayıttan Devam Et ile girer (kısa test).</summary>
+        public static void RunEv()
+        {
+            SessionState.SetBool(Anahtar + ".Ev", true); Kisa("00a0_NoraEvi3B");
+        }
+        /// <summary>"-dil en" verilirse oyun o dilde açılır; testin kendisi aynıdır.</summary>
+        static void DilYaz(string klasor) { var a = Environment.GetCommandLineArgs(); int i = Array.IndexOf(a, "-dil"); if (i >= 0 && i + 1 < a.Length) File.WriteAllText(Path.Combine(klasor, "ayarlar.json"), JsonUtility.ToJson(new SettingsData { language = a[i + 1] })); }
+        static readonly HashSet<string> cevrilmemis = new HashSet<string>(), tasanlar = new HashSet<string>(); static double sonTarama; static int taranan;
+        /// <summary>Ekranda görünen her yazıya bakar: İngilizcede Türkçe kalan var mı, kutusundan taşan var mı.</summary>
+        static void Tara()
+        {
+            if (EditorApplication.timeSinceStartup - sonTarama < .4) return; sonTarama = EditorApplication.timeSinceStartup;
+            void Bak(Component c, string m, Vector2 ister, bool sarar) 
+            {
+                if (string.IsNullOrWhiteSpace(m)) return; taranan++; string yol = c.transform.parent ? c.transform.parent.name + "/" + c.name : c.name;
+                if (Dil.Kod != Dil.KaynakDil && m != "Türkçe" && m != "Language / Dil" && (m.IndexOfAny("çğıöşüÇĞİÖŞÜ".ToCharArray()) >= 0 || (Dil.Var(m) && Dil.T(m) != m))) cevrilmemis.Add(yol + ": " + m);
+                if (c.transform is RectTransform r && c.transform.parent is RectTransform u) { float w = Mathf.Max(r.rect.width, u.rect.width), h = Mathf.Max(r.rect.height, u.rect.height); if (ister.y > h + 3 || (!sarar && ister.x > w + 3)) tasanlar.Add($"{yol} ({ister.x:F0}x{ister.y:F0} / {w:F0}x{h:F0}): {m}"); }
+            }
+            foreach (var t in Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None)) if (t.isActiveAndEnabled) { bool sar = t.textWrappingMode != TextWrappingModes.NoWrap; var q = t.enableAutoSizing ? new Vector2(t.preferredWidth * t.fontSizeMin / t.fontSizeMax, 0) : sar ? new Vector2(0, t.GetPreferredValues(t.text, t.rectTransform.rect.width, 0).y) : new Vector2(t.preferredWidth, 0); Bak(t, t.text, q, sar); }
+            foreach (var t in Object.FindObjectsByType<Text>(FindObjectsSortMode.None)) if (t.isActiveAndEnabled) Bak(t, t.text, new Vector2(t.preferredWidth, t.preferredHeight), t.horizontalOverflow == HorizontalWrapMode.Wrap);
+        }
+        static void DilSonucu()
+        {
+            foreach (var m in Dil.Eksikler) cevrilmemis.Add("çevirisi yok: " + m); Kontrol($"dil {Dil.Kod}: ekranda çevrilmemiş yazı yok ({cevrilmemis.Count}; {taranan} yazı bakıldı)", cevrilmemis.Count == 0); foreach (var x in cevrilmemis) rapor.AppendLine("   " + x.Replace("\n", " / "));
+            Kontrol($"kutusundan taşan yazı yok ({tasanlar.Count})", tasanlar.Count == 0); foreach (var x in tasanlar) rapor.AppendLine("   " + x.Replace("\n", " / "));
+        }
+        /// <summary>Karakter kartları: sekiz kart tek tek gerçek tıklamayla açılır ve kapanır.</summary>
+        static IEnumerator Kartlar(string yer)
+        {
+            yield return Bekle(() => Bul<ProfilePanel>() && !Bul<ProfilePanel>().Moving, "kart sayfası"); var pp = Bul<ProfilePanel>(); string[] sira = { "Nora", "Nova", "Tavsan", "Isimsiz", "KopruBekcisi", "Kus", "Anne", "Baba" };
+            var gorunen = pp.GetComponentsInChildren<Button>().Where(b => b.name.StartsWith("Kart_")).Select(b => b.name.Substring(5)).ToList(); Kontrol($"{yer}: sekiz kart sırasıyla görünüyor ({string.Join(", ", gorunen)})", gorunen.SequenceEqual(sira)); yield return Foto($"kartlar_{yer}");
+            foreach (var id in sira)
+            {
+                var c = GameManager.Instance.Config.characters.First(x => x.id == id); yield return Bas(pp.CardButton(c), id + " kartı"); yield return Bekle(() => !pp.Moving, "kartın açılması", 4); bool acik = pp.Current == c; if (yer == "oyun") yield return Foto("kart_" + id);
+                var k = (RectTransform)Ad("KartPaneli/AcikKart/Kart").transform; var kose = new Vector3[4]; k.GetWorldCorners(kose); var tuval = (RectTransform)k.GetComponentInParent<Canvas>().rootCanvas.transform; bool sigar = kose.All(x => tuval.rect.Contains((Vector2)tuval.InverseTransformPoint(x)));
+                yield return Bas("KartPaneli/AcikKart/Kart/Kapat"); yield return Bekle(() => !pp.Moving, "kartın kapanması", 4); Kontrol($"{yer}: {id} kartı açılıyor, ekrana sığıyor, kapanıyor", acik && sigar && !pp.Current && pp.gameObject.activeSelf);
+            }
+            yield return Bas("KartPaneli/Pencere/Kapat"); yield return Bekle(() => !Bul<ProfilePanel>(), "kart sayfasının kapanması", 4);
+        }
+        static IEnumerator DilDegistir(string kod) { yield return Bas(Bul<SettingsPanel>().LanguageButton(kod), "dil düğmesi " + kod); yield return .1f; }
+        static string KayitliDil() => JsonUtility.FromJson<SettingsData>(File.ReadAllText(Path.Combine(SaveManager.Folder, "ayarlar.json"))).language;
+        static void Kisa(string dugum)
+        {
+            string k = Path.Combine(Cikti, "test-kayit"); if (Directory.Exists(k)) Directory.Delete(k, true); Directory.CreateDirectory(k); File.WriteAllText(Path.Combine(k, "kayit.json"), JsonUtility.ToJson(new SaveData { chapterId = "bolum01", nodeId = dugum })); DilYaz(k);
+            SessionState.SetBool(Anahtar, true); EditorUtility.audioMasterMute = true; EditorSceneManager.OpenScene(VNYol.Menu); Bagla(); EditorApplication.EnterPlaymode();
+        }
+        static IEnumerator YalnizEv() { yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node, "devam et"); yield return EvSenaryosu(); }
         static void Bagla()
         {
             SaveManager.FolderOverride = Path.Combine(Cikti, "test-kayit"); bas = EditorApplication.timeSinceStartup; EditorApplication.update += Adim;
@@ -42,8 +96,8 @@ namespace NoraVN.EditorTools
         static void Adim()
         {
             if (EditorApplication.timeSinceStartup - bas > 1500) { Kontrol("süre sınırı (1500 sn)", false); Son(); return; }
-            if (!EditorApplication.isPlaying) return; if (EditorApplication.isPaused) EditorApplication.isPaused = false;
-            if (is_.Count == 0) is_.Push(Senaryo()); if (EditorApplication.timeSinceStartup < bekle) return;
+            if (!EditorApplication.isPlaying) return; if (EditorApplication.isPaused) EditorApplication.isPaused = false; Tara();
+            if (is_.Count == 0) is_.Push(SessionState.GetBool(Anahtar + ".Ev", false) ? YalnizEv() : SessionState.GetBool(Anahtar + ".Mektup", false) ? YalnizMektup() : SessionState.GetBool(Anahtar + ".Mezar", false) ? YalnizMezar() : Senaryo()); if (EditorApplication.timeSinceStartup < bekle) return;
             try
             {
                 var e = is_.Peek(); if (!e.MoveNext()) { is_.Pop(); if (is_.Count == 0) Son(); return; }
@@ -53,10 +107,12 @@ namespace NoraVN.EditorTools
         }
         static void Son()
         {
-            EditorApplication.update -= Adim; SessionState.SetBool(Anahtar, false); Kontrol($"Console'da hata yok ({konsol.Count})", konsol.Count == 0); foreach (var k in konsol) rapor.AppendLine("   konsol: " + k);
+            EditorApplication.update -= Adim; SessionState.SetBool(Anahtar, false); SessionState.SetBool(Anahtar + ".Ev", false); SessionState.SetBool(Anahtar + ".Mektup", false); SessionState.SetBool(Anahtar + ".Mezar", false); EditorUtility.audioMasterMute = false; DilSonucu(); Kontrol($"Console'da hata yok ({konsol.Count})", konsol.Count == 0); foreach (var k in konsol) rapor.AppendLine("   konsol: " + k);
             rapor.AppendLine($"SONUÇ: {gecen} geçti, {hata} kaldı"); File.WriteAllText(Path.Combine(Cikti, "test_raporu.txt"), rapor.ToString()); Debug.Log("[NoraVN.Test]\n" + rapor); EditorApplication.Exit(hata == 0 ? 0 : 2);
         }
-        static void Kontrol(string ad, bool ok) { rapor.AppendLine((ok ? "GEÇTİ  " : "KALDI  ") + ad); if (ok) gecen++; else hata++; }
+        /// <summary>3B evin testi (NoraVNKopru/Editor bağlar).</summary>
+        public static Func<IEnumerator> EvSenaryosu, MezarSenaryosu;
+        public static void Kontrol(string ad, bool ok) { rapor.AppendLine((ok ? "GEÇTİ  " : "KALDI  ") + ad); if (ok) gecen++; else hata++; }
         static T Bul<T>() where T : Object => Object.FindFirstObjectByType<T>();
         static GameObject Ad(string yol) { foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None)) { var t = c.transform.Find(yol); if (t) return t.gameObject; } return null; }
 
@@ -94,17 +150,17 @@ namespace NoraVN.EditorTools
         static void Tasma(StoryChapter b)
         {
             var d = Bul<DialogueManager>(); var govde = Ad("HikayeKatmani/DiyalogKutusu/Metin").GetComponent<TMP_Text>(); var kutu = (RectTransform)govde.transform.parent; float yuk = kutu.rect.height - 68; var tasan = new List<string>();
-            foreach (var n in b.nodes) { for (int i = 0; i < n.lines.Count; i++) { var l = n.lines[i]; float sol = l.speaker && l.speaker.Portrait(l.expression) ? 270 : 90; float h = govde.GetPreferredValues(l.text, kutu.rect.width - sol - 100, 0).y; if (h > yuk) tasan.Add($"{n.id} satır {i + 1} ({h:F0}/{yuk:F0})"); } }
+            foreach (var n in b.nodes) { for (int i = 0; i < n.lines.Count; i++) { var l = n.lines[i]; float sol = l.speaker && l.speaker.Portrait(l.expression) ? 270 : 90; float h = govde.GetPreferredValues(Dil.T(l.text), kutu.rect.width - sol - 100, 0).y; if (h > yuk) tasan.Add($"{n.id} satır {i + 1} ({h:F0}/{yuk:F0})"); } }
             var m = Bul<StoryManager>() ? Object.FindFirstObjectByType<InspectView>(FindObjectsInactive.Include).transform.Find("NesneMetni/Metin").GetComponent<TMP_Text>() : null;
-            foreach (var n in b.nodes) foreach (var s in n.inspectSpots) { float h = m.GetPreferredValues(s.text, 1320, 0).y; if (h > 152) tasan.Add($"{n.id} nesne {s.name} ({h:F0}/152)"); if (s.area.xMin < 0 || s.area.yMin < 0 || s.area.xMax > 1920 || s.area.yMax > 1080) tasan.Add($"{n.id} nesne {s.name}: görselin dışında"); }
+            foreach (var n in b.nodes) foreach (var s in n.inspectSpots) { float h = m.GetPreferredValues(Dil.T(s.text), 1320, 0).y; if (h > 152) tasan.Add($"{n.id} nesne {s.name} ({h:F0}/152)"); if (s.area.xMin < 0 || s.area.yMin < 0 || s.area.xMax > 1920 || s.area.yMax > 1080) tasan.Add($"{n.id} nesne {s.name}: görselin dışında"); }
             Kontrol($"bütün metinler kutulara sığıyor ({tasan.Count} taşma)", tasan.Count == 0); foreach (var t in tasan) rapor.AppendLine("   " + t);
             Kontrol("oyunda yer tutucu metin kalmadı", !b.nodes.Any(n => n.lines.Any(l => l.text.Contains("[Yer tutucu]")) || n.choices.Any(c => c.text.Contains("[Yer tutucu]")) || n.choicePrompt.Contains("[Yer tutucu]")));
         }
         /// <summary>Fanuslarda büyüteç: nesneye gerçek tıklama, metin, yaklaştıkça yükselen ses.</summary>
         static IEnumerator Fanuslar()
         {
-            yield return Bas("HikayeKatmani/Buyutec"); yield return .4f; var v = Bul<InspectView>(); var n = Bul<StoryManager>().Node; Kontrol($"fanuslarda incelenecek nesneler işaretli ({v.MarkerCount})", v.MarkerCount == n.inspectSpots.Count && v.MarkerCount >= 8); yield return Foto("inceleme_fanus_1");
-            var isaretler = GameObject.Find("ArkaPlan/Simdiki").transform; foreach (var s in n.inspectSpots.Where(x => x.sound))
+            yield return Bas("HikayeKatmani/Buyutec"); yield return .4f; var v = Bul<InspectView>(); var n = Bul<StoryManager>().Node; Kontrol($"fanuslarda incelenecek nesneler işaretli ({v.MarkerCount})", v.MarkerCount == n.inspectSpots.Count(x => !x.hidden) && v.MarkerCount >= 5); yield return Foto("inceleme_fanus_1");
+            var isaretler = GameObject.Find("ArkaPlan/Simdiki").transform; foreach (var s in n.inspectSpots.Where(x => x.sound && !x.hidden))
             {
                 v.PointerOverride = new Vector2(s.area.center.x, s.area.center.y); yield return 1.2f; float yakin = v.VolumeOf(s.name); v.PointerOverride = new Vector2(s.area.center.x < 960 ? 1900 : 20, 20); yield return 1.2f; float uzak = v.VolumeOf(s.name); Kontrol($"{s.name}: yakında ses {yakin:F2}, uzakta {uzak:F2}", yakin > .2f && uzak < .02f);
                 if (s.once) { yield return s.sound.length; v.PointerOverride = s.area.center; yield return .8f; Kontrol($"{s.name}: sesi yalnızca bir kez duyuluyor", !v.IsPlaying(s.name)); v.PointerOverride = new Vector2(20, 20); yield return .8f; }
@@ -117,12 +173,14 @@ namespace NoraVN.EditorTools
         {
             Directory.CreateDirectory(Cikti); var sorun = VNDenetim.Hatalar(); Kontrol($"hikâye verisi denetimi ({sorun.Count} sorun)", sorun.Count == 0); foreach (var s in sorun) rapor.AppendLine("   " + s);
             // --- ana menü
-            yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; Kontrol("kayıt yokken Devam Et kapalı", !Bul<MainMenu>().CanResume); yield return Foto("01_ana_menu");
-            yield return Bas("Dugme_2"); Kontrol("ayarlar ana menüden açılıyor", Ad("AyarlarPaneli").activeSelf); yield return Foto("02_ayarlar"); Bul<SettingsPanel>().MusicSlider.value = .35f; yield return Bas("AyarlarPaneli/Pencere/Kapat");
-            yield return Bas("Dugme_3"); Kontrol("çıkışta onay soruluyor", Ad("OnayPenceresi").activeSelf); yield return Bas("OnayPenceresi/Pencere/Vazgec"); yield return Bas("Dugme_0");
+            yield return Bekle(() => Bul<MainMenu>(), "ana menü"); SesDinle(); yield return .5f; Kontrol("kayıt yokken Devam Et kapalı", !Bul<MainMenu>().CanResume); yield return Foto("01_ana_menu");
+            yield return Bas("Arka/Dugme_2"); Kontrol("ayarlar ana menüden açılıyor", Ad("AyarlarPaneli").activeSelf); yield return Foto("02_ayarlar"); Bul<SettingsPanel>().MusicSlider.value = .35f;
+            { string ilk = Dil.Kod, oteki = ilk == "tr" ? "en" : "tr"; var baslik = Ad("AyarlarPaneli/Pencere/Baslik").GetComponent<TMP_Text>(); var basla = Ad("Arka/Dugme_0/Yazi").GetComponent<TMP_Text>(); string b0 = basla.text, a0 = baslik.text; yield return DilDegistir(oteki); Kontrol($"dil değişince yazılar hemen değişiyor ({a0} > {baslik.text}, {b0} > {basla.text})", baslik.text != a0 && basla.text != b0); Kontrol("dil seçimi dosyaya kaydediliyor", KayitliDil() == oteki); yield return Foto("02b_ayarlar_oteki_dil"); yield return DilDegistir(ilk); Kontrol("ilk dile geri dönülüyor", baslik.text == a0 && KayitliDil() == ilk); }
+            yield return Bas("AyarlarPaneli/Pencere/KartlarDugmesi"); yield return Kartlar("menu"); Kontrol("kartlar kapanınca ayarlar yerinde", Ad("AyarlarPaneli").activeSelf); yield return Bas("AyarlarPaneli/Pencere/Kapat");
+            yield return Bas("Arka/Dugme_3"); Kontrol("çıkışta onay soruluyor", Ad("OnayPenceresi").activeSelf); yield return Bas("OnayPenceresi/Pencere/Vazgec"); yield return Bas("Arka/Dugme_0");
             // --- yükleme
             yield return Bekle(() => Bul<LoadingScreen>(), "yükleme ekranı"); float once = -1; bool artan = true, gercek = true, foto = false; int ornek = 0; LoadingScreen y;
-            while ((y = Bul<LoadingScreen>()) && SceneManager.GetActiveScene().name == "VN_Yukleme") { if (y.Shown < once) artan = false; if (y.Shown > y.Real + .0001f) gercek = false; once = y.Shown; ornek++; if (!foto && y.Shown > .4f) { foto = true; yield return Foto("03_yukleme"); } yield return null; }
+            var kosu = new HashSet<int>(); while ((y = Bul<LoadingScreen>()) && SceneManager.GetActiveScene().name == "VN_Yukleme") { if (y.Shown < once) artan = false; if (y.Shown > y.Real + .0001f) gercek = false; once = y.Shown; ornek++; if (!foto && y.Shown > .4f) { foto = true; yield return Foto("03_yukleme"); } kosu.Add(y.Frame); yield return null; } Kontrol($"yükleme ekranında çocuk koşuyor ({kosu.Count} kare)", kosu.Count >= 10);
             Kontrol($"yükleme yüzdesi geri gitmeden %100'e ulaştı ({ornek} örnek, son {once:P0})", artan && once >= .999f); Kontrol("yüzde gerçek yükleme ilerlemesini aşmadı", gercek);
             // --- ilk düğüm, yazı efekti
             yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node && Bul<DialogueManager>().IsOpen, "ilk düğüm"); var st = Bul<StoryManager>(); var dl = Bul<DialogueManager>(); var ui = Bul<UIManager>(); var gm = GameManager.Instance;
@@ -134,43 +192,44 @@ namespace NoraVN.EditorTools
             yield return Bekle(() => dl.IsOpen, "nar ağacı metni"); yield return SatirGec(); yield return Bekle(() => st.Node.id == "0c_NarAnisi" && cp.IsVideoPlaying, "nar anısı videosu", 20); Kontrol("nar anısı videosu nar ağacından hemen sonra başlıyor", cp.IsVideoPlaying && !dl.IsOpen);
             double nv = 0; int nk = 0; double ns = EditorApplication.timeSinceStartup + 30; while (cp.IsVideoPlaying && EditorApplication.timeSinceStartup < ns) { nv = System.Math.Max(nv, cp.VideoTime); if (nk < 2 && cp.VideoTime > 2 + nk * 4) yield return Foto("nar_videosu_" + ++nk); yield return null; }
             Kontrol($"nar anısı videosu sonuna kadar oynadı ({nv:F1} sn)", nv > 9 && !cp.VideoFailed); yield return Bekle(() => dl.IsOpen, "nar anısı metni"); Kontrol("videodan sonra anlatım gerçek görselle geliyor", !Bul<BackgroundManager>().Current.placeholder); yield return 1.3f; yield return Foto("nar_anisi"); yield return DugumGec("0c");
-            yield return Bekle(() => st.Node.id == "00a_EvKoridor" && dl.IsOpen, "koridor"); Tasma(gm.Config.chapters[0]); yield return DugumGec("00a");
-            // --- ev: anahtar ve tablo
-            var mo = Bul<MinigameManager>(); yield return Bekle(() => mo.Active is SearchRoomGame, "koridor oyunu"); yield return Koridor((SearchRoomGame)mo.Active); yield return Bekle(() => st.Node.id.StartsWith("00b"), "oda"); Kontrol("kapıdan sonra gerçek tablo odası açılıyor", Bul<BackgroundManager>().Current.id == "TabloOdasi" && !Bul<BackgroundManager>().Current.placeholder); yield return SatirGec(); yield return 1.5f; yield return Foto("ev_tablo_odasi"); yield return DugumGec("00b"); yield return Bekle(() => mo.Active is JigsawGame, "tablo oyunu"); yield return Tablo((JigsawGame)mo.Active);
-            yield return Bekle(() => st.Node.id.StartsWith("00c"), "çatı katı"); Kontrol("tablodan sonra çatı katı açılıyor", Bul<BackgroundManager>().Current.id == "CatiKati"); yield return Bekle(() => dl.IsOpen, "çatı katı metni"); yield return 1.2f; yield return Foto("ev_cati_kati"); yield return DugumGec("00c_"); yield return Bekle(() => st.Node.id == "00c1_SaatiAlma" && dl.IsOpen, "saatin alınması"); Kontrol("saat alınınca yerde görünmüyor", Bul<BackgroundManager>().Current.id == "CatiKatiSaatsiz"); for (int i = 0; i < 3; i++) yield return SatirGec(); yield return 1.5f; Kontrol("elde tutulan saat yakından görünüyor", st.Line == 3 && st.Node.lines[st.Line].card && st.Node.lines[st.Line].text.Contains("08.59")); yield return Foto("saat_elde"); yield return DugumGec("00c");
-            var dp = Bul<CutscenePlayer>(); yield return Bekle(() => Bul<FallSequence>(), "düşüş sahnesi"); var du = Bul<FallSequence>(); float enCok = 0, sakin = 0; int kare = 0; float[] an = { 2.9f, 3.2f, 4.36f, 4.8f, 5.6f, 7.2f, 8.28f }; double dsn = EditorApplication.timeSinceStartup + 60; bool dugme = false;
-            while (du && !du.Finished && EditorApplication.timeSinceStartup < dsn) { if (du.Clock < 3.2f) sakin = Mathf.Max(sakin, du.ShakeAmount); enCok = Mathf.Max(enCok, du.ShakeAmount); dugme |= dp.CanContinue; if (kare < an.Length && du.Clock >= an[kare]) { float eski = Time.timeScale; Time.timeScale = 0; yield return Foto("dusus_" + ++kare); Time.timeScale = eski; } yield return null; }
-            Kontrol("düşüşten önce ekran sakin", sakin < 1); Kontrol($"darbede ekran sarsılıyor (en çok {enCok:F0} piksel)", enCok > 30); Kontrol("iki darbe var: tahta kırılması ve çarpma", !du || du.ImpactCount == 2); Kontrol("düşüş kendiliğinden ilerliyor, Devam düğmesi yok", !dugme); yield return Bekle(() => !dp.IsPlaying, "düşüşten dönüş"); Kontrol("düşüş sahnesi kapandı", SceneManager.sceneCount == 1);
+            Tasma(gm.Config.chapters[0]); yield return Bekle(() => st.Node.id == "00a0_NoraEvi3B", "3B ev"); Kontrol("nar anısından sonra 3B ev geliyor", st.Node.cutsceneScene == "NoraEvi"); yield return EvSenaryosu();
+            // --- konuşma sesi: menüde durur, satır geçilince kesilir
+            yield return Bekle(() => dl.IsOpen && st.Node.id.StartsWith("01"), "köprü metni"); yield return .6f; Kontrol("satırın sesi çalıyor", gm.Audio.VoicePlaying); yield return Bas("UstMenu/MenuDugmesi"); yield return .3f; Kontrol("menü açılınca ses duruyor", !gm.Audio.VoicePlaying); yield return Bas("UstMenu/MenuDugmesi"); yield return .2f; Kontrol("menü kapanınca ses sürüyor", gm.Audio.VoicePlaying); var onceki = gm.Audio.Voice; yield return SatirGec(); yield return null; Kontrol("satır geçilince önceki ses kesiliyor", onceki && gm.Audio.Voice != onceki);
             yield return Bekle(() => st.Node.id.StartsWith("01"), "1. düğüm"); Kontrol("çatı katından sonra ikinci evren köprüde başlıyor", Bul<BackgroundManager>().Current.id == "Kopru"); yield return DugumGec("01"); yield return Bekle(() => st.Node.id.StartsWith("02") && dl.IsOpen, "2. düğüm"); yield return SatirGec(); yield return 1.2f; Kontrol("köprüde Nova ve ikinci Nora yok", Bul<CharacterManager>().VisibleCount == 0 && !Bul<CharacterManager>().IsVisible(gm.Config.characters[0])); yield return Bas(Bul<ClickArea>(), "diyalog alanı"); yield return Foto("05_nora_konusuyor");
             // --- büyüteç
             yield return Bas("HikayeKatmani/Buyutec"); yield return .4f; var hg = Ad("HikayeKatmani").GetComponent<CanvasGroup>(); Kontrol("büyüteç diyaloğu ve karakterleri gizliyor", ui.Inspecting && hg.alpha == 0); int satir = st.Line; dl.Advance(); Kontrol("büyüteçte hikâye ilerlemiyor", st.Line == satir);
             Bul<BackgroundManager>().ZoomBy(.6f); yield return .6f; yield return Foto("06_buyutec"); yield return Bas("Inceleme/GeriDon"); Kontrol("geri dönünce diyalog geliyor", !ui.Inspecting && hg.alpha == 1); yield return .5f;
             // --- üst menü
             yield return Bas("UstMenu/MenuDugmesi"); yield return Foto("07_ust_menu"); dl.Advance(); Kontrol("menü açıkken hikâye duruyor", st.Line == satir && ui.Blocked);
-            yield return Bas("UstMenu/MenuListesi/Secenek_0"); Kontrol("karakter profili açılıyor", Ad("ProfilPaneli").activeSelf); yield return Foto("08_profil"); Bul<ProfilePanel>().Show(gm.Config.characters[3]); yield return Foto("08b_profil_baba"); Bul<ProfilePanel>().Show(gm.Config.characters[2]); yield return Foto("08c_profil_anne"); yield return Bas("ProfilPaneli/Pencere/Kapat");
-            yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_4"); Kontrol("oyundan çıkışta onay soruluyor", Ad("OnayPenceresi").activeSelf); yield return Foto("09_cikis_onayi"); yield return Bas("OnayPenceresi/Pencere/Vazgec"); yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_2"); Kontrol("ayarlar oyunda açılıyor", Ad("AyarlarPaneli").activeSelf); yield return Bas("AyarlarPaneli/Pencere/Kapat");
+            yield return Bas("UstMenu/MenuListesi/Secenek_0"); yield return Kartlar("oyun"); Kontrol("kartlara bakmak hikâyeyi ilerletmiyor", st.Line == satir);
+            yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_4"); Kontrol("oyundan çıkışta onay soruluyor", Ad("OnayPenceresi").activeSelf); yield return Foto("09_cikis_onayi"); yield return Bas("OnayPenceresi/Pencere/Vazgec"); yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_2"); Kontrol("ayarlar oyunda açılıyor", Ad("AyarlarPaneli").activeSelf);
+            { string ilk = Dil.Kod, oteki = ilk == "tr" ? "en" : "tr", kayit = File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")); var govde = Ad("HikayeKatmani/DiyalogKutusu/Metin").GetComponent<TMP_Text>(); string m0 = govde.text; yield return DilDegistir(oteki); Kontrol($"ekrandaki diyalog yarıda dil değiştiriyor ({m0} > {govde.text})", govde.text != m0 && govde.text.Length > 0); Kontrol("dil değişimi hikâye kaydına ve yerine dokunmuyor", File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")) == kayit && st.Line == satir); yield return Foto("09b_oteki_dil"); yield return DilDegistir(ilk); Kontrol("diyalog ilk diline dönüyor", govde.text == m0); }
+            yield return Bas("AyarlarPaneli/Pencere/Kapat");
             // --- seçim ve puan
             yield return DugumGec("02"); var ch = Bul<ChoiceManager>(); yield return Bekle(() => ch.IsOpen, "seçenekler"); Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[0].onClick.Invoke(); Kontrol("seçenek açılır açılmaz gelen tık seçim yapmıyor", ch.IsOpen); Kontrol("iki seçenek görünüyor", ch.Count == 2); yield return .4f; yield return Foto("10_secenek"); int onceP = gm.Stats.Total(gm.Config);
             yield return Bas(Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[0], "1. seçenek"); Kontrol("seçim puan kazandırıyor", gm.Stats.Total(gm.Config) == onceP + 1); Kontrol("önemli karar kayda geçiyor", gm.Save.Current.decisions.Exists(d => d.key == "kopru_karari"));
-            yield return Bekle(() => st.Node.id.StartsWith("03"), "3. düğüm"); yield return .4f; yield return SatirGec(); yield return 1f; if (dl.IsTyping) yield return Bas(Bul<ClickArea>(), "diyalog alanı"); Kontrol("köprü cini kendi görseli ve portresiyle sahnede", st.Node.lines[st.Line].speaker.id == "KopruBekcisi" && !st.Node.lines[st.Line].speaker.placeholder && st.Node.lines[st.Line].speaker.expressions.Count == 4); Kontrol("bekçi sahneye tek başına giriyor, ikinci Nora yok", Bul<CharacterManager>().VisibleCount == 1 && !Bul<CharacterManager>().IsVisible(gm.Config.characters[0])); Kontrol("özellik adları Cesaret, Şefkat, Hafıza", string.Join(",", gm.Config.stats.Select(s => s.displayName)) == "Cesaret,Şefkat,Hafıza"); yield return Foto("11_bekci");
+            yield return Bekle(() => st.Node.id == "02a_KenaraYaklas" && dl.IsOpen, "köprü seçiminin sonucu"); yield return Foto("kopru_sonuc"); yield return SatirGec(); yield return Bekle(() => st.Node.id.StartsWith("03"), "3. düğüm"); yield return .4f; yield return SatirGec(); yield return 1f; if (dl.IsTyping) yield return Bas(Bul<ClickArea>(), "diyalog alanı"); Kontrol("köprü cini kendi görseli ve portresiyle sahnede", st.Node.lines[st.Line].speaker.id == "KopruBekcisi" && !st.Node.lines[st.Line].speaker.placeholder && st.Node.lines[st.Line].speaker.expressions.Count == 4); Kontrol("bekçi sahneye tek başına giriyor, ikinci Nora yok", Bul<CharacterManager>().VisibleCount == 1 && !Bul<CharacterManager>().IsVisible(gm.Config.characters[0])); Kontrol("özellik adları Cesaret, Şefkat, Hafıza", string.Join(",", gm.Config.stats.Select(s => s.displayName)) == "Cesaret,Şefkat,Hafıza"); yield return Foto("11_bekci");
             yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_1"); yield return .2f; yield return Foto("12_puanlar"); yield return Bas("PuanPaneli/Pencere/Kapat");
             // --- ana menüye dön, devam et
             int l0 = st.Line, p0 = gm.Stats.Total(gm.Config); yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_3"); yield return Bas("OnayPenceresi/Pencere/Evet"); yield return Bekle(() => Bul<MainMenu>(), "ana menüye dönüş"); yield return .4f;
-            Kontrol("kayıt varken Devam Et açık", Bul<MainMenu>().CanResume); gm.Stats.ResetAll(gm.Config); yield return Bas("Dugme_0"); Kontrol("kayıt varken yeni oyun uyarı veriyor", Ad("OnayPenceresi").activeSelf); yield return Bas("OnayPenceresi/Pencere/Vazgec"); yield return Bas("Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node && Bul<DialogueManager>().IsOpen, "devam et");
+            Kontrol("kayıt varken Devam Et açık", Bul<MainMenu>().CanResume); gm.Stats.ResetAll(gm.Config); yield return Bas("Arka/Dugme_0"); Kontrol("kayıt varken yeni oyun uyarı veriyor", Ad("OnayPenceresi").activeSelf); yield return Bas("OnayPenceresi/Pencere/Vazgec"); yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node && Bul<DialogueManager>().IsOpen, "devam et");
             st = Bul<StoryManager>(); dl = Bul<DialogueManager>(); Kontrol($"Devam Et aynı düğüm ve satırdan açılıyor ({st.Node.id}, satır {st.Line + 1})", st.Node.id.StartsWith("03") && st.Line == l0); Kontrol("puanlar kayıttan geliyor", gm.Stats.Total(gm.Config) == p0); Kontrol("sahnedeki karakterler geri geliyor", Bul<CharacterManager>().VisibleCount == 1); Kontrol("tek sistem nesnesi var", Object.FindObjectsByType<GameManager>(FindObjectsSortMode.None).Length == 1);
             // --- bölümün kalanı
-            var gorulen = new HashSet<string> { "0a", "0b", "0c", "00a", "00b", "00c", "00c1", "00d", "01", "02", "03" }; var noraK = gm.Config.characters[0]; bool anneGeldi = false, novaErken = false; var novaK = gm.Config.characters[1]; var cekilen = new HashSet<string>(); double sinir = EditorApplication.timeSinceStartup + 900; var cu = Bul<CutscenePlayer>(); var mg = Bul<MinigameManager>(); ch = Bul<ChoiceManager>(); var son = Ad("BolumSonu");
+            var gorulen = new HashSet<string> { "0a", "0b", "0c", "00a0", "01", "02", "03" }; var noraK = gm.Config.characters[0]; bool anneGeldi = false, novaErken = false, suBakildi = false; var novaK = gm.Config.characters[1]; var cekilen = new HashSet<string>(); double sinir = EditorApplication.timeSinceStartup + 900; var cu = Bul<CutscenePlayer>(); var mg = Bul<MinigameManager>(); ch = Bul<ChoiceManager>(); var son = Ad("BolumSonu");
             while (!son.activeSelf && EditorApplication.timeSinceStartup < sinir)
             {
                 string no = st.Node.id.Split('_')[0]; if (gorulen.Add(no)) { if (no == "09") Kontrol("Fanusların ülkesine varmadan 08:59 oynandı", gm.Save.Current.completedMinigames.Contains("YolAyrimi0859")); if (st.Node.background.id == "Kopru") Kontrol("köprüde ikinci Nora yok: olay " + no, !Bul<CharacterManager>().IsVisible(noraK)); }
-                if (st.Node.cutsceneScene is "VN_KusMektup" or "LetterIntroduction" or "IkinciEvrenTanitim" or "PocketWatchPrototype" or "LumiLabirent" or "HouseFire" or "YananEv_BirinciKat" or "Mezarlik" or "LetheGolu") { if (cu.IsPlaying) { if (st.Node.cutsceneScene == "LetheGolu") yield return Lethe(); yield return Sahne(cu, st.Node, no); } else if (mg.Active is ClockCodeGame sa) yield return Saat(sa); else if (ch.IsOpen) { Kontrol("yangında üç seçenek var", ch.Count == 3); yield return .5f; yield return Foto("yangin_secenek"); yield return Bas(Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[2], "inkâr et"); } else if (dl.IsOpen) yield return SatirGec(); yield return null; continue; }
+                if (st.Node.cutsceneScene is "VN_KusMektup" or "LetterIntroduction" or "IkinciEvrenTanitim" or "PocketWatchPrototype" or "LumiLabirent" or "HouseFire" or "YananEv_BirinciKat" or "Mezarlik" or "LetheGolu") { if (cu.IsPlaying) { if (st.Node.cutsceneScene == "LetheGolu") yield return Lethe(); if (st.Node.cutsceneScene == "Mezarlik") { yield return MezarSenaryosu(); yield return Bekle(() => !cu.IsPlaying, "mezarlık dönüşü"); Kontrol("Mezarlik kapandı", !SceneManager.GetSceneByName("Mezarlik").isLoaded); continue; } yield return Sahne(cu, st.Node, no); } else if (mg.Active is ClockCodeGame sa) yield return Saat(sa); else if (ch.IsOpen) { Kontrol("yangında üç seçenek var", ch.Count == 3); yield return .5f; yield return Foto("yangin_secenek"); yield return Bas(Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[2], "inkâr et"); } else if (dl.IsOpen) yield return SatirGec(); yield return null; continue; }
                 if (cu.IsPlaying && st.Node.cutsceneScene == "DilekAgaci" && cekilen.Add("dilek")) yield return Dilek();
+                if (cu.IsPlaying && no == "09d" && cekilen.Add("satis")) { yield return Bekle(() => cu.IsVideoPlaying, "satılan anı videosu", 20); Kontrol("anı satışında seçenek çıkmıyor", !ch.IsOpen); double gv = 0; bool f1 = false; while (cu.IsVideoPlaying) { gv = System.Math.Max(gv, cu.VideoTime); if (!f1 && cu.VideoTime > 4) { f1 = true; yield return Foto("satis_videosu"); } yield return null; } Kontrol($"satılan anı sonuna kadar oynadı ({gv:F1} sn)", gv > 9 && !cu.VideoFailed); yield return Bekle(() => dl.IsOpen, "Nora'nın mızmızlanması", 10); yield return .8f; Kontrol("satıştan sonra Nora ile Tempus sahnede", Bul<CharacterManager>().VisibleCount == 2 && st.Node.lines[st.Line].speaker.id == "Nora"); yield return Foto("satis_sonrasi"); }
                 if (cu.IsPlaying && no == "13b" && cekilen.Add("gemi")) { yield return Bekle(() => cu.IsVideoPlaying, "kâğıt gemi videosu", 20); double gv = 0; int gk = 0; while (cu.IsVideoPlaying) { gv = System.Math.Max(gv, cu.VideoTime); if (gk < 2 && cu.VideoTime > 2 + gk * 4) yield return Foto("gemi_videosu_" + ++gk); yield return null; } Kontrol($"seçilen anının videosu sonuna kadar oynadı ({gv:F1} sn)", gv > 9 && !cu.VideoFailed); }
                 if (cu.IsPlaying) { yield return Bekle(() => cu.CanContinue || !cu.IsPlaying, "hazır sahne", 50); if (cu.CanContinue) { Kontrol($"hazır sahne oynadı: {st.Node.cutsceneScene}", SceneManager.GetSceneByName(st.Node.cutsceneScene).isLoaded); yield return Foto("hazir_sahne_" + no); yield return Bas("Devam");
                     if (st.Node.memoryVideo) { yield return Bekle(() => cu.IsVideoPlaying, "anı videosu", 20); Kontrol("kurdeleden sonra anı videosu başlıyor", cu.IsVideoPlaying && !cu.CanContinue); double son0 = 0; int vk = 0; double vs = EditorApplication.timeSinceStartup + 30; while (cu.IsVideoPlaying && EditorApplication.timeSinceStartup < vs) { son0 = System.Math.Max(son0, cu.VideoTime); if (vk < 3 && cu.VideoTime > 1.5 + vk * 3.5) yield return Foto("ani_dilek_" + ++vk); yield return null; } Kontrol($"anı videosu sonuna kadar oynadı ({son0:F1} sn)", son0 > st.Node.memoryVideo.length - .6 && !cu.VideoFailed); }
                      yield return Bekle(() => !cu.IsPlaying, "hazır sahneden dönüş", 25); Kontrol("hazır sahne kapandı", SceneManager.sceneCount == 1); } continue; }
                 if (mg.Active is RouteMapGame yol) { yield return Yol(yol); continue; } if (mg.Active is DirectionGame yn) { yield return Yon(yn); continue; } if (mg.Active is ClockCodeGame saat) { yield return Saat(saat); continue; } if (mg.Active is MemoryPuzzleGame pz) { yield return Puzzle(pz); continue; }
                 if (ch.IsOpen) { yield return .3f; yield return Foto("son_secim"); yield return Bas(Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[0], "anıyı gör"); yield return null; continue; }
+                if (no == "08" && dl.IsOpen && !suBakildi) { suBakildi = true; var su = gm.Audio.GetComponents<AudioSource>().First(a => a.clip && a.clip == gm.Audio.Ambience); yield return 1.8f; Kontrol($"çeşmede konuşurken su sesi kısık ({su.volume:F2})", su.volume > .1f && su.volume < .22f); }
+                if (no == "14" && dl.IsOpen && cekilen.Add("cin" + st.Line)) { yield return 1.1f; var cinK = gm.Config.characters.First(c => c.id == "KopruBekcisi"); bool gor = Bul<CharacterManager>().IsVisible(cinK); if (st.Line < 2) yield return Foto("kopru_cin_" + (st.Line + 1)); if (st.Line == 1) Kontrol("taşlar yerinde durunca Köprü Cini gülümsüyor", gor && Object.FindObjectsByType<Image>(FindObjectsSortMode.None).Any(i => i.sprite && i.sprite.name == "CH_KopruBekcisi_Gulumser")); if (st.Line == 2) Kontrol("Nora karşıya geçerken cin kayboluyor", !gor); }
                 if (no == "15" && Bul<CharacterManager>().IsVisible(gm.Config.characters[2])) anneGeldi = true;
                 if (no == "04" && dl.IsOpen && st.Line == 1 && cekilen.Add("pelerin")) { for (int i = 1; i <= 4; i++) { yield return Foto("pelerin_" + i); yield return .35f; } Kontrol("pelerin pırıltıyla giyiliyor, sesi var", st.Node.lines[1].cardFrom && st.Node.lines[1].sound && st.Node.lines[1].card.name.Contains("Pelerin")); }
                 if (no == "08" && Bul<CharacterManager>().IsVisible(novaK)) { if (cekilen.Add("nova")) { yield return 1.2f; Kontrol("Nova çeşmede ilk kez görünüyor", !novaErken); yield return Foto("cesme_nova"); } } else if (no != "08") novaErken |= Bul<CharacterManager>().IsVisible(novaK);
@@ -179,10 +238,22 @@ namespace NoraVN.EditorTools
             }
             Kontrol("yol ayrımı arka planı gerçek görsel", !AssetDatabase.LoadAssetAtPath<BackgroundDefinition>(VNYol.Veri + "/ArkaPlanlar/YolAyrimi.asset").placeholder);
             Kontrol("Lethe Gölü arka planı gerçek görsel", !AssetDatabase.LoadAssetAtPath<BackgroundDefinition>(VNYol.Veri + "/ArkaPlanlar/LetheNehri.asset").placeholder);
-            Kontrol($"bütün düğümler oynandı ({gorulen.Count}/36; seçilmeyen iki yangın yolu dışında)", gorulen.Count == 36); Kontrol("sıra doğru: cin, tanıtım, Dilek Ağacı, tavşan, çeşme, kuş, yol ayrımı, cep saati, Lethe, Fanuslar, yangın, kabul, anı, mektup, köprü, hastane, mezarlık", string.Join(" ", gorulen).Contains("04 04b 05a 05 06 06a 08 07a 07 09a 09b 09c 10 10b 09 11a 11 11d 11e 13 13b 12 14 15 16")); Kontrol("bölüm sonu ekranı açıldı", son.activeSelf); Kontrol("anne hastanede konuştu, son sahne mezarlık", Bul<BackgroundManager>().Current.id == "Mezarlik" && anneGeldi); Kontrol("Nova çeşmeden başka yerde görünmedi", !novaErken); Kontrol("çizim ayarı 2B hâline döndü", QualitySettings.renderPipeline && QualitySettings.renderPipeline.name == "UniversalRP"); Kontrol("imleç serbest", Cursor.lockState == CursorLockMode.None && Cursor.visible); yield return .3f; yield return Foto("bolum_sonu");
+            Kontrol($"bütün düğümler oynandı ({gorulen.Count}/34; seçilmeyen iki yangın yolu dışında)", gorulen.Count == 34); Kontrol("sıra doğru: cin, tanıtım, Dilek Ağacı, tavşan, çeşme, kuş, yol ayrımı, cep saati, Lethe, Fanuslar, yangın, kabul, anı, mektup, köprü, hastane, mezarlık", string.Join(" ", gorulen).Contains("04 04b 05a 05 06 06a 08 07a 07 09a 09b 09c 10 10b 09 09d 11a 11 11d 11e 13 13b 12 12b 14 15 16")); Kontrol("bölüm sonu ekranı açıldı", son.activeSelf); Kontrol("anne hastanede konuştu, son sahne mezarlık", Bul<BackgroundManager>().Current.id == "Mezarlik" && anneGeldi); Kontrol("Nova çeşmeden başka yerde görünmedi", !novaErken); Kontrol("çizim ayarı 2B hâline döndü", QualitySettings.renderPipeline && QualitySettings.renderPipeline.name == "UniversalRP"); Kontrol("imleç serbest", Cursor.lockState == CursorLockMode.None && Cursor.visible); yield return .3f; yield return Foto("bolum_sonu");
+            SesKontrol(gm.Config.chapters[0]);
             var sv = gm.Save.Current; Kontrol($"dört mini oyun tamamlandı olarak kayıtlı ({string.Join(", ", sv.completedMinigames)})", sv.completedMinigames.Count == 4); Kontrol("toplam puan doğru: 2 seçim + 2 mini oyun + labirent = 8", gm.Stats.Total(gm.Config) == 8); Kontrol("kayıt dosyası diskte ve bölüm bitti işaretli", File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")).Contains("\"chapterFinished\": true")); Kontrol("ayar değişikliği dosyada", JsonUtility.FromJson<SettingsData>(File.ReadAllText(Path.Combine(SaveManager.Folder, "ayarlar.json"))).music is > .34f and < .36f);
             yield return Bas("BolumSonu/Pencere/AnaMenu"); yield return Bekle(() => Bul<MainMenu>(), "bölüm sonundan ana menü"); Kontrol("bölüm sonundan ana menüye dönülüyor", Bul<MainMenu>());
         }
+        static readonly HashSet<string> duyulan = new HashSet<string>();
+        /// <summary>Hazır sahnenin kendi kaynağından çalan ses (dua).</summary>
+        public static void Duyuldu(string ad) => duyulan.Add(ad);
+        static void SesDinle() { duyulan.Clear(); GameManager.Instance.Audio.VoiceStarted += c => duyulan.Add(c.name); }
+        /// <summary>Projedeki her seslendirme bağlı mı ve oynanan yolda gerçekten başladı mı.</summary>
+        static void SesKontrol(StoryChapter b)
+        {
+            var hepsi = AssetDatabase.FindAssets("t:AudioClip", new[] { VNSeslendirme.Klasor }).Select(g => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g))).ToList(); var eksik = hepsi.Where(a => !duyulan.Contains(a) && !a.StartsWith("VO_11c_") && a != "VO_02_KirikKopru_N02_Anlatici" && !a.StartsWith("VO_11b_")).ToList();
+            Kontrol($"seslendirmeler oyunda çaldı ({duyulan.Count}/{hepsi.Count}; seçilmeyen köprü ve yangın yolları dışında)", eksik.Count == 0); foreach (var a in eksik) rapor.AppendLine("   çalmadı: " + a);
+        }
+        // Koridor ve Tablo: evin 2B hâlinin testleri. 3B ev gelince akıştan çıktılar; 2B bölüme dönülürse Senaryo'dan çağrılır.
         static IEnumerator Koridor(SearchRoomGame g)
         {
             yield return null; Button N(string ad) => g.GetComponentsInChildren<Button>(true).First(b => b.name == "Nokta_" + ad); yield return Foto("ev_koridor"); yield return Bas(N("Soldaki kapı"), "soldaki kapı"); Kontrol("anahtarsız kapı açılmıyor", !g.Opened && g.Feedback.Contains("kilitli"));

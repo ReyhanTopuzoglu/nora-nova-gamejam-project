@@ -62,6 +62,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Mezarlik/Scenes/Mezarlik.unity
     guid: 85f2f4a4e13fa014484617325f455248
+  - enabled: 1
+    path: Assets/TerkEv/Scenes/NoraEvi.unity
+    guid: cd484b382005d6c4fbac91677bfe0375
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

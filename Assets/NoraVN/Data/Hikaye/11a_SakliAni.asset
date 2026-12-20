@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Nora, Fanuslar \xDClkesi'ndeki an\u0131lar\u0131n aras\u0131nda y\xFCr\xFCmeyi
@@ -41,6 +44,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 8300000, guid: 5fd3cc90bb9d8b541a12649477fe046b, type: 3}
+    voice: {fileID: 8300000, guid: 03af2fba39334854895f80ac1cd5d6a4, type: 3}
     pause: 0
   - text: "Nora'n\u0131n arad\u0131\u011F\u0131 an\u0131 sonunda kar\u015F\u0131s\u0131ndayd\u0131.
       Uzun zamand\u0131r zihninin derinliklerinde saklad\u0131\u011F\u0131, hat\u0131rlamaktan
@@ -53,6 +57,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 8300000, guid: fb90b2534ca9b6243b4883bcb150bfb6, type: 3}
+    voice: {fileID: 8300000, guid: 7a85747084c045f40a8a6f79949685b2, type: 3}
     pause: 1.2
   inspectSpots: []
   minigame: {fileID: 0}

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 00b1_Merdiven
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 00b1_Merdiven
+  title: "Tablo odas\u0131"
+  authorNote: "Yapbozdan sonra, \xE7at\u0131 kat\u0131ndan \xF6nce tek sat\u0131r."
+  background: {fileID: 11400000, guid: bf5ef5b5521ffa043bfd0d81f80852a0, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  ambienceVolume: 1
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "\u015Eu merdiven nereye \xE7\u0131k\u0131yor acaba?"
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 22caa8c9a805ce941be5452a2b91718f, type: 3}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: f399b5569b2dfbb4fb0dc9ad940ce9f1, type: 2}

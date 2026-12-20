@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 12c_MektupMetni
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 12c_MektupMetni
+  title: "Mektubun kalan\u0131"
+  authorNote: "Mektubun tamamlanan k\u0131sm\u0131. 12b sahnesinin i\xE7inde yaz\u0131l\u0131r,
+    ayr\u0131ca oynanmaz."
+  background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  ambienceVolume: 1
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "\"Hat\u0131rlamak bazen ac\u0131t\u0131r. \xC7\xFCnk\xFC baz\u0131 \u015Feyler
+      ne kadar istersen iste geri gelmez.\""
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 2c036a6790fb38b4081aa4160bb8b6b1, type: 3}
+    pause: 0.8
+  - text: "\"Ama sevgi, birinin yan\u0131nda oldu\u011Fu zamanla s\u0131n\u0131rl\u0131
+      de\u011Fildir. Ya\u015Fanan hi\xE7bir g\xFCzel an bo\u015Fa gitmez.\""
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: aaef8d00ec48dfe40a8d46cf9594e12a, type: 3}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 64b13472687aba64da918d36129bfab7, type: 2}

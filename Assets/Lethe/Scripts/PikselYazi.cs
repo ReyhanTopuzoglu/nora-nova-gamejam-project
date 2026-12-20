@@ -17,6 +17,7 @@ namespace LetheGolu
 
         void Ciz()
         {
+            string metin = NoraDili.Dil.T(this.metin);
             if (harfler == null) { var s = olculer.text.Trim().Split('\n').Select(l => l.Trim().Split(' ').Select(int.Parse).ToArray()).ToArray(); satir = s[0][0]; ust = s[0][1]; harfler = s.Skip(1).ToDictionary(h => h[0]); }
             int[] H(char c) => harfler.TryGetValue(c, out var h) ? h : harfler['?'];
             var r = GetComponent<SpriteRenderer>(); if (doku) Destroy(doku); if (string.IsNullOrEmpty(metin)) { r.sprite = null; return; }

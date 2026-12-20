@@ -11964,7 +11964,7 @@ MonoBehaviour:
   inscription: {fileID: 110865001}
   overflow: {fileID: 770817395}
   waterLoop: {fileID: 8300000, guid: 978c59171f8b03f48965a9e8c3203089, type: 3}
-  waterVolume: 0.45
+  waterVolume: 0.18
   waterFadeIn: 1.5
   drips:
   - {fileID: 8300000, guid: daf861a4bf631264fa704016a6cae335, type: 3}

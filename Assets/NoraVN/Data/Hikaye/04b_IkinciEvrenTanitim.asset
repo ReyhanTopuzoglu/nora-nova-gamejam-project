@@ -23,8 +23,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: IkinciEvrenTanitim
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Bu d\xFCnya unutulmu\u015F an\u0131lar\u0131n, kaybolmu\u015F zamanlar\u0131n
@@ -37,6 +40,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 12e6231864f9fdb44a54d743892e6fbd, type: 3}
     pause: 0
   - text: "Bu d\xFCnyan\u0131n da\u011Flar\u0131 ta\u015Ftan yap\u0131lmam\u0131\u015F.
       Hepsi bir zamanlar yanm\u0131\u015F mumlar\u0131n birikmesiyle olu\u015Fmu\u015F.
@@ -51,6 +55,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: a733ecc82631e2b4b98886ba6455ecfe, type: 3}
     pause: 0
   - text: "Bu d\xFCnyadaki \xE7i\xE7ekler bir zamanlar birinin dile\u011Fini, umudunu
       ya da sevgisini ta\u015F\u0131rd\u0131. Zaman ge\xE7tik\xE7e unutulan dileklerle
@@ -64,6 +69,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e60e6b867492aee408169176612c00e2, type: 3}
     pause: 0
   inspectSpots:
   - name: "Erimi\u015F mumlar"
@@ -77,6 +83,7 @@ MonoBehaviour:
       eriyen mum eski h\xE2line d\xF6nemiyor. T\u0131pk\u0131 ya\u015Fanan anlar\u0131n
       yeniden ya\u015Fanamamas\u0131 gibi."
     sound: {fileID: 0}
+    once: 0
   - name: "Duman bulutlar\u0131"
     area:
       serializedVersion: 2
@@ -88,6 +95,7 @@ MonoBehaviour:
       d\xF6n\xFC\u015F\xFCr. Bir zamanlar burada ya\u015Fananlar da b\xF6yledir.
       Olaylar sona erer, fakat geride b\u0131rakt\u0131klar\u0131 izler kaybolmaz."
     sound: {fileID: 0}
+    once: 0
   - name: "Solmu\u015F \xE7i\xE7ek"
     area:
       serializedVersion: 2
@@ -98,6 +106,7 @@ MonoBehaviour:
     text: "Ba\u015F\u0131n\u0131 e\u011Fmi\u015F, yapraklar\u0131 kurumu\u015F. Yine
       de sap\u0131ndan kopmam\u0131\u015F."
     sound: {fileID: 0}
+    once: 0
   - name: Kopuk kemer
     area:
       serializedVersion: 2
@@ -108,6 +117,7 @@ MonoBehaviour:
     text: "K\xF6pr\xFCn\xFCn kopan ta\u015Flar\u0131 yere d\xFC\u015Fmemi\u015F,
       havada as\u0131l\u0131 kalm\u0131\u015F."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

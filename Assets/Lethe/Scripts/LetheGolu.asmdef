@@ -1,1 +1,1 @@
-{ "name": "LetheGolu", "references": ["Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.2D.Runtime"], "autoReferenced": true }
+{ "name": "LetheGolu", "references": ["NoraDil", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.2D.Runtime"], "autoReferenced": true }

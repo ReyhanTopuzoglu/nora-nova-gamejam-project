@@ -41,4 +41,10 @@ MonoBehaviour:
     portrait: {fileID: 21300000, guid: d6a5ce79ced2b634f8b569fea6587a2c, type: 3}
   showInProfile: 1
   description: "Nora'n\u0131n ikiz karde\u015Fi."
+  cardOrder: 2
+  cardTitle: "Nora'n\u0131n ikizi"
+  cardText: "Nora'n\u0131n ikiz karde\u015Fi. Birlikte payla\u015Ft\u0131klar\u0131
+    bir nar, Nora'n\u0131n an\u0131lar\u0131nda s\u0131cac\u0131k durur."
+  quote: "\"\xC7e\u015Fmeler \xE7ok anlaml\u0131 ve sembolik \u015Feyler, de\u011Fil
+    mi Nora?\""
   traits: []

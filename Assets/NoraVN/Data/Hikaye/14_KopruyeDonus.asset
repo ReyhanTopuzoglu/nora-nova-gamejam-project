@@ -20,8 +20,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Bir zamanlar ge\xE7i\u015Fine izin vermeyen k\xF6pr\xFC art\u0131k \xF6n\xFCnde
@@ -29,34 +32,58 @@ MonoBehaviour:
       ilk kez yoluna devam etmesine engel olmuyordu."
     speaker: {fileID: 0}
     expression: 
-    stage: []
+    stage:
+    - character: {fileID: 11400000, guid: 0cb61932c7aa6184bb13a2c0bb9e99e0, type: 2}
+      hide: 0
+      slot: 3
+      pose: On
+      offset: {x: 0, y: 0}
+      scale: 1
+      flip: 0
     background: {fileID: 0}
     card: {fileID: 0}
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c6a3b933df44ab4488ebdbceb0392382, type: 3}
     pause: 0
   - text: "Nora ilk ad\u0131m\u0131n\u0131 att\u0131. Ta\u015Flar bu kez yerinde
       durdu."
     speaker: {fileID: 0}
     expression: 
-    stage: []
+    stage:
+    - character: {fileID: 11400000, guid: 0cb61932c7aa6184bb13a2c0bb9e99e0, type: 2}
+      hide: 0
+      slot: 3
+      pose: Gulumser
+      offset: {x: 0, y: 0}
+      scale: 1
+      flip: 0
     background: {fileID: 0}
     card: {fileID: 0}
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: b30c57f9bf3f28d4d8d7fc8c3e6beb17, type: 3}
     pause: 1
   - text: "Sonra bir ad\u0131m daha. Geride kalanlar\u0131 unutmadan kar\u015F\u0131ya
       ge\xE7ti."
     speaker: {fileID: 0}
     expression: 
-    stage: []
+    stage:
+    - character: {fileID: 11400000, guid: 0cb61932c7aa6184bb13a2c0bb9e99e0, type: 2}
+      hide: 1
+      slot: 3
+      pose: Gulumser
+      offset: {x: 0, y: 0}
+      scale: 1
+      flip: 0
     background: {fileID: 0}
     card: {fileID: 0}
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d287026ba6568e9488f7d1ddc99e9e08, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

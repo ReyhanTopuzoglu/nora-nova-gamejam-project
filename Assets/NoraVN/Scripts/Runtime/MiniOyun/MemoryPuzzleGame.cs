@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -46,7 +47,7 @@ namespace NoraVN
         public void Finish() { if (Solved) Complete(); }
         IEnumerator Memory()
         {
-            yield return new WaitForSecondsRealtime(.5f); memoryContinue.gameObject.SetActive(false); memoryImage.sprite = s.image; memoryCaption.text = s.memoryCaption; memoryRoot.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(.5f); memoryContinue.gameObject.SetActive(false); memoryImage.sprite = s.image; memoryCaption.Yaz(s.memoryCaption); memoryRoot.gameObject.SetActive(true);
             for (float t = 0; ; t += Time.unscaledDeltaTime)
             {
                 memoryRoot.alpha = Mathf.Clamp01(t / .8f); memoryImage.rectTransform.localScale = Vector3.one * (1 + Mathf.Min(.06f, t * .012f));

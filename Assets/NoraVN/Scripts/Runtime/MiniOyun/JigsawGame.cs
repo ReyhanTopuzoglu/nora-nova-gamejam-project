@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -24,7 +25,7 @@ namespace NoraVN
             Cut(); Scatter(); Draw();
         }
         void OnDestroy() { foreach (var o in made) Destroy(o); }
-        void Draw() => counter.text = $"{Placed} / {pieces.Count} parça";
+        void Draw() => counter.Yaz($"{Placed} / {pieces.Count} parça");
 
         // --- parçaları kesme
         static int Side(int c, int r, int yon) => ((c * 7 + r * 13 + yon * 5) % 3) == 0 ? -1 : 1;   // iki komşunun ortak kenarında çıkıntının yönü
@@ -73,7 +74,7 @@ namespace NoraVN
         {
             yield return new WaitForSecondsRealtime(.35f); complete.gameObject.SetActive(true); complete.transform.SetAsLastSibling();
             for (float t = 0; t < 1; t += Time.unscaledDeltaTime / .8f) { complete.color = new Color(1, 1, 1, t); yield return null; }
-            complete.color = Color.white; feedback.text = s.solvedMessage; finish.gameObject.SetActive(true);
+            complete.color = Color.white; feedback.Yaz(s.solvedMessage); GameManager.Instance.Audio.PlayVoice(s.solvedVoice); finish.gameObject.SetActive(true);
         }
         public void Finish() { if (Solved) Complete(); }
     }

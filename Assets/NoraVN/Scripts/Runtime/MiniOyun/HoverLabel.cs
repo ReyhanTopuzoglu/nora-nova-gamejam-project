@@ -1,3 +1,4 @@
+using NoraDili;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,7 +9,7 @@ namespace NoraVN
     public class HoverLabel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         public TMP_Text Label; public string Text;
-        public void OnPointerEnter(PointerEventData e) => Label.text = Text;
-        public void OnPointerExit(PointerEventData e) { if (Label.text == Text) Label.text = ""; }
+        public void OnPointerEnter(PointerEventData e) => Label.Yaz(Text);
+        public void OnPointerExit(PointerEventData e) { if (Dil.Kaynak(Label) == Text) Label.Yaz(""); }
     }
 }

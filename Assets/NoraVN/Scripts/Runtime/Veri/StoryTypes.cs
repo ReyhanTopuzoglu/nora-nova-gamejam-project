@@ -39,6 +39,7 @@ namespace NoraVN
         [Tooltip("Doluysa önce bu görsel görünür, pırıltılar arasında 'card' görseline dönüşür (pelerin giyme).")] public Sprite cardFrom;
         [Tooltip("Dönüşüm sırasında uçuşan pırıltının görseli.")] public Sprite cardSparkle;
         public AudioClip sound;
+        [Tooltip("Satırın seslendirmesi. Satır görününce başlar, satır geçilince susar.")] public AudioClip voice;
         [Tooltip("Bu satırdan önce kutu kapanır ve bu kadar saniye sessizlik olur.")] public float pause;
     }
 
@@ -50,6 +51,7 @@ namespace NoraVN
         [TextArea(2, 5)] public string text;
         [Tooltip("İmleç yaklaştıkça yükselen, uzaklaştıkça kısılan ses. Boş olabilir.")] public AudioClip sound;
         [Tooltip("Ses döngüye girmez, yaklaşınca yalnızca bir kez duyulur (kötü anılar).")] public bool once;
+        [Tooltip("Nesne güncel görselde yok: oyunda gösterilmez, metni ve sesi burada saklanır.")] public bool hidden;
     }
 
     [Serializable] public class StoryChoice

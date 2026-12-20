@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "\u0130\xE7erisi s\u0131cac\u0131kt\u0131. Hal\u0131ya g\xFCne\u015F vuruyor,
@@ -36,6 +39,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 3b906332fbf691140a56b0991259ad6e, type: 3}
     pause: 0
   - text: "San\u0131r\u0131m anahtar bir yerlerde olmal\u0131."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -46,6 +50,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: c09265c2d95bca54189f138622d184b9, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 11400000, guid: 25618249a68c6ee499fc069b903eb49f, type: 2}

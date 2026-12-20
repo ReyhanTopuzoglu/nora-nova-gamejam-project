@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: Ben neredeyim?
@@ -34,6 +37,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 2eba53aad8f99c745a26bfb5f375511b, type: 3}
     pause: 0
   - text: "Az \xF6nce o evdeydim... Buras\u0131 da ne?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -44,6 +48,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 62ca0886310c8b94bacf5ffee7409dea, type: 3}
     pause: 0
   - text: "Tan\u0131d\u0131\u011F\u0131 hi\xE7bir \u015Fey yoktu. Ne evi ne de k\xF6y\xFC...
       Yaln\u0131zca \xE7at\u0131 kat\u0131nda buldu\u011Fu saat h\xE2l\xE2 avucundayd\u0131.
@@ -56,6 +61,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 332eb6b0a63ddfc4e9a8509d3a7aceec, type: 3}
     pause: 0
   - text: "Bu d\xFCnyan\u0131n topra\u011F\u0131 kitap sayfalar\u0131ndan olu\u015Fuyor.
       \xC7\xFCnk\xFC burada hi\xE7bir hik\xE2ye tamamen yok olmuyor. Baz\u0131lar\u0131
@@ -69,6 +75,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 5d24d57e1bdb2de4f8a96209a921137f, type: 3}
     pause: 0
   - text: "Buradaki k\xF6p\xFCkler s\u0131radan kabarc\u0131klar de\u011Fil. Bir
       zamanlar ya\u015Fanm\u0131\u015F, fakat zamanla silikle\u015Fmi\u015F an\u0131lar\u0131
@@ -82,6 +89,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 9098045b9ca6f494ba70de50be306145, type: 3}
     pause: 0
   inspectSpots:
   - name: "K\xF6pr\xFC"
@@ -94,6 +102,7 @@ MonoBehaviour:
     text: "Ta\u015Flar\u0131n aras\u0131 a\xE7\u0131lm\u0131\u015F, kenarlar\u0131
       bo\u015Flu\u011Fa d\xF6k\xFClm\xFC\u015F. Kar\u015F\u0131 taraf sisin i\xE7inde."
     sound: {fileID: 0}
+    once: 0
   - name: Yerdeki sayfalar
     area:
       serializedVersion: 2
@@ -104,6 +113,7 @@ MonoBehaviour:
     text: "Kenarlar\u0131 k\u0131vr\u0131lm\u0131\u015F bir sayfa. Birka\xE7 sat\u0131r\u0131
       okunuyor, gerisi silinmi\u015F."
     sound: {fileID: 0}
+    once: 0
   - name: "K\xF6p\xFCk"
     area:
       serializedVersion: 2
@@ -114,6 +124,7 @@ MonoBehaviour:
     text: "\u0130\xE7inde belli belirsiz bir \u0131\u015F\u0131k d\xF6n\xFCyor. Bak\u0131nca
       bir \u015Fey se\xE7ilecek gibi oluyor, sonra kayboluyor."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

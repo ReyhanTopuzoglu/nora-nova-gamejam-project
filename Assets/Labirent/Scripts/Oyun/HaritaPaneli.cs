@@ -16,6 +16,9 @@ namespace LumiLabirent
         /// <summary>Haritada kırmızı görünen görev sayısı.</summary>
         public int KalanGorev { get; private set; }
 
+        /// <summary>Eve varmadan önce bitmesi gereken görevlerden kalanlar: kırmızı ipuçları ve sembol kapısı.</summary>
+        public int EvdenOnceKalan { get { int n = 0; for (int i = 0; i < gorevler.Count - 1; i++) if (!gorevler[i].bitti()) n++; return n; } }
+
         class Isaret { public RectTransform k, b; public Vector2 yer; public System.Func<bool> bitti; }
         readonly List<Isaret> gorevler = new List<Isaret>(); Isaret nora; HaritaVerisi h; Texture2D doku; CicekliGecit[] gecitler; SembolKapisi kapi; string acik = "";
 
@@ -25,7 +28,7 @@ namespace LumiLabirent
             doku = new Texture2D(h.genislik, h.yukseklik, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp }; kucuk.texture = buyuk.texture = doku;
             gecitler = FindObjectsByType<CicekliGecit>(FindObjectsSortMode.None); kapi = FindFirstObjectByType<SembolKapisi>(); Boya();
             foreach (var i in FindObjectsByType<IpucuNesnesi>(FindObjectsSortMode.None)) if (i.gorev) Ekle(i.transform.position, () => i.Incelendi);
-            Ekle(kapi.transform.position, () => kapi.Acildi); Ekle(FindFirstObjectByType<HedefKapisi>().transform.position, () => OyunYoneticisi.Ornek.Durum >= OyunDurumu.Gecis && OyunYoneticisi.Ornek.Durum != OyunDurumu.Harita);
+            Ekle(kapi.transform.position, () => kapi.Acildi); /* ev her zaman son sırada: EvdenOnceKalan onu saymaz */ Ekle(FindFirstObjectByType<HedefKapisi>().transform.position, () => OyunYoneticisi.Ornek.Durum >= OyunDurumu.Gecis && OyunYoneticisi.Ornek.Durum != OyunDurumu.Harita);
             nora = Yeni(noraRengi); Goster(false); buyukPanel.gameObject.SetActive(false);
         }
         void OnDestroy() { if (doku) Destroy(doku); }

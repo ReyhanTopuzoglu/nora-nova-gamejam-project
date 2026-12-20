@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -18,9 +19,9 @@ namespace NoraVN
 
         protected override void OnBegin()
         {
-            spotTemplate.gameObject.SetActive(false); patch.gameObject.SetActive(false); keySlot.SetActive(false); glow.gameObject.SetActive(false); spotName.text = "";
+            spotTemplate.gameObject.SetActive(false); patch.gameObject.SetActive(false); keySlot.SetActive(false); glow.gameObject.SetActive(false); spotName.Yaz("");
             s = Settings<SearchRoomSettings>(); if (!s) { Complete(); return; }
-            background.sprite = s.background; patch.sprite = s.keyTakenPatch; keyIcon.sprite = s.keyIcon; Place(patch.rectTransform, s.patchArea); feedback.text = s.startMessage;
+            background.sprite = s.background; patch.sprite = s.keyTakenPatch; keyIcon.sprite = s.keyIcon; Place(patch.rectTransform, s.patchArea); feedback.Yaz(s.startMessage);
             foreach (var h in s.hotspots)
             {
                 var spot = h; var b = Instantiate(spotTemplate, scene); b.name = "Nokta_" + h.name; b.gameObject.SetActive(true); Place((RectTransform)b.transform, h.area); b.onClick.AddListener(() => Click(spot));
@@ -37,16 +38,16 @@ namespace NoraVN
             if (!HintShown && (waited += Time.deltaTime) > s.hintAfterSeconds) ShowHint();
             if (HintShown) { var c = glow.color; float k = .5f + .5f * Mathf.Sin(Time.unscaledTime * 3.5f); c.a = .45f + .55f * k; glow.color = c; glow.rectTransform.localScale = Vector3.one * (1 + .08f * k); }
         }
-        public void ShowHint() { if (HasKey) return; HintShown = true; feedback.text = s.hintMessage; glow.gameObject.SetActive(true); }
+        public void ShowHint() { if (HasKey) return; HintShown = true; feedback.Yaz(s.hintMessage); glow.gameObject.SetActive(true); }
         void Click(Hotspot h)
         {
             if (Opened) return; headerTime = Mathf.Max(headerTime, headerSeconds); GameManager.Instance.Audio.PlayEffect(clickSound);
             if (h.kind == HotspotKind.Anahtar)
             {
-                if (HasKey) return; HasKey = true; patch.gameObject.SetActive(s.keyTakenPatch); keySlot.SetActive(true); glow.gameObject.SetActive(false); keySpot.gameObject.SetActive(false); spotName.text = ""; feedback.text = h.message;
+                if (HasKey) return; HasKey = true; patch.gameObject.SetActive(s.keyTakenPatch); keySlot.SetActive(true); glow.gameObject.SetActive(false); keySpot.gameObject.SetActive(false); spotName.Yaz(""); feedback.Yaz(h.message); GameManager.Instance.Audio.PlayVoice(h.voice);
             }
-            else if (h.kind == HotspotKind.Kapi && HasKey) { Opened = true; feedback.text = s.openMessage; StartCoroutine(Leave()); }
-            else feedback.text = h.message;
+            else if (h.kind == HotspotKind.Kapi && HasKey) { Opened = true; feedback.Yaz(s.openMessage); StartCoroutine(Leave()); }
+            else feedback.Yaz(h.message);
         }
         IEnumerator Leave() { yield return new WaitForSecondsRealtime(1.4f); Complete(); }
     }

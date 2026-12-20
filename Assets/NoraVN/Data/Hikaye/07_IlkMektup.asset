@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: LetterIntroduction
   cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 8300000, guid: 5349c380f9522644db9662183b6b3629, type: 3}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Devam\u0131 neden silinmi\u015F?"
@@ -40,6 +43,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e1ce544fa21a191458838cfd35f8e65c, type: 3}
     pause: 0
   - text: "Ku\u015F kanatlar\u0131n\u0131 a\xE7t\u0131 ve sisin i\xE7inde g\xF6zden
       kayboldu."
@@ -51,6 +55,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 71f03337a7dec5e489b3ad96b9dd91ca, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

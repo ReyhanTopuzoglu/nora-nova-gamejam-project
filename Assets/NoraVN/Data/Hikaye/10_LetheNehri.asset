@@ -28,8 +28,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 2d34c54b9cda09c41b986dcd811043d1, type: 3}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Lethe G\xF6l\xFC... Bu suyun ad\u0131 unutmakla an\u0131l\u0131r. Buraya
@@ -44,6 +47,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 77e794d2da4be3e47b3229c1031dd429, type: 3}
     pause: 0
   - text: "Burada bir \u015Fey sakl\u0131."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -54,6 +58,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e79d1b65ce8cd04479622e30fc66cf4a, type: 3}
     pause: 0
   inspectSpots:
   - name: "Ta\u015F yaz\u0131t"

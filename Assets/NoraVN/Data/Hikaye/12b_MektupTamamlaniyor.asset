@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 12b_MektupTamamlaniyor
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 12b_MektupTamamlaniyor
+  title: "Mektubun kalan\u0131"
+  authorNote: "\u0130lk mektup a\xE7\u0131k ve yar\u0131m h\xE2liyle gelir, silinen
+    k\u0131s\u0131m sesiyle harf harf yaz\u0131l\u0131r. C\xFCmleler 12c_MektupMetni
+    d\xFC\u011F\xFCm\xFCnde."
+  background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
+  cast: []
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  ambienceVolume: 1
+  cutsceneScene: LetterIntroduction
+  cutsceneMinSeconds: 0
+  cutsceneVoice: {fileID: 0}
+  playedInScene:
+  - {fileID: 11400000, guid: 39c84c1af04a5704aa81a0b7db373215, type: 2}
+  memoryVideo: {fileID: 0}
+  lines: []
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: 64b13472687aba64da918d36129bfab7, type: 2}

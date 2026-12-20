@@ -1,3 +1,4 @@
+using NoraDili;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -18,13 +19,13 @@ namespace NoraVN
         void Update() { if (IsOpen) openFor += Mathf.Min(Time.unscaledDeltaTime, .05f); }
         public void Show(string promptText, List<StoryChoice> choices, Action<int> picked)
         {
-            onPicked = picked; prompt.text = promptText; prompt.gameObject.SetActive(!string.IsNullOrEmpty(promptText));
+            onPicked = picked; prompt.Yaz(promptText); prompt.gameObject.SetActive(!string.IsNullOrEmpty(promptText));
             foreach (var b in buttons) Destroy(b.gameObject);
             buttons.Clear();
             for (int i = 0; i < choices.Count; i++)
             {
                 int n = i; var b = Instantiate(template, template.transform.parent); b.gameObject.SetActive(true);
-                b.GetComponentInChildren<TMP_Text>().text = choices[i].text; b.onClick.AddListener(() => { if (openFor >= guardSeconds) Pick(n); }); buttons.Add(b);
+                b.GetComponentInChildren<TMP_Text>().Yaz(choices[i].text); b.onClick.AddListener(() => { if (openFor >= guardSeconds) Pick(n); }); buttons.Add(b);
             }
             openFor = 0; root.SetActive(true);
         }

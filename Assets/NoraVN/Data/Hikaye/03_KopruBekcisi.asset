@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "K\xF6pr\xFCn\xFCn ba\u015F\u0131ndaki sis k\u0131p\u0131rdad\u0131. \u0130\xE7inden,
@@ -35,6 +38,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 2c6bad1193a59cb40b027a8873841f57, type: 3}
     pause: 0
   - text: "Buraya ait de\u011Filsin, de\u011Fil mi?"
     speaker: {fileID: 11400000, guid: 0cb61932c7aa6184bb13a2c0bb9e99e0, type: 2}
@@ -52,6 +56,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 66b69d0f2562067498b5f66d53ce132d, type: 3}
     pause: 0
   - text: "Ben... Nerede oldu\u011Fumu bile bilmiyorum."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -62,6 +67,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: b8f2e311a058e98419362557278c09d7, type: 3}
     pause: 0
   - text: "Burada kaybolmu\u015F gibi dola\u015Fman iyi fikir de\u011Fil. Geri d\xF6nmek
       istiyorsan Fanuslar \xDClkesi'ni bulman gerekiyor."
@@ -73,6 +79,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 99ff1d7a7d9ee6e4db9ab19b1e1b1387, type: 3}
     pause: 0
   - text: "Fanuslar \xDClkesi mi? Oras\u0131 neresi?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -83,6 +90,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 804f2722ee1f91047bea5f821fc925e9, type: 3}
     pause: 0
   - text: "Kaybolmu\u015F an\u0131lar\u0131n ve unutulmu\u015F zamanlar\u0131n son
       dura\u011F\u0131. Orada seni bekleyen bir \u015Fey var."
@@ -94,6 +102,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d15f9e4b8cb4dde4ab85dfde56901834, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}

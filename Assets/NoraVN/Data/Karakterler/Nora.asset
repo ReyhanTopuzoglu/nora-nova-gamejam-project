@@ -49,4 +49,11 @@ MonoBehaviour:
   description: "K\xFC\xE7\xFCk bir k\xF6yde ya\u015Fayan merakl\u0131 bir k\u0131z.
     Kar\u015F\u0131la\u015Ft\u0131\u011F\u0131 d\xFCnyay\u0131 oyuncuyla birlikte
     ke\u015Ffediyor."
+  cardOrder: 1
+  cardTitle: "Merakl\u0131 yolcu"
+  cardText: "Nar a\u011Fa\xE7lar\u0131n\u0131n aras\u0131ndaki k\xFC\xE7\xFCk bir
+    k\xF6yde ya\u015Far. 08.59'da durmu\u015F eski bir saat, onu hi\xE7 tan\u0131mad\u0131\u011F\u0131
+    bir d\xFCnyaya ta\u015F\u0131r."
+  quote: "\"Bu ev sanki susarak \xE7a\u011F\u0131r\u0131yor beni. Bir bak\u0131p
+    \xE7\u0131kaca\u011F\u0131m.\""
   traits: []

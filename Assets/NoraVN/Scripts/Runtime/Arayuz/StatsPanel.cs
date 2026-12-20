@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -17,11 +18,11 @@ namespace NoraVN
             foreach (var s in g.Config.stats)
             {
                 var r = Instantiate(rowTemplate, rowTemplate.transform.parent); r.SetActive(true); rows.Add(r); int v = g.Stats.Get(s);
-                r.transform.Find("Ad").GetComponent<TMP_Text>().text = s.displayName; r.transform.Find("Puan").GetComponent<TMP_Text>().text = v.ToString();
-                r.transform.Find("Aciklama").GetComponent<TMP_Text>().text = s.description;
+                r.transform.Find("Ad").GetComponent<TMP_Text>().Yaz(s.displayName); r.transform.Find("Puan").GetComponent<TMP_Text>().text = v.ToString();
+                r.transform.Find("Aciklama").GetComponent<TMP_Text>().Yaz(s.description);
                 var bar = r.transform.Find("Cubuk/Dolu").GetComponent<Image>(); bar.fillAmount = Mathf.InverseLerp(s.minValue, s.maxValue, v); bar.color = s.color;
             }
-            total.text = "Toplam puan: " + g.Stats.Total(g.Config);
+            total.Yaz("Toplam puan: " + g.Stats.Total(g.Config));
         }
     }
 }

@@ -18,12 +18,15 @@ MonoBehaviour:
     image: {fileID: 21300000, guid: d05c4968d049bcb4babc5c404284453f, type: 3}
     correct: 0
     wrongText: "Nora: Yolun g\xF6\xE7t\xFC\u011F\xFCn\xFC fark ettim ve geri d\xF6nd\xFCm."
+    wrongVoice: {fileID: 8300000, guid: 63293d2fa41654241990a5cc8777166e, type: 3}
   - title: Saat
     image: {fileID: 21300000, guid: 2a49e9f4e0e679c45bcec5a3978f8d84, type: 3}
     correct: 1
     wrongText: 
+    wrongVoice: {fileID: 0}
   - title: Kurdele
     image: {fileID: 21300000, guid: 177566680130a0f44a1558b84833e754, type: 3}
     correct: 0
     wrongText: "Nora: \u0130lerideki ta\u015Flar bo\u015Flu\u011Fa d\xFC\u015Fm\xFC\u015F.
       Geri d\xF6nd\xFCm."
+    wrongVoice: {fileID: 8300000, guid: 1f034bb067d48f548b95a4f3e6ded26e, type: 3}

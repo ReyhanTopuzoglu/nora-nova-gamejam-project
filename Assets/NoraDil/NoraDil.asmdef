@@ -1,0 +1,1 @@
+{ "name": "NoraDil", "rootNamespace": "NoraDili", "references": ["Unity.TextMeshPro", "UnityEngine.UI"], "autoReferenced": true }

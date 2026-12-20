@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Kus
   m_EditorClassIdentifier: NoraVN::NoraVN.CharacterDefinition
   id: Kus
-  displayName: "Mektup Ku\u015Fu"
+  displayName: "Mektup\xE7u Ku\u015F"
   nameColor: {r: 0.82, g: 0.74, b: 1, a: 1}
   placeholder: 0
   defaultSlot: 3
@@ -25,4 +25,8 @@ MonoBehaviour:
     portrait: {fileID: 21300000, guid: e991ba0f22d33fa4186886f9d710f434, type: 3}
   showInProfile: 1
   description: "Nora'ya mektup getiren ku\u015F. Mektubun nereden geldi\u011Fi bilinmiyor."
+  cardOrder: 6
+  cardTitle: Sessiz haberci
+  cardText: "Nora'ya mektup getirir. Mektubun nereden geldi\u011Fi bilinmez."
+  quote: "\"Baz\u0131 mektuplar sahibini kendi bulur.\""
   traits: []

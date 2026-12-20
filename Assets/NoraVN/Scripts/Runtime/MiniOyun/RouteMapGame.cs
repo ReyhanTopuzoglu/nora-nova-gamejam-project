@@ -1,3 +1,4 @@
+using NoraDili;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -32,18 +33,18 @@ namespace NoraVN
             for (int i = 0; i < s.stops.Count; i++)
             {
                 int k = i; var b = Instantiate(stopTemplate, map); b.gameObject.SetActive(true); var r = (RectTransform)b.transform; r.anchorMin = r.anchorMax = s.stops[i].position; r.anchoredPosition = Vector2.zero;
-                b.GetComponentInChildren<TMP_Text>().text = s.stops[i].name; b.onClick.AddListener(() => Go(k)); stops.Add(b);
+                b.GetComponentInChildren<TMP_Text>().Yaz(s.stops[i].name); b.onClick.AddListener(() => Go(k)); stops.Add(b);
             }
-            Current = s.startStop; feedback.text = s.stops[Current].message; Draw();
+            Current = s.startStop; feedback.Yaz(s.stops[Current].message); Draw();
         }
         void Draw() { for (int i = 0; i < stops.Count; i++) stops[i].image.color = i == Current ? here : tried.Contains(i) ? wrong : s.stops[Current].exits.Contains(i) ? open : closed; }
         public void Go(int i)
         {
             if (Busy || Arrived || i == Current) return;
-            if (!s.stops[Current].exits.Contains(i)) { feedback.text = "Buradan oraya doğrudan yol yok."; return; }
-            int from = Current; Current = i; Draw(); feedback.text = s.stops[i].message;
+            if (!s.stops[Current].exits.Contains(i)) { feedback.Yaz("Buradan oraya doğrudan yol yok."); return; }
+            int from = Current; Current = i; Draw(); feedback.Yaz(s.stops[i].message);
             if (s.stops[i].wrong) { WrongCount++; tried.Add(i); StartCoroutine(Return(from)); }
-            else if (i == s.goalStop) { Arrived = true; feedback.text = s.goalMessage; finish.gameObject.SetActive(true); }
+            else if (i == s.goalStop) { Arrived = true; feedback.Yaz(s.goalMessage); finish.gameObject.SetActive(true); }
         }
         IEnumerator Return(int to) { Busy = true; yield return new WaitForSecondsRealtime(1.4f); Current = to; Busy = false; Draw(); }
         public void Finish() { if (Arrived) Complete(); }

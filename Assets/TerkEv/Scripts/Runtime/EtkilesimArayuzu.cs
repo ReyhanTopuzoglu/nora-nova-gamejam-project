@@ -8,10 +8,10 @@ namespace Nora.TerkEv
     {
         public Envanter envanter; [Tooltip("Müzik kutusu alınınca beliren simge (isteğe bağlı)")] public CanvasGroup cantaMuzik; public Graphic nokta; public CanvasGroup gosterge, mesaj, inceleme, canta; public Text gostergeYazi, mesajYazi, incelemeYazi; public Image perde;
         public float mesajSuresi = 2.2f;
-        public string GorunenMesaj => kalan > 0f ? mesajYazi.text : null;
+        public string GorunenMesaj => kalan > 0f ? kaynak : null;
         public string GorunenGosterge { get; private set; }
         public bool IncelemeAcik { get; private set; }
-        float kalan;
+        float kalan; string kaynak;
 
         void Awake() { foreach (var g in new[] { gosterge, mesaj, inceleme, canta, cantaMuzik }) if (g) g.alpha = 0f; Perde(0f); }
         void OnEnable() { envanter.Eklendi += CantaGoster; }
@@ -19,10 +19,10 @@ namespace Nora.TerkEv
         void CantaGoster(string k) { if (k == MuzikKutusu.Kimlik) muzikte = true; else cantada = true; }
         bool cantada, muzikte;
 
-        public void Gosterge(string yazi) { GorunenGosterge = yazi; if (yazi != null && gostergeYazi.text != yazi) gostergeYazi.text = yazi; }
+        public void Gosterge(string yazi) { GorunenGosterge = yazi; if (yazi == null) return; yazi = NoraDili.Dil.T(yazi); if (gostergeYazi.text != yazi) gostergeYazi.text = yazi; }
         public void Mesaj(string yazi, float sure) { Mesaj(yazi); kalan = sure; }
-        public void Mesaj(string yazi) { mesajYazi.text = yazi; kalan = mesajSuresi; }
-        public void IncelemeYazisi(string yazi) { IncelemeAcik = yazi != null; if (yazi != null) incelemeYazi.text = yazi; }
+        public void Mesaj(string yazi) { kaynak = yazi; mesajYazi.text = NoraDili.Dil.T(yazi); kalan = mesajSuresi; }
+        public void IncelemeYazisi(string yazi) { IncelemeAcik = yazi != null; if (yazi != null) incelemeYazi.text = NoraDili.Dil.T(yazi); }
         public void Perde(float a) { var c = perde.color; c.a = a; perde.color = c; perde.enabled = a > 0.001f; }
 
         void Update()

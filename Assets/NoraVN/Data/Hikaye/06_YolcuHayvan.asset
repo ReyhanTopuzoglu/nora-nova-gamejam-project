@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Yolun kenar\u0131nda k\xFC\xE7\xFCk bir tav\u015Fan oturuyordu. Boynunda
@@ -36,6 +39,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: e05eddc7e9c302a4aa5a16f665408277, type: 3}
     pause: 0
   - text: "Merhaba. \u0130yi misin?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -46,6 +50,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 50390016d12edc04e9fad3de12e88323, type: 3}
     pause: 0
   - text: "\u0130yiyim demek isterdim..."
     speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
@@ -56,6 +61,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: a939016b5b8d33941a22f4f658274aa3, type: 3}
     pause: 0
   - text: Kayboldun mu?
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -66,6 +72,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: dbaa5621b4302494ea4cc8b3c67b87d6, type: 3}
     pause: 0
   - text: "Evimden \xE7ok uzakla\u015Ft\u0131m. Bir t\xFCrl\xFC geri d\xF6nemiyorum."
     speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
@@ -76,6 +83,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: aa8703c4d2a6a9347b8d93c8d6e06391, type: 3}
     pause: 0
   - text: "Art\u0131k evimde beni bekleyen kimse de yok."
     speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
@@ -86,6 +94,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: bc2bcdc1c46cb754aa6102d2b039e2f0, type: 3}
     pause: 0
   - text: Evin nerede?
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -96,6 +105,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 68a5c88a2b4bc854ca30977820fbe1f2, type: 3}
     pause: 0
   - text: "Yolu art\u0131k bulam\u0131yorum. Bana yard\u0131m eder misin?"
     speaker: {fileID: 11400000, guid: 5dc8d04d91473c345a79fecbfb5811c2, type: 2}
@@ -106,6 +116,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 5c1b4422b7b4be148a4fb087d367dbee, type: 3}
     pause: 0
   - text: Elbette. Birlikte bulabiliriz.
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -116,27 +127,30 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: b813d65dd0718c447803613ddf877098, type: 3}
     pause: 0
   inspectSpots:
   - name: "Atk\u0131"
     area:
       serializedVersion: 2
-      x: 560
-      y: 640
-      width: 440
-      height: 400
+      x: 640
+      y: 570
+      width: 500
+      height: 390
     text: "Y\u0131pranm\u0131\u015F, kirlenmi\u015F, kenarlar\u0131 s\xF6k\xFClm\xFC\u015F.
       Lumi yine de ona s\u0131k\u0131ca sar\u0131nm\u0131\u015F."
     sound: {fileID: 0}
+    once: 0
   - name: "Solmu\u015F \xE7i\xE7ek"
     area:
       serializedVersion: 2
-      x: 1140
-      y: 550
-      width: 340
-      height: 340
+      x: 1145
+      y: 578
+      width: 250
+      height: 250
     text: "Lumi \xE7i\xE7e\u011Fi iki eliyle, incitmekten korkar gibi tutuyor."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []

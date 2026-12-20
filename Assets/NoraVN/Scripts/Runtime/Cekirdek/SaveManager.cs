@@ -17,7 +17,7 @@ namespace NoraVN
         public SettingsData Settings { get; private set; } = new SettingsData();
         public event Action SettingsChanged;
 
-        void Awake() => Settings = Read<SettingsData>(SettingsPath) ?? new SettingsData();
+        void Awake() { Settings = Read<SettingsData>(SettingsPath) ?? new SettingsData(); NoraDili.Dil.Sec(Settings.language); }
 
         public bool HasSave => Read<SaveData>(SavePath) is SaveData s && !string.IsNullOrEmpty(s.nodeId);
         public bool LoadProgress() { var s = Read<SaveData>(SavePath); if (s == null || string.IsNullOrEmpty(s.nodeId)) return false; Current = s; return true; }

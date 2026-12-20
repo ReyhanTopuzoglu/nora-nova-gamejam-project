@@ -23,6 +23,7 @@ MonoBehaviour:
       width: 136
       height: 940
     message: "Kap\u0131 kilitli. Bir anahtar gerekiyor."
+    voice: {fileID: 0}
   - name: Anahtar
     kind: 1
     area:
@@ -32,6 +33,7 @@ MonoBehaviour:
       width: 88
       height: 136
     message: "Nora: \u0130\u015Fte burada. Bakal\u0131m i\xE7eride ne var."
+    voice: {fileID: 8300000, guid: 866aa41535ee5874eb644f43edaad5e9, type: 3}
   - name: Saat
     kind: 0
     area:
@@ -41,6 +43,7 @@ MonoBehaviour:
       width: 208
       height: 220
     message: Koridorun eski duvar saati.
+    voice: {fileID: 0}
   - name: "\u015Eifonyer"
     kind: 0
     area:
@@ -50,6 +53,7 @@ MonoBehaviour:
       width: 206
       height: 290
     message: "\xDCzerine dantel bir \xF6rt\xFC serilmi\u015F."
+    voice: {fileID: 0}
   - name: Vazo
     kind: 0
     area:
@@ -59,6 +63,7 @@ MonoBehaviour:
       width: 160
       height: 205
     message: "\u0130\xE7indeki \xE7i\xE7ekler evin i\xE7ini h\xE2l\xE2 g\xFCzel kokutuyor."
+    voice: {fileID: 0}
   - name: "Arka kap\u0131"
     kind: 0
     area:
@@ -68,6 +73,7 @@ MonoBehaviour:
       width: 126
       height: 276
     message: "Bu kap\u0131 a\xE7\u0131lm\u0131yor."
+    voice: {fileID: 0}
   - name: Merdiven
     kind: 0
     area:
@@ -78,6 +84,7 @@ MonoBehaviour:
       height: 440
     message: "Basamaklar\u0131n ortas\u0131 a\u015F\u0131nm\u0131\u015F. Buradan
       \xE7ok inilip \xE7\u0131k\u0131lm\u0131\u015F."
+    voice: {fileID: 0}
   - name: "Sa\u011Fdaki kap\u0131"
     kind: 0
     area:
@@ -87,6 +94,7 @@ MonoBehaviour:
       width: 134
       height: 690
     message: "Bu kap\u0131 a\xE7\u0131lm\u0131yor."
+    voice: {fileID: 0}
   - name: "\xC7i\xE7ekli k\xFCp"
     kind: 0
     area:
@@ -96,6 +104,7 @@ MonoBehaviour:
       width: 120
       height: 252
     message: "Pembe \xE7i\xE7ekler merdivenin dibini renklendiriyor."
+    voice: {fileID: 0}
   - name: "\xC7er\xE7eve"
     kind: 0
     area:
@@ -105,6 +114,7 @@ MonoBehaviour:
       width: 106
       height: 286
     message: "\xC7er\xE7evenin i\xE7inde tek bir \xE7i\xE7ek dal\u0131 var."
+    voice: {fileID: 0}
   keyIcon: {fileID: 21300000, guid: f7f3e772f06c57446a2fa1fb7d3cfaa6, type: 3}
   keyTakenPatch: {fileID: 21300000, guid: 1fd1c0e10faac77469716fc1439697ac, type: 3}
   patchArea:

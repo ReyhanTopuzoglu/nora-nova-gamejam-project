@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 09d_AniSatisi
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 09d_AniSatisi
+  title: "Sat\u0131lan an\u0131"
+  authorNote: "Se\xE7enek yok: Nora an\u0131s\u0131n\u0131 satmak zorunda kal\u0131r.
+    Video biter, Nora m\u0131zm\u0131zlan\u0131r, Tempus u\u011Furlar."
+  background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
+  cast:
+  - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    hide: 0
+    slot: 1
+    pose: Pelerin_On
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  - character: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+    hide: 0
+    slot: 3
+    pose: Yan
+    offset: {x: 0, y: 0}
+    scale: 1
+    flip: 0
+  music: {fileID: 0}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  ambienceVolume: 1
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
+  memoryVideo: {fileID: 32900000, guid: a2b056592801f9841a5150e43641a8ce, type: 3}
+  lines:
+  - text: Ihh...
+    speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
+    expression: Uzgun
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 0}
+    pause: 0.6
+  - text: "Bazen insan geride b\u0131rakt\u0131\u011F\u0131 \u015Feyin ne kadar de\u011Ferli
+      oldu\u011Funu ancak yoluna devam etti\u011Finde anlar. Yolun a\xE7\u0131k olsun."
+    speaker: {fileID: 11400000, guid: 1169dee8989aebe4d8ce2896d7352a65, type: 2}
+    expression: Normal
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 8300000, guid: 47fec5d778327b641a52755f8eb3509c, type: 3}
+    voice: {fileID: 8300000, guid: 0a6d9e4c6022f234bb2fcf8a641c1bc7, type: 3}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: f1ec3bbd59a236a44a6e323488ac7a21, type: 2}

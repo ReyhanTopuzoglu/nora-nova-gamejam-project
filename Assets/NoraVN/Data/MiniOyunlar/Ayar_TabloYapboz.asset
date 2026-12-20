@@ -19,3 +19,4 @@ MonoBehaviour:
   guide: 0.15
   snap: 0.45
   solvedMessage: "Nora: Demek ki burada saklanan bir \u015Fey varm\u0131\u015F."
+  solvedVoice: {fileID: 8300000, guid: 661427a78236f284b96a00e19b4d5331, type: 3}

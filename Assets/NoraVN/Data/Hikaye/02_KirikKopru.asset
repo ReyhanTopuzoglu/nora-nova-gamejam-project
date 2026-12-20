@@ -21,8 +21,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Nora, Kairos K\xF6pr\xFCs\xFC'ne ula\u015Ft\u0131. B\xFCy\xFCk ve \xE7ok
@@ -36,6 +39,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 0f9271d92751e8f4caab99d477d42854, type: 3}
     pause: 0
   - text: "Buradan kar\u015F\u0131ya ge\xE7emem."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -46,6 +50,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 59f52b0dd8944c141a1641b5c9d4baa5, type: 3}
     pause: 0
   - text: "K\xF6pr\xFCn\xFCn yar\u0131s\u0131 yok ki..."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -56,6 +61,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d4c6597637916844b9899b996c90d834, type: 3}
     pause: 0
   - text: "Bu k\xF6pr\xFCler yaln\u0131zca iki k\u0131y\u0131y\u0131 birbirine ba\u011Flamaz.
       Bazen ge\xE7mi\u015Ften gelece\u011Fe ge\xE7menin de tek yoludur. Ancak baz\u0131
@@ -68,6 +74,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: d6541549b4812ac4597f5face6f206d4, type: 3}
     pause: 0
   inspectSpots:
   - name: "K\xF6pr\xFC"
@@ -80,6 +87,7 @@ MonoBehaviour:
     text: "Ta\u015Flar\u0131n aras\u0131 a\xE7\u0131lm\u0131\u015F, kenarlar\u0131
       bo\u015Flu\u011Fa d\xF6k\xFClm\xFC\u015F. Kar\u015F\u0131 taraf sisin i\xE7inde."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 0}
   choicePrompt: "Nora ne yaps\u0131n?"
   choices:
@@ -88,12 +96,12 @@ MonoBehaviour:
     stats:
     - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
       amount: 1
-    next: {fileID: 0}
+    next: {fileID: 11400000, guid: 18e74e8aa3b80c34689b61ef35245715, type: 2}
   - text: "Yerdeki y\u0131rt\u0131k sayfay\u0131 usulca d\xFCzeltsin."
     decisionKey: kopru_karari
     stats:
     - stat: {fileID: 11400000, guid: ef085cf8b5c06474c9874dca9ed0693d, type: 2}
       amount: 1
-    next: {fileID: 0}
+    next: {fileID: 11400000, guid: 6ff552c0517ff134f9401ce1b4607b9a, type: 2}
   rewards: []
   next: {fileID: 11400000, guid: cdfaa6d2ff7ff7941aa20b360fa5ee5d, type: 2}

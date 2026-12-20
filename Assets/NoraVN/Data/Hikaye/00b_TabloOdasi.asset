@@ -20,8 +20,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "Kap\u0131n\u0131n ard\u0131nda g\xFCne\u015Fli, sessiz bir oda vard\u0131.
@@ -34,6 +37,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 7bbeb20ac99c90b4ba91bfe27cd992bf, type: 3}
     pause: 0
   - text: "Bu tablo neden b\xF6yle da\u011F\u0131lm\u0131\u015F?"
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -44,6 +48,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: a19187a409fb1bb4cb70271a1b7b1198, type: 3}
     pause: 0
   - text: "Belki par\xE7alar\u0131 birle\u015Ftirirsem ne oldu\u011Funu anlayabilirim."
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -54,6 +59,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 185ef95e080ca074b84fe6402ec35c1b, type: 3}
     pause: 0
   inspectSpots:
   - name: Tablo
@@ -66,6 +72,7 @@ MonoBehaviour:
     text: "Resmin par\xE7alar\u0131 birbirine kar\u0131\u015Fm\u0131\u015F. Ne anlatt\u0131\u011F\u0131
       se\xE7ilmiyor."
     sound: {fileID: 0}
+    once: 0
   - name: Pencere
     area:
       serializedVersion: 2
@@ -75,8 +82,9 @@ MonoBehaviour:
       height: 630
     text: "I\u015F\u0131k camdan ge\xE7ip yere kareler \xE7izmi\u015F."
     sound: {fileID: 0}
+    once: 0
   minigame: {fileID: 11400000, guid: b28a4a97458370347b97dd5bc7c8787e, type: 2}
   choicePrompt: 
   choices: []
   rewards: []
-  next: {fileID: 11400000, guid: f399b5569b2dfbb4fb0dc9ad940ce9f1, type: 2}
+  next: {fileID: 11400000, guid: 841494cdbd8517449a1d8534acc74c6d, type: 2}

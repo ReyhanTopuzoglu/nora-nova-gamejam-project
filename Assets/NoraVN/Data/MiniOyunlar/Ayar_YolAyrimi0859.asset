@@ -20,5 +20,6 @@ MonoBehaviour:
   wrongMessage: "\u015Eifre yanl\u0131\u015F. Saate bir daha bak."
   rightMessage: "Yol a\xE7\u0131ld\u0131. Nora: Demek arad\u0131\u011F\u0131m cevap
     buradaym\u0131\u015F."
+  rightVoice: {fileID: 8300000, guid: 62766899247a941429e8a5e4cba18c44, type: 3}
   hintAfter: 3
   extraHint: "Saatin g\xF6sterdi\u011Fi zaman\u0131 d\xF6rt rakamla yaz."

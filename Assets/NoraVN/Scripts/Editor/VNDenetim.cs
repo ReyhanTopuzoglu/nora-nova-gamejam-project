@@ -27,7 +27,7 @@ namespace NoraVN.EditorTools
                 foreach (var n in b.nodes.Where(n => n && n.memoryVideo && (n.memoryVideo.width == 0 || n.memoryVideo.length <= 0))) h.Add($"{n.name}: anı videosu okunamıyor");
                 foreach (var g in b.nodes.GroupBy(n => n ? n.id : "(boş)").Where(g => g.Count() > 1 || string.IsNullOrEmpty(g.Key) || g.Key == "(boş)")) h.Add($"{b.name}: düğüm id'si tekrar ya da boş: {g.Key}");
                 var ulasilan = new HashSet<StoryNode>(); var sira = new Queue<StoryNode>(); if (b.First) sira.Enqueue(b.First);
-                while (sira.Count > 0) { var n = sira.Dequeue(); if (!n || !ulasilan.Add(n)) continue; if (!b.nodes.Contains(n)) h.Add($"{n.name}: bölümün düğüm listesinde yok (kayıt bulamaz)"); sira.Enqueue(n.next); foreach (var s in n.choices) sira.Enqueue(s.next); }
+                while (sira.Count > 0) { var n = sira.Dequeue(); if (!n || !ulasilan.Add(n)) continue; if (!b.nodes.Contains(n)) h.Add($"{n.name}: bölümün düğüm listesinde yok (kayıt bulamaz)"); sira.Enqueue(n.next); foreach (var s in n.choices) sira.Enqueue(s.next); foreach (var s in n.playedInScene) sira.Enqueue(s); }
                 foreach (var n in b.nodes.Where(n => n)) { if (!ulasilan.Contains(n)) h.Add($"{n.name}: hiçbir yoldan ulaşılamıyor"); Dugum(n, sahneler, c, h); }
             }
             return h;

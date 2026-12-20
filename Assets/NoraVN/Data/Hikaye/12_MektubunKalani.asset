@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 12_MektubunKalani
   title: "Mektubun kalan\u0131"
   authorNote: 
-  background: {fileID: 11400000, guid: 5d03d5a706b5f1e44b8315fc4aa6f9a3, type: 2}
+  background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
   cast:
   - character: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
     hide: 0
@@ -27,8 +27,11 @@ MonoBehaviour:
   music: {fileID: 0}
   keepMusic: 1
   ambience: {fileID: 0}
+  ambienceVolume: 1
   cutsceneScene: 
   cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
   memoryVideo: {fileID: 0}
   lines:
   - text: "\u0130lk mektubu getiren ku\u015F yeniden ortaya \xE7\u0131kt\u0131."
@@ -40,6 +43,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 75ac906ee3a8fd24db70085b38bf5737, type: 3}
     pause: 0
   - text: Yine sen...
     speaker: {fileID: 11400000, guid: 00c5fcc596f0a4a40a1a121b563635d0, type: 2}
@@ -50,6 +54,7 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 235bf0979eba9894d8059d6f190e4a4c, type: 3}
     pause: 0
   - text: "Nora mektubu a\xE7t\u0131. Bu kez silinen sat\u0131rlar yerindeydi."
     speaker: {fileID: 0}
@@ -60,32 +65,11 @@ MonoBehaviour:
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
     sound: {fileID: 0}
-    pause: 0
-  - text: "\"Hat\u0131rlamak bazen ac\u0131t\u0131r. \xC7\xFCnk\xFC baz\u0131 \u015Feyler
-      ne kadar istersen iste geri gelmez.\""
-    speaker: {fileID: 0}
-    expression: 
-    stage: []
-    background: {fileID: 0}
-    card: {fileID: 0}
-    cardFrom: {fileID: 0}
-    cardSparkle: {fileID: 0}
-    sound: {fileID: 0}
-    pause: 0.8
-  - text: "\"Ama sevgi, birinin yan\u0131nda oldu\u011Fu zamanla s\u0131n\u0131rl\u0131
-      de\u011Fildir. Ya\u015Fanan hi\xE7bir g\xFCzel an bo\u015Fa gitmez.\""
-    speaker: {fileID: 0}
-    expression: 
-    stage: []
-    background: {fileID: 0}
-    card: {fileID: 0}
-    cardFrom: {fileID: 0}
-    cardSparkle: {fileID: 0}
-    sound: {fileID: 0}
+    voice: {fileID: 8300000, guid: 00a4bb7652f1a914997c2b092f05fafc, type: 3}
     pause: 0
   inspectSpots: []
   minigame: {fileID: 0}
   choicePrompt: 
   choices: []
   rewards: []
-  next: {fileID: 11400000, guid: 64b13472687aba64da918d36129bfab7, type: 2}
+  next: {fileID: 11400000, guid: 1e333e33baf57ac43a0dce0a0019a216, type: 2}
