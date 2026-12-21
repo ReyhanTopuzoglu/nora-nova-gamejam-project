@@ -9,8 +9,8 @@ namespace NoraVN.EditorTools
     {
         public static void RunKur()
         {
-            AssetDatabase.Refresh(); foreach (var (ad, m) in new[] { ("Cesaret", "Nova seni çok cesur hatırlıyor."), ("Sefkat", "Nova seni çok şefkatli hatırlıyor."), ("Hafiza", "Nova seni anılarına sahip çıkan biri olarak hatırlıyor.") })
-            { var s = AssetDatabase.LoadAssetAtPath<StatDefinition>($"{VNYol.Veri}/Ozellikler/{ad}.asset"); s.endingText = m; EditorUtility.SetDirty(s); }
+            AssetDatabase.Refresh(); foreach (var (ad, m, ac) in new[] { ("Cesaret", "Nova seni çok cesur hatırlıyor.", "Korksa da adım atabilmek."), ("Sefkat", "Nova seni çok şefkatli hatırlıyor.", "Acıyı da sevgiyi de saklamamak."), ("Hafiza", "Nova seni anılarına sahip çıkan biri olarak hatırlıyor.", "Unutmak yerine hatırlamayı seçmek.") })
+            { var s = AssetDatabase.LoadAssetAtPath<StatDefinition>($"{VNYol.Veri}/Ozellikler/{ad}.asset"); s.endingText = m; s.description = ac; EditorUtility.SetDirty(s); }
             // Büşra onayladı (21 Aralık): yangın seçimleri puan verir, böylece üç cümle de çıkabilir.
             var yangin = AssetDatabase.LoadAssetAtPath<StoryNode>(VNYol.Veri + "/Hikaye/11_NovaninAnisi.asset");
             foreach (var (metin, ad, puan) in new[] { ("İçeri dal.", "Cesaret", 2), ("Ağlamaya başla.", "Sefkat", 3), ("İnkâr et, kaç.", "Hafiza", 2) })

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NoraVN::NoraVN.StatDefinition
   id: ozellik1
   displayName: Cesaret
-  description: "Yer tutucu: a\xE7\u0131klamas\u0131 sonra yaz\u0131lacak."
+  description: "Korksa da ad\u0131m atabilmek."
   endingText: "Nova seni \xE7ok cesur hat\u0131rl\u0131yor."
   startValue: 0
   minValue: 0
