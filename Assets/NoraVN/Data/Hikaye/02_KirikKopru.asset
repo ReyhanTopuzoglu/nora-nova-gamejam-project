@@ -18,7 +18,7 @@ MonoBehaviour:
     Nora eklenmez. Karaktersiz k\xF6pr\xFC gelirse Nora eklenebilir."
   background: {fileID: 11400000, guid: 27f99552713d4ef46b658cc8652e08b9, type: 2}
   cast: []
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1
@@ -98,5 +98,11 @@ MonoBehaviour:
     - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
       amount: 1
     next: {fileID: 11400000, guid: 18e74e8aa3b80c34689b61ef35245715, type: 2}
+  - text: "Sisin i\xE7ine seslensin."
+    decisionKey: kopru_karari
+    stats:
+    - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
+      amount: 1
+    next: {fileID: 11400000, guid: 6052543b9f40cbd4997fa1aff9e3fa11, type: 2}
   rewards: []
   next: {fileID: 11400000, guid: cdfaa6d2ff7ff7941aa20b360fa5ee5d, type: 2}

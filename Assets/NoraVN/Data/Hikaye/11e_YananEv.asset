@@ -20,7 +20,7 @@ MonoBehaviour:
     (a\u011Flama sesiyle), bay\u0131lma (d\xFC\u015Fme sesiyle)."
   background: {fileID: 11400000, guid: 1bd49df10a05c0445a7470ea1aca0ae0, type: 2}
   cast: []
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 98ff975d9df1f564faa47954ca8889ba, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1
@@ -49,7 +49,7 @@ MonoBehaviour:
     card: {fileID: 0}
     cardFrom: {fileID: 0}
     cardSparkle: {fileID: 0}
-    sound: {fileID: 8300000, guid: dd789f4366ba2d14fad882bab36964dd, type: 3}
+    sound: {fileID: 0}
     voice: {fileID: 0}
     pause: 0
   - text: "Ard\u0131ndan bay\u0131ld\u0131."

@@ -60285,6 +60285,10 @@ MonoBehaviour:
   kararmaSuresi: 1.6
   icSes: "\xC7\u0131kmak zorunda kald\u0131m... Duman \xE7ok bo\u011Fucuydu."
   yaziTipi: {fileID: 0}
+  tik: {fileID: 8300000, guid: b84e1742717ac654bb8b96d7ade0a385, type: 3}
+  tak: {fileID: 8300000, guid: 39c0f338e8e355e4b83777252db5579a, type: 3}
+  tikAralik: {x: 1, y: 0.2}
+  tikSesi: {x: 0.4, y: 0.8}
 --- !u!4 &1264124662
 Transform:
   m_ObjectHideFlags: 0

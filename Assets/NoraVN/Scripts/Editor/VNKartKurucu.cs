@@ -83,7 +83,7 @@ namespace NoraVN.EditorTools
             k.Katman("ArkaPus", k.Resim(null, "Kart_Pus", 10, new Vector2(-.3f, -2.75f), 820, new Color(.55f, .62f, .72f, .55f)), .7f, .16f);
             k.Figur("Tempus_Figur", "Tempus_Maske", null, 948, 48, Vector4.zero, new Vector4(285, 173, 448, 208), new Vector4(3, 0, 6, 3), 610, -3.33f);
             k.Katman("OnPus", k.Resim(null, "Kart_Pus", 28, new Vector2(.2f, -3.3f), 760, new Color(.6f, .66f, .78f, .45f)), 1.5f, .22f);
-            k.Parcacik("AltinKum", "Kart_Isik", true, 30, p => { p.Alan(new Vector3(0, 3.6f), new Vector3(4.2f, .4f)); p.Omur(9, 13); p.Boy(.05f, .12f); p.Hiz(-.02f, .02f, -.45f, -.6f); p.Oran(4f, 10); p.Renk(new Color(1, .80f, .36f, .95f), new Color(1, .9f, .6f, .7f)); p.Belir(.15f); p.Suzul(.05f, .3f); });
+            k.Parcacik("AltinKum", "Kart_Isik", true, 30, p => { p.Alan(new Vector3(0, 3.6f), new Vector3(4.2f, .4f)); p.Omur(9, 13); p.Boy(.05f, .12f); p.Hiz(-.02f, .02f, -.45f, -.6f); p.Oran(2.9f, 8); p.Renk(new Color(1, .80f, .36f, .95f), new Color(1, .9f, .6f, .7f)); p.Belir(.15f); p.Suzul(.05f, .3f); });
             k.Parcacik("FanusIsiklari", "Kart_Bokeh", true, 5, p => { p.Alan(new Vector3(0, .6f), new Vector3(4.2f, 5.4f)); p.Omur(9, 13); p.Boy(.16f, .44f); p.Hiz(0, 0, .02f, .06f); p.Oran(.7f, 4); p.Renk(new Color(.55f, .95f, .95f, .16f), new Color(.85f, .6f, 1, .14f)); p.Belir(.3f); });
             k.Dongu("Nefes", 5.2f, (F, CF, "nefes", new[] { 0, 0, 2.1f, 1, 2.6f, .97f, 5.2f, 0 }));
             k.Dongu("Esinti", 12.3f, (F, CF, "ruzgar", new[] { 0, .5f, 2.2f, .95f, 4.4f, .6f, 7, .4f, 9, .85f, 12.3f, .5f }));
@@ -168,6 +168,8 @@ namespace NoraVN.EditorTools
         }
         static float[] Olcek(SpriteRenderer r, float a, float b, float sure) { float s = r.transform.localScale.x; return new[] { 0, s * a, sure * .4f, s * b, sure, s * a }; }
 
+        // Büşra 2026-12-21: "biraz daha hareket". Bütün kartların hareketi buradan artar; ekrandaki en büyük salınım sınırlıdır ki çizim bozulmasın.
+        const float NefesKat = 1.7f, BasKat = 1.7f, SacKat = 2.4f, KumasKat = 2.3f, EgimKat = 1.6f, ParcaKat = 1.5f, EnCokSac = 7.5f, EnCokKumas = 5f;
         // ------------------------------------------------------------------ ortak yapı taşları
         static Sprite Doku(string ad, float ppu = PPU, Vector2? pivot = null)
         {
@@ -189,7 +191,7 @@ namespace NoraVN.EditorTools
             public void Omur(float a, float b) { var m = p.main; m.startLifetime = new ParticleSystem.MinMaxCurve(a, b); m.duration = 10; }
             public void Boy(float a, float b) { var m = p.main; m.startSize = new ParticleSystem.MinMaxCurve(a, b); }
             public void Hiz(float xa, float xb, float ya, float yb) { var v = p.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.Local; v.x = new ParticleSystem.MinMaxCurve(xa, xb); v.y = new ParticleSystem.MinMaxCurve(ya, yb); v.z = new ParticleSystem.MinMaxCurve(0, 0); }
-            public void Oran(float saniyede, short basta) { var e = p.emission; e.rateOverTime = saniyede; if (basta > 0) e.SetBursts(new[] { new ParticleSystem.Burst(0, basta, basta, 1, .01f) }); var m = p.main; m.maxParticles = Mathf.CeilToInt(saniyede * m.startLifetime.constantMax) + basta + 2; m.loop = true; }
+            public void Oran(float saniyede, short basta) { saniyede *= ParcaKat; var e = p.emission; e.rateOverTime = saniyede; if (basta > 0) e.SetBursts(new[] { new ParticleSystem.Burst(0, basta, basta, 1, .01f) }); var m = p.main; m.maxParticles = Mathf.CeilToInt(saniyede * m.startLifetime.constantMax) + basta + 2; m.loop = true; }
             public void Renk(Color a, Color b) { var m = p.main; m.startColor = new ParticleSystem.MinMaxGradient(a, b); }
             /// <summary>Ömrünün başında ve sonunda yumuşakça belirir, söner.</summary>
             public void Belir(float pay) { var c = p.colorOverLifetime; c.enabled = true; var g = new Gradient(); g.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) }, new[] { new GradientAlphaKey(0, 0), new GradientAlphaKey(1, pay), new GradientAlphaKey(1, 1 - pay), new GradientAlphaKey(0, 1) }); c.color = g; }
@@ -220,7 +222,7 @@ namespace NoraVN.EditorTools
             {
                 var s0 = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Sanat}/{doku}.png"); float toplam = boyPx + 2 * pay; var s = Doku(doku, PPU * boyPx / ekranBoyu, new Vector2(.5f, pay / toplam)); Doku(maske); if (kapak != null) Doku(kapak);
                 figKok = new GameObject("FigurKok").transform; figKok.SetParent(kok.transform, false); figKok.localPosition = new Vector3(0, ayak); var r = new GameObject("Figur").AddComponent<SpriteRenderer>(); r.transform.SetParent(figKok, false); r.sprite = s; r.sortingOrder = 20; fig = r.gameObject.AddComponent<CardFigure>();
-                var m = Varlik($"{Hedef}/M_Figur_{ad}.mat", () => new Material(AssetDatabase.LoadAssetAtPath<Shader>(Sanat + "/KartFigur.shader"))); m.SetTexture("_Maske", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Sanat}/{maske}.png")); if (kapak != null) m.SetTexture("_Kapak", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Sanat}/{kapak}.png")); m.SetVector("_KapakAlan", kapakAlan); m.SetVector("_Yerler", yerler); m.SetVector("_Miktar", miktar); EditorUtility.SetDirty(m); r.sharedMaterial = m;
+                var m = Varlik($"{Hedef}/M_Figur_{ad}.mat", () => new Material(AssetDatabase.LoadAssetAtPath<Shader>(Sanat + "/KartFigur.shader"))); m.SetTexture("_Maske", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Sanat}/{maske}.png")); if (kapak != null) m.SetTexture("_Kapak", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Sanat}/{kapak}.png")); m.SetVector("_KapakAlan", kapakAlan); m.SetVector("_Yerler", yerler); float ek = ekranBoyu / boyPx; bool cin = ad == "KopruBekcisi"; miktar = new Vector4(miktar.x * NefesKat, miktar.y * BasKat, Mathf.Min(miktar.z * SacKat, (cin ? 11 : EnCokSac) / ek), Mathf.Min(miktar.w * KumasKat, EnCokKumas / ek)); m.SetVector("_Miktar", miktar); EditorUtility.SetDirty(m); r.sharedMaterial = m;
             }
             public void Parcacik(string isim, string doku, bool isik, int sira, System.Action<Parca> ayar)
             {
@@ -232,7 +234,7 @@ namespace NoraVN.EditorTools
                 var c = new AnimationClip { name = isim, frameRate = 60 };
                 foreach (var x in e)
                 {
-                    var a = new AnimationCurve(); for (int i = 0; i < x.k.Length; i += 2) a.AddKey(new Keyframe(x.k[i], x.k[i + 1], 0, 0)); if (basamak) for (int i = 0; i < a.length; i++) { AnimationUtility.SetKeyLeftTangentMode(a, i, AnimationUtility.TangentMode.Constant); AnimationUtility.SetKeyRightTangentMode(a, i, AnimationUtility.TangentMode.Constant); }
+                    var a = new AnimationCurve(); float kat = x.alan == "egim" ? EgimKat : 1; for (int i = 0; i < x.k.Length; i += 2) a.AddKey(new Keyframe(x.k[i], x.k[i + 1] * kat, 0, 0)); if (basamak) for (int i = 0; i < a.length; i++) { AnimationUtility.SetKeyLeftTangentMode(a, i, AnimationUtility.TangentMode.Constant); AnimationUtility.SetKeyRightTangentMode(a, i, AnimationUtility.TangentMode.Constant); }
                     AnimationUtility.SetEditorCurve(c, EditorCurveBinding.FloatCurve(x.yol, x.tip, x.alan), a);
                 }
                 if (dongu) { var s = AnimationUtility.GetAnimationClipSettings(c); s.loopTime = true; AnimationUtility.SetAnimationClipSettings(c, s); } AssetDatabase.AddObjectToAsset(c, ac); return c;
@@ -252,10 +254,13 @@ namespace NoraVN.EditorTools
             }
             public void Kaydet()
             {
+                // karakter ayaklarının üstünde hafifçe salınır, arka plan ağır ağır yaklaşıp uzaklaşır
+                Dongu("Salinim", 6.8f, ("FigurKok", typeof(Transform), "localEulerAnglesRaw.z", new[] { 0, -.55f, 3.3f, .6f, 6.8f, -.55f }));
+                var uz = kok.transform.Find("Uzak/Uzak"); if (uz) { float o = uz.localScale.x; Dongu("ArkaPlan", 15.1f, ("Uzak/Uzak", typeof(Transform), "m_LocalScale.x", new[] { 0, o, 7.3f, o * 1.06f, 15.1f, o }), ("Uzak/Uzak", typeof(Transform), "m_LocalScale.y", new[] { 0, o, 7.3f, o * 1.06f, 15.1f, o })); }
                 UI.Bagla(sahne, "cam", kam, "animator", an, "figure", fig, "figureRoot", figKok); var so = new SerializedObject(sahne);
                 var pl = so.FindProperty("particles"); pl.arraySize = parcalar.Count; for (int i = 0; i < parcalar.Count; i++) pl.GetArrayElementAtIndex(i).objectReferenceValue = parcalar[i];
                 var kl = so.FindProperty("layers"); kl.arraySize = katmanlar.Count; for (int i = 0; i < katmanlar.Count; i++) { var e = kl.GetArrayElementAtIndex(i); e.FindPropertyRelative("transform").objectReferenceValue = katmanlar[i].t; e.FindPropertyRelative("parallax").floatValue = katmanlar[i].par; e.FindPropertyRelative("drift").floatValue = katmanlar[i].dr; }
-                so.FindProperty("blinks").boolValue = !kirpmaz; so.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(ac); var pre = PrefabUtility.SaveAsPrefabAsset(kok, $"{Hedef}/KartSahnesi_{ad}.prefab"); Object.DestroyImmediate(kok);
+                so.FindProperty("blinks").boolValue = !kirpmaz; so.FindProperty("sway").vector2Value = new Vector2(.2f, .1f); so.FindProperty("swaySeconds").floatValue = 13; so.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(ac); var pre = PrefabUtility.SaveAsPrefabAsset(kok, $"{Hedef}/KartSahnesi_{ad}.prefab"); Object.DestroyImmediate(kok);
                 var c = AssetDatabase.LoadAssetAtPath<CharacterDefinition>($"{VNYol.Veri}/Karakterler/{ad}.asset"); c.cardStage = pre.GetComponent<CharacterCardStage>(); EditorUtility.SetDirty(c);
             }
         }

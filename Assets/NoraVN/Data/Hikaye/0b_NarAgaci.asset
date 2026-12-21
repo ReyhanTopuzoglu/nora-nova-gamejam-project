@@ -19,8 +19,8 @@ MonoBehaviour:
   cast: []
   music: {fileID: 0}
   keepMusic: 1
-  ambience: {fileID: 0}
-  ambienceVolume: 1
+  ambience: {fileID: 8300000, guid: 3a262f849bb056740a3964a928aeab54, type: 3}
+  ambienceVolume: 0.8
   cutsceneScene: NarAgaci
   cutsceneMinSeconds: 5.5
   cutsceneVoice: {fileID: 0}

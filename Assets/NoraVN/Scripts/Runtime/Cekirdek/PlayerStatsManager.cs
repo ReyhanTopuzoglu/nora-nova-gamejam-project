@@ -14,6 +14,13 @@ namespace NoraVN
         public void ResetAll(GameConfig config) { values.Clear(); foreach (var s in config.stats) if (s) values[s.id] = s.startValue; }
         public int Get(StatDefinition stat) => !stat ? 0 : values.TryGetValue(stat.id, out int v) ? v : stat.startValue;
         public int Total(GameConfig config) { int t = 0; foreach (var s in config.stats) t += Get(s); return t; }
+        /// <summary>En yüksek puanlı özellik. Beraberlikte son seçimin özelliği, o da yoksa listedeki ilk özellik.</summary>
+        public StatDefinition Highest(GameConfig config, string lastChoice)
+        {
+            StatDefinition best = null;
+            foreach (var s in config.stats) if (s && (!best || Get(s) > Get(best) || (Get(s) == Get(best) && s.id == lastChoice))) best = s;
+            return best;
+        }
         public void Add(StatDefinition stat, int amount)
         {
             if (!stat || amount == 0) return;

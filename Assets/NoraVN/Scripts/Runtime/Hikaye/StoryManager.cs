@@ -30,10 +30,10 @@ namespace NoraVN
             {
                 bool cutscene = line == 0 && (!string.IsNullOrEmpty(node.cutsceneScene) || node.memoryVideo);
                 Node = node; if (!game.Save.Current.chapterFinished) Remember(node, line);
-                NodeStarted?.Invoke(node); Prepare(node, line, first);
+                NodeStarted?.Invoke(node); Prepare(node, line, first, cutscene);
                 if (first && !cutscene) StartCoroutine(fader.To(0));
                 first = false; if (game.Save.Current.chapterFinished) { ChapterFinished?.Invoke(); yield break; }
-                if (cutscene) yield return cutscenes.Play(node.cutsceneScene, node.cutsceneMinSeconds, node.memoryVideo, StayDark(node));
+                if (cutscene) yield return cutscenes.Play(node.cutsceneScene, node.cutsceneMinSeconds, node.memoryVideo, StayDark(node)); game.Audio.FlushMusic();
                 game.Audio.StopVoice();
                 for (int i = line; i < node.lines.Count; i++) yield return PlayLine(node, i);
                 Line = node.lines.Count; game.Save.Current.lineIndex = Line; dialogue.Hide(); characters.Highlight(null);
@@ -47,7 +47,7 @@ namespace NoraVN
                 if (node.choices.Count > 0)
                 {
                     game.SaveGame(); picked = -1; choices.Show(node.choicePrompt, node.choices, i => picked = i); while (picked < 0) yield return null;
-                    var c = node.choices[picked]; game.Stats.Apply(c.stats); if (c.next) next = c.next;
+                    var c = node.choices[picked]; game.Stats.Apply(c.stats); if (c.stats.Count > 0 && c.stats[0].stat) game.Save.Current.lastChoiceStat = c.stats[0].stat.id; if (c.next) next = c.next;
                     if (!string.IsNullOrEmpty(c.decisionKey)) { var d = game.Save.Current.decisions; d.RemoveAll(x => x.key == c.decisionKey); d.Add(new Decision { key = c.decisionKey, value = c.text }); }
                 }
                 game.Stats.Apply(node.rewards); node = next; line = 0;
@@ -61,11 +61,11 @@ namespace NoraVN
         void Remember(StoryNode node, int line) { var s = game.Save.Current; s.nodeId = node.id; s.lineIndex = Line = line; game.SaveGame(); }
 
         /// <summary>Düğümün sahnesini kurar. Kayıttan ortasına dönülüyorsa önceki satırların sahne değişikliklerini de uygular.</summary>
-        void Prepare(StoryNode node, int line, bool instant)
+        void Prepare(StoryNode node, int line, bool instant, bool cutscene)
         {
             backgrounds.Show(node.background, instant); characters.SetCast(node.cast, instant); characters.Highlight(null);
             for (int i = 0; i < line && i < node.lines.Count; i++) { backgrounds.Show(node.lines[i].background, true); characters.Apply(node.lines[i].stage, true); }
-            if (node.music || !node.keepMusic) game.Audio.PlayMusic(node.music);
+            if (node.music || !node.keepMusic) { if (cutscene) game.Audio.QueueMusic(node.music); else game.Audio.PlayMusic(node.music); }
             game.Audio.PlayAmbience(node.ambience, node.ambienceVolume);
         }
         IEnumerator PlayLine(StoryNode node, int i)

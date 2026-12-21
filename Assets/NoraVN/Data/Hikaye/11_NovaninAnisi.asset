@@ -26,7 +26,7 @@ MonoBehaviour:
     offset: {x: 0, y: 0}
     scale: 1
     flip: 0
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 98ff975d9df1f564faa47954ca8889ba, type: 3}
   keepMusic: 1
   ambience: {fileID: 8300000, guid: 16a59f4a449c227448ce17b5d379a15a, type: 3}
   ambienceVolume: 1
@@ -53,15 +53,21 @@ MonoBehaviour:
   choices:
   - text: "\u0130\xE7eri dal."
     decisionKey: yangin_karari
-    stats: []
+    stats:
+    - stat: {fileID: 11400000, guid: f28c4e60705b9ca468c3468b96c235ba, type: 2}
+      amount: 2
     next: {fileID: 11400000, guid: d4b378a319e46fa45bcaa9b20f4442e8, type: 2}
   - text: "A\u011Flamaya ba\u015Fla."
     decisionKey: yangin_karari
-    stats: []
+    stats:
+    - stat: {fileID: 11400000, guid: ef085cf8b5c06474c9874dca9ed0693d, type: 2}
+      amount: 3
     next: {fileID: 11400000, guid: 17fab07e0eb62914b81938ef99e1d700, type: 2}
   - text: "\u0130nk\xE2r et, ka\xE7."
     decisionKey: yangin_karari
-    stats: []
+    stats:
+    - stat: {fileID: 11400000, guid: 8779f4e3f0b35fa4494cbf76fe89937f, type: 2}
+      amount: 2
     next: {fileID: 11400000, guid: 3c236f0d33f463546aa2984f8d3cf3f9, type: 2}
   rewards: []
   next: {fileID: 11400000, guid: dde904a97f4299944a6c22c14a1377da, type: 2}

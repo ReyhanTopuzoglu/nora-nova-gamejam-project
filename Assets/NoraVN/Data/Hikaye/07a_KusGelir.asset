@@ -25,7 +25,7 @@ MonoBehaviour:
     offset: {x: 0, y: 0}
     scale: 1
     flip: 0
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1

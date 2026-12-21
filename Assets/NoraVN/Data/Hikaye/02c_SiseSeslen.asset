@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963d07bfb30994b4f919e6d94835f5cb, type: 3}
+  m_Name: 02c_SiseSeslen
+  m_EditorClassIdentifier: NoraVN::NoraVN.StoryNode
+  id: 02c_SiseSeslen
+  title: "Kairos K\xF6pr\xFCs\xFC"
+  authorNote: "K\xF6pr\xFC se\xE7iminin sonucu: Sisin i\xE7ine seslensin."
+  background: {fileID: 11400000, guid: 27f99552713d4ef46b658cc8652e08b9, type: 2}
+  cast: []
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
+  keepMusic: 1
+  ambience: {fileID: 0}
+  ambienceVolume: 1
+  cutsceneScene: 
+  cutsceneMinSeconds: 3
+  cutsceneVoice: {fileID: 0}
+  playedInScene: []
+  memoryVideo: {fileID: 0}
+  lines:
+  - text: "Nora sise do\u011Fru seslendi. Cevap gelmedi, ama sis bir an durdu."
+    speaker: {fileID: 0}
+    expression: 
+    stage: []
+    background: {fileID: 0}
+    card: {fileID: 0}
+    cardFrom: {fileID: 0}
+    cardSparkle: {fileID: 0}
+    sound: {fileID: 0}
+    voice: {fileID: 0}
+    pause: 0
+  inspectSpots: []
+  minigame: {fileID: 0}
+  choicePrompt: 
+  choices: []
+  rewards: []
+  next: {fileID: 11400000, guid: cdfaa6d2ff7ff7941aa20b360fa5ee5d, type: 2}

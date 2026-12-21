@@ -39,7 +39,7 @@ Material:
     m_Floats: []
     m_Colors:
     - _KapakAlan: {r: 0, g: 0, b: 0, a: 0}
-    - _Miktar: {r: 5, g: 3, b: 8, a: 3}
+    - _Miktar: {r: 8.5, g: 5.1000004, b: 19.2, a: 6.8999996}
     - _Yerler: {r: 329, g: 401, b: 753, a: 468}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

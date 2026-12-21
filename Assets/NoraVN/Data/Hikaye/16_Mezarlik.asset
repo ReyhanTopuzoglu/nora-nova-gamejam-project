@@ -19,7 +19,7 @@ MonoBehaviour:
   background: {fileID: 11400000, guid: e1e409d077b25e44dab438c6f6a70bdf, type: 2}
   cast: []
   music: {fileID: 0}
-  keepMusic: 1
+  keepMusic: 0
   ambience: {fileID: 0}
   ambienceVolume: 1
   cutsceneScene: Mezarlik

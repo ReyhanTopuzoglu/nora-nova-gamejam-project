@@ -18,7 +18,7 @@ MonoBehaviour:
     ayr\u0131ca oynanmaz."
   background: {fileID: 11400000, guid: acf7a2b17bda7544ba674b1bc5a83d44, type: 2}
   cast: []
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1

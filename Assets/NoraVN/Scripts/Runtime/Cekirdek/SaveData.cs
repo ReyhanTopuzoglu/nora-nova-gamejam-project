@@ -11,6 +11,8 @@ namespace NoraVN
         public List<StatValue> stats = new List<StatValue>();
         public List<string> completedMinigames = new List<string>();
         public List<Decision> decisions = new List<Decision>();
+        /// <summary>Puan veren son seçimin özelliği. Oyun sonunda beraberliği bozar.</summary>
+        public string lastChoiceStat = "";
         public string savedAt;
     }
     [Serializable] public class SettingsData

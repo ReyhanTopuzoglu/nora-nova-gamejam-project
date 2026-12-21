@@ -18,7 +18,7 @@ MonoBehaviour:
     Lumi \xE7e\u015Fmenin yolunu tarif eder, sonra \xE7e\u015Fmeye ge\xE7ilir."
   background: {fileID: 11400000, guid: 0c1bd29a533993449ba83482ee441339, type: 2}
   cast: []
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1

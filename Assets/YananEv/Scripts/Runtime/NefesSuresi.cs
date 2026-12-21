@@ -32,9 +32,16 @@ namespace Nora.YananEv
         [TextArea] public string icSes = "Çıkmak zorunda kaldım... Duman çok boğucuydu.";
         [Tooltip("Boşsa sahnedeki ilk TMP yazısınınki, o da yoksa Unity'nin yerleşik yazı tipi")] public TMP_FontAsset yaziTipi;
 
+        [Header("Tik tak (süre azaldıkça hızlanır ve belirginleşir)")]
+        public AudioClip tik; public AudioClip tak;
+        [Tooltip("İki vuruş arası (sn): sayımın başında ve sonunda")] public Vector2 tikAralik = new Vector2(1f, 0.2f);
+        [Tooltip("Ses düzeyi: sayımın başında ve sonunda")] public Vector2 tikSesi = new Vector2(0.4f, 0.8f);
+
         public event Action SureDoldu, CikisBitti;
         /// <summary>Son sayımın başlangıçtan dolmaya süresi (sn; testler okur, sahne kapandıktan sonra da).</summary>
         public static float SonOlcum = -1f;
+        /// <summary>Son sayımda çalan vuruşların anları (başlangıçtan sn; testler okur, sahne kapandıktan sonra da).</summary>
+        public static readonly System.Collections.Generic.List<float> SonTikler = new System.Collections.Generic.List<float>();
         public Durum Simdi { get; private set; } = Durum.Bekliyor;
         public float Kalan { get; private set; }
         public float BaslamaZamani { get; private set; } = -1f;
@@ -47,7 +54,10 @@ namespace Nora.YananEv
         CanvasGroup sayacGrup, icSesGrup; Image halka, kararti; RectTransform sayac; Func<string> sayiYazisi; Action<string, Color> sayiYaz; string icSesMetni;
         Volume hava; float soluk;
 
-        void Awake() { Kalan = sure; HavayiKur(); }
+        // vuruşlar kareye değil ses saatine bağlıdır: biraz önceden planlanır, oyun bir an takılsa da ritim aksamaz
+        const float TikOnce = 0.4f; readonly AudioSource[] tikKaynak = new AudioSource[6]; readonly System.Collections.Generic.List<(float an, double dsp)> tikPlan = new System.Collections.Generic.List<(float, double)>(); float sonrakiTik; double ilkTik;
+
+        void Awake() { Kalan = sure; HavayiKur(); for (int i = 0; i < tikKaynak.Length; i++) { var k = tikKaynak[i] = gameObject.AddComponent<AudioSource>(); k.playOnAwake = false; k.spatialBlend = 0f; } }
         void Start()
         {   // görsel romanın içinde açılınca onun yazı tipi kullanılır (sahnedeki ilk TMP yazısınınki)
             if (!yaziTipi) foreach (var t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (t.font) { yaziTipi = t.font; break; }
@@ -59,7 +69,7 @@ namespace Nora.YananEv
         public void Baslat()
         {
             if (Simdi != Durum.Bekliyor) return;
-            Simdi = Durum.Sayiyor; Kalan = sure; BaslamaZamani = Time.time;
+            Simdi = Durum.Sayiyor; Kalan = sure; BaslamaZamani = Time.time; sonrakiTik = 0f; tikPlan.Clear(); SonTikler.Clear();
         }
 
         void Update()
@@ -71,11 +81,30 @@ namespace Nora.YananEv
                 // Esc ile imleç bırakılınca oyun durmuş sayılır; sayaç da bekler
                 // Kalan saatten okunur (kare kare toplanmaz): başlangıçtan bu yana geçen oyun süresi. Esc ile imleç bırakılınca
                 // oyun durmuş sayılır ve başlangıç ileri kayar, sayaç bekler.
-                if (oyuncu.ImlecSerbest) BaslamaZamani += Time.deltaTime;
+                if (oyuncu.ImlecSerbest) { BaslamaZamani += Time.deltaTime; TikleriGeriAl(); }
                 Kalan = Mathf.Clamp(sure - (Time.time - BaslamaZamani), 0f, sure);
                 if (Kalan <= 0f) { Simdi = Durum.Cikiyor; DolmaZamani = Time.time; SonOlcum = DolmaZamani - BaslamaZamani; SureDoldu?.Invoke(); StartCoroutine(Cik()); }
+                else if (!oyuncu.ImlecSerbest) TikTak(sure - Kalan);
             }
             Goster();
+        }
+
+        /// <summary>Sayım sürerken sırayla tik ve tak. Aralık geçen süreyle kısalır, ses belirginleşir; süre dolunca biter.</summary>
+        void TikTak(float gecen)
+        {
+            if (!tik) return;
+            while (sonrakiTik < sure && sonrakiTik <= gecen + TikOnce)
+            {
+                int n = tikPlan.Count; float g = sonrakiTik / sure; double simdi = AudioSettings.dspTime, an = Math.Max(simdi, simdi + sonrakiTik - gecen);
+                if (n > 0) an = Math.Max(an, tikPlan[n - 1].dsp + Mathf.Lerp(tikAralik.x, tikAralik.y, tikPlan[n - 1].an / sure) * 0.9);   // takılmadan sonra vuruşlar üst üste binmesin
+                var k = tikKaynak[n % tikKaynak.Length]; k.clip = tak && n % 2 == 1 ? tak : tik; k.volume = Mathf.Lerp(tikSesi.x, tikSesi.y, g); k.PlayScheduled(an);
+                if (n == 0) ilkTik = an; tikPlan.Add((sonrakiTik, an)); SonTikler.Add((float)(an - ilkTik)); sonrakiTik += Mathf.Lerp(tikAralik.x, tikAralik.y, g);
+            }
+        }
+        /// <summary>Esc ile durunca henüz çalmamış vuruşları geri alır; sayaç sürünce yeniden planlanırlar.</summary>
+        void TikleriGeriAl()
+        {
+            while (tikPlan.Count > 0 && tikPlan[^1].dsp > AudioSettings.dspTime) { int n = tikPlan.Count - 1; tikKaynak[n % tikKaynak.Length].Stop(); sonrakiTik = tikPlan[n].an; tikPlan.RemoveAt(n); SonTikler.RemoveAt(n); }
         }
 
         void Goster()

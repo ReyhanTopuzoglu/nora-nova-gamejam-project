@@ -15,6 +15,7 @@ MonoBehaviour:
   id: ozellik3
   displayName: "Haf\u0131za"
   description: "Yer tutucu: a\xE7\u0131klamas\u0131 sonra yaz\u0131lacak."
+  endingText: "Nova seni an\u0131lar\u0131na sahip \xE7\u0131kan biri olarak hat\u0131rl\u0131yor."
   startValue: 0
   minValue: 0
   maxValue: 20

@@ -19,7 +19,7 @@ MonoBehaviour:
   background: {fileID: 11400000, guid: f8c560ec49852a941b17a9665fe36e15, type: 2}
   cast: []
   music: {fileID: 0}
-  keepMusic: 1
+  keepMusic: 0
   ambience: {fileID: 8300000, guid: 5776613d9220b1b419533b451f9c1128, type: 3}
   ambienceVolume: 1
   cutsceneScene: HospitalWindowBird

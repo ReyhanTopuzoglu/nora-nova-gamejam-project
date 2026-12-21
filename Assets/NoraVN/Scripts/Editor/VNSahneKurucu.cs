@@ -105,7 +105,21 @@ namespace NoraVN.EditorTools
                 b[i] = c.gameObject.AddComponent<Button>(); UI.Renkler(b[i]); var k = b[i].colors; k.normalColor = k.selectedColor = UI.A(UI.Altin, 0); k.highlightedColor = UI.A(UI.Altin, .2f); k.pressedColor = UI.A(UI.Altin, .34f); k.disabledColor = new Color(.2f, .14f, .3f, .45f); b[i].colors = k;
                 UI.Metin(c.transform, "Yazi", ad[i], 42, yazi).rectTransform.Dolu(70, 0, 70, 0);
             }
-            return b;
+            Canlandirma(t, arka.transform); return b;
+        }
+        /// <summary>Giriş ekranının hareketli katmanı: görselin hemen üstünde, düğmelerin altında değil ama tıklamayı geçirir. Kart parçacıklarının görsellerini kullanır.</summary>
+        static void Canlandirma(Transform t, Transform arka)
+        {
+            var eski = t.Find("Canlandirma"); if (eski) Object.DestroyImmediate(eski.gameObject);
+            var g = new GameObject("Canlandirma", typeof(RectTransform)); var r = (RectTransform)g.transform; r.SetParent(arka, false); r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero; r.SetSiblingIndex(0);
+            var m = g.AddComponent<MenuCanlandirma>(); Sprite S(string ad) => AssetDatabase.LoadAssetAtPath<Sprite>($"{VNYol.Sanat}/Kartlar/{ad}.png");
+            UI.Bagla(m, "baloncuk", S("Kart_Baloncuk"), "yaprak", S("Kart_Tac"), "pirilti", S("Kart_Pirilti"), "zerre", S("Kart_Isik"), "pus", S("Kart_Pus"));
+        }
+        /// <summary>Yalnızca giriş ekranının hareketli katmanını kurar (menünün geri kalanına dokunmaz).</summary>
+        public static void RunGirisCanlandirma()
+        {
+            AssetDatabase.Refresh(); EditorSceneManager.OpenScene(VNYol.Menu); Transform t = null; foreach (var g in EditorSceneManager.GetActiveScene().GetRootGameObjects()) if (g.name == "MenuCanvas") t = g.transform;
+            var arka = t.Find("Arka"); var e = arka.Find("Canlandirma"); if (e) Object.DestroyImmediate(e.gameObject); Canlandirma(arka, arka); EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); Kaydet(VNYol.Menu); Debug.Log("[NoraVN] giriş ekranı canlandırması kuruldu"); EditorApplication.Exit(0);
         }
         /// <summary>Var olan ana menü sahnesinde yalnızca arka planı, başlığı ve düğmeleri yeni giriş görseliyle değiştirir.</summary>
         public static void GirisEkraniKur()

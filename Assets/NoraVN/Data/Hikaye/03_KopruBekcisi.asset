@@ -18,7 +18,7 @@ MonoBehaviour:
     Nora eklenmez. Karaktersiz k\xF6pr\xFC gelirse Nora eklenebilir."
   background: {fileID: 11400000, guid: 27f99552713d4ef46b658cc8652e08b9, type: 2}
   cast: []
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1

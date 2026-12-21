@@ -28,7 +28,7 @@ Shader "NoraVN/KartFigur"
             v2f vert (appdata_full v) { v2f o; o.p = UnityObjectToClipPos(v.vertex); o.uv = v.texcoord.xy; o.c = v.color; return o; }
             fixed4 frag (v2f i) : SV_Target
             {
-                float2 s = _MainTex_TexelSize.zw, p = float2(i.uv.x, 1 - i.uv.y) * s; float t = _Saat.x; float2 m = tex2D(_Maske, i.uv).rg;
+                float2 s = _MainTex_TexelSize.zw, p = float2(i.uv.x, 1 - i.uv.y) * s; float t = _Saat.x * 1.25; float2 m = tex2D(_Maske, i.uv).rg;
                 p.y += _Durum.x * _Miktar.x * smoothstep(_Yerler.z, _Yerler.w, p.y);
                 float bas = smoothstep(_Yerler.y + 40, _Yerler.y - 60, p.y); float2 r = p - _Yerler.xy;
                 p -= bas * (float2(_Durum.z * _Miktar.y, 0) + _Durum.w * float2(-r.y, r.x));

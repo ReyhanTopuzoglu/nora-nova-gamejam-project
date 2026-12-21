@@ -36,6 +36,15 @@ namespace NoraVN.EditorTools
             SessionState.SetBool(Anahtar, true); EditorUtility.audioMasterMute = true; EditorSceneManager.OpenScene(VNYol.Menu); Bagla(); EditorApplication.EnterPlaymode();
         }
         /// <summary>Yalnızca iki mektubu dener: kuş ve yarım mektup, sonra kabullenmenin ardından kuş ve tamamlanan mektup (kısa test).</summary>
+        /// <summary>Yalnızca köprüdeki ikinci seçeneği dener: sise seslenir, cesaret artar, hikâye cinle sürer (kısa test).</summary>
+        public static void RunKopru() { SessionState.SetBool(Anahtar + ".Kopru", true); Kisa("02_KirikKopru"); }
+        static IEnumerator YalnizKopru()
+        {
+            yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node && Bul<DialogueManager>().IsOpen, "köprü"); var st = Bul<StoryManager>(); var gm = GameManager.Instance;
+            yield return DugumGec("02"); var ch = Bul<ChoiceManager>(); yield return Bekle(() => ch.IsOpen, "seçenekler"); int p0 = gm.Stats.Total(gm.Config); yield return .5f; yield return Foto("kopru_secenekler"); Kontrol("köprüde iki seçenek var", ch.Count == 2);
+            yield return Bas(Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[1], "sise seslen"); yield return Bekle(() => st.Node.id == "02c_SiseSeslen" && Bul<DialogueManager>().IsOpen, "sise seslenmenin sonucu"); yield return Bekle(() => !Bul<DialogueManager>().IsTyping, "yazının bitmesi", 15); yield return Foto("kopru_sis");
+            Kontrol($"sonuç satırı ve puan doğru (+{gm.Stats.Total(gm.Config) - p0})", Bul<DialogueManager>().FullText == Dil.T(VNKopru.Sonuc) && gm.Stats.Total(gm.Config) == p0 + 1); yield return SatirGec(); yield return Bekle(() => st.Node.id.StartsWith("03"), "3. düğüm"); Kontrol("ardından cin geliyor", st.Node.id.StartsWith("03"));
+        }
         public static void RunMektup() { SessionState.SetBool(Anahtar + ".Mektup", true); Kisa("07a_KusGelir"); }
         static IEnumerator YalnizMektup()
         {
@@ -56,7 +65,15 @@ namespace NoraVN.EditorTools
         }
         /// <summary>Yalnızca mezarlığı dener (kısa test).</summary>
         public static void RunMezar() { SessionState.SetBool(Anahtar + ".Mezar", true); Kisa("16_Mezarlik"); }
-        static IEnumerator YalnizMezar() { yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node, "devam et"); yield return MezarSenaryosu(); yield return Bekle(() => Ad("BolumSonu") && Ad("BolumSonu").activeSelf, "bölüm sonu"); Kontrol("mezarlıktan sonra bölüm sonu açılıyor", Ad("BolumSonu").activeSelf); }
+        static IEnumerator YalnizMezar() { yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_1"); yield return Bekle(() => Bul<StoryManager>() && Bul<StoryManager>().Node, "devam et"); yield return MezarSenaryosu(); yield return Bekle(() => Ad("BolumSonu") && Ad("BolumSonu").activeSelf, "bölüm sonu"); Kontrol("mezarlıktan sonra bölüm sonu açılıyor", Ad("BolumSonu").activeSelf); FinalYazisi(); yield return .5f; yield return Foto("final_cesaret");
+            var gm = GameManager.Instance; var ui = Bul<UIManager>(); var goster = typeof(UIManager).GetMethod("ShowEnd", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            foreach (var (ad, c, s, h, son) in new[] { ("Cesaret", 4, 2, 2, "ozellik1"), ("Hafiza", 3, 2, 3, "ozellik3"), ("Cesaret", 3, 2, 3, "ozellik1"), ("Sefkat", 3, 4, 3, "ozellik3") })
+            {
+                gm.Stats.ResetAll(gm.Config); foreach (var o in gm.Config.stats) gm.Stats.Add(o, o.name == "Cesaret" ? c : o.name == "Sefkat" ? s : h); gm.Save.Current.lastChoiceStat = son; goster.Invoke(ui, null); yield return .3f;
+                var y = Ad("BolumSonu/Pencere/Mesaj").GetComponent<TMP_Text>(); y.ForceMeshUpdate(); Kontrol($"cesaret {c}, şefkat {s}, hafıza {h}, son seçim {son}: {y.text}", y.text == Dil.T(gm.Config.stats.Single(o => o.name == ad).endingText) && !y.isTextOverflowing); yield return Foto("final_" + ad + c + s + h + son[^1]);
+            }
+        }
+        static void FinalYazisi() { var gm = GameManager.Instance; var y = Ad("BolumSonu/Pencere/Mesaj").GetComponent<TMP_Text>(); var s = gm.Stats.Highest(gm.Config, gm.Save.Current.lastChoiceStat); Kontrol($"final yazısı en yüksek özellikten ({string.Join(", ", gm.Config.stats.Select(o => o.name + " " + gm.Stats.Get(o)))}): {y.text}", !string.IsNullOrEmpty(s.endingText) && y.text == Dil.T(s.endingText) && gm.Config.stats.All(o => gm.Stats.Get(o) <= gm.Stats.Get(s))); }
         /// <summary>Yalnızca 3B evi dener: evin başındaki bir kayıttan Devam Et ile girer (kısa test).</summary>
         public static void RunEv()
         {
@@ -80,6 +97,7 @@ namespace NoraVN.EditorTools
         }
         static void DilSonucu()
         {
+            MuzikSonucu();
             foreach (var m in Dil.Eksikler) cevrilmemis.Add("çevirisi yok: " + m); Kontrol($"dil {Dil.Kod}: ekranda çevrilmemiş yazı yok ({cevrilmemis.Count}; {taranan} yazı bakıldı)", cevrilmemis.Count == 0); foreach (var x in cevrilmemis) rapor.AppendLine("   " + x.Replace("\n", " / "));
             Kontrol($"kutusundan taşan yazı yok ({tasanlar.Count})", tasanlar.Count == 0); foreach (var x in tasanlar) rapor.AppendLine("   " + x.Replace("\n", " / "));
         }
@@ -117,6 +135,8 @@ namespace NoraVN.EditorTools
                 yield return null;
             }
             float s = olcum != null ? (float)olcum.GetValue(null) : -1; Kontrol($"yanan evde nefes süresi 10 sn ({s:F2} sn)", sahne && Mathf.Abs(s - 10) < .1f);
+            var tikler = Type.GetType("Nora.YananEv.NefesSuresi, Assembly-CSharp")?.GetField("SonTikler")?.GetValue(null) as List<float> ?? new List<float>(); var ara = tikler.Zip(tikler.Skip(1), (x, y) => y - x).ToList();
+            Kontrol($"tik tak çalıyor ve gittikçe hızlanıyor ({tikler.Count} vuruş, aralıklar {string.Join(" ", ara.Select(x => x.ToString("F2")))}; son vuruş {tikler.LastOrDefault():F2} sn)", ara.Count > 10 && ara[0] > .9f && ara[^1] < .35f && ara.Zip(ara.Skip(1), (x, y) => y < x + .06f).All(x => x) && tikler[^1] < 10.05f);
             string[] beklenen = { VNNefes.IcSes, VNNefes.Yigildi, VNNefes.Bayildi, "Nora artık o günü hatırlıyordu." }; beklenen = beklenen.Select(Dil.T).ToArray();
             Kontrol($"evden çıkınca sırayla Nora'nın cümlesi, anlatıcı ve eski satır ({string.Join(" | ", satirlar)})", satirlar.SequenceEqual(beklenen));
             Kontrol($"yanan evden sonra hikâye sürüyor ({st.Node.id})", st.Node.id.StartsWith("13"));
@@ -124,7 +144,13 @@ namespace NoraVN.EditorTools
         public static void RunKart() { SessionState.SetBool(Anahtar + ".Kart", true); Kisa("01"); }
         static IEnumerator YalnizKart()
         {
-            yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f; yield return Bas("Arka/Dugme_2"); yield return Bas("AyarlarPaneli/Pencere/KartlarDugmesi"); yield return Kartlar("menu"); yield return Bas("AyarlarPaneli/Pencere/KartlarDugmesi"); yield return Bekle(() => Bul<ProfilePanel>() && !Bul<ProfilePanel>().Moving, "kart sayfası"); var pp = Bul<ProfilePanel>();
+            yield return Bekle(() => Bul<MainMenu>(), "ana menü"); yield return .5f;
+            {   // giriş ekranının hareketli katmanı: kareleri yazılır (menu-kareler)
+                string d = Path.Combine(Cikti, "menu-kareler"); if (Directory.Exists(d)) Directory.Delete(d, true); Directory.CreateDirectory(d); var mc = Bul<MenuCanlandirma>(); Time.captureFramerate = 25; Texture2D t = null;
+                for (int i = 0; i < 250; i++) { var cam = Ekran(); cam.Render(); var eski = RenderTexture.active; RenderTexture.active = rt; t = t ? t : new Texture2D(1920, 1080, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0); RenderTexture.active = eski; if (i % 2 == 0) File.WriteAllBytes(Path.Combine(d, $"{i / 2:000}.jpg"), t.EncodeToJPG(90)); yield return null; }
+                Time.captureFramerate = 0; Object.Destroy(t); Kontrol($"giriş ekranı hareketli ({(mc ? mc.Sayi : 0)} parça)", mc && mc.Sayi > 10);
+            }
+            yield return Bas("Arka/Dugme_2"); yield return Bas("AyarlarPaneli/Pencere/KartlarDugmesi"); yield return Kartlar("menu"); yield return Bas("AyarlarPaneli/Pencere/KartlarDugmesi"); yield return Bekle(() => Bul<ProfilePanel>() && !Bul<ProfilePanel>().Moving, "kart sayfası"); var pp = Bul<ProfilePanel>();
             foreach (var c in GameManager.Instance.Config.characters.Where(x => x.cardStage))
             {
                 string d = Path.Combine(Cikti, "kart-kareler", c.id); if (Directory.Exists(d)) Directory.Delete(d, true); Directory.CreateDirectory(d); Ekran(); yield return null; Time.captureFramerate = 25; yield return Bas(pp.CardButton(c), c.id + " kartı"); var st = pp.Stage; Texture2D t = null;
@@ -142,8 +168,8 @@ namespace NoraVN.EditorTools
         static void Adim()
         {
             if (EditorApplication.timeSinceStartup - bas > 1500) { Kontrol("süre sınırı (1500 sn)", false); Son(); return; }
-            if (!EditorApplication.isPlaying) return; if (EditorApplication.isPaused) EditorApplication.isPaused = false; Tara();
-            if (is_.Count == 0) is_.Push(SessionState.GetBool(Anahtar + ".Kart", false) ? YalnizKart() : SessionState.GetBool(Anahtar + ".Yangin", false) ? YalnizYangin() : SessionState.GetBool(Anahtar + ".Ev", false) ? YalnizEv() : SessionState.GetBool(Anahtar + ".Mektup", false) ? YalnizMektup() : SessionState.GetBool(Anahtar + ".Mezar", false) ? YalnizMezar() : Senaryo()); if (EditorApplication.timeSinceStartup < bekle) return;
+            if (!EditorApplication.isPlaying) return; if (EditorApplication.isPaused) EditorApplication.isPaused = false; Tara(); MuzikIzle();
+            if (is_.Count == 0) is_.Push(SessionState.GetBool(Anahtar + ".Kopru", false) ? YalnizKopru() : SessionState.GetBool(Anahtar + ".Kart", false) ? YalnizKart() : SessionState.GetBool(Anahtar + ".Yangin", false) ? YalnizYangin() : SessionState.GetBool(Anahtar + ".Ev", false) ? YalnizEv() : SessionState.GetBool(Anahtar + ".Mektup", false) ? YalnizMektup() : SessionState.GetBool(Anahtar + ".Mezar", false) ? YalnizMezar() : Senaryo()); if (EditorApplication.timeSinceStartup < bekle) return;
             try
             {
                 var e = is_.Peek(); if (!e.MoveNext()) { is_.Pop(); if (is_.Count == 0) Son(); return; }
@@ -153,7 +179,7 @@ namespace NoraVN.EditorTools
         }
         static void Son()
         {
-            EditorApplication.update -= Adim; SessionState.SetBool(Anahtar, false); SessionState.SetBool(Anahtar + ".Kart", false); SessionState.SetBool(Anahtar + ".Yangin", false); SessionState.SetBool(Anahtar + ".Ev", false); SessionState.SetBool(Anahtar + ".Mektup", false); SessionState.SetBool(Anahtar + ".Mezar", false); EditorUtility.audioMasterMute = false; DilSonucu(); Kontrol($"Console'da hata yok ({konsol.Count})", konsol.Count == 0); foreach (var k in konsol) rapor.AppendLine("   konsol: " + k);
+            EditorApplication.update -= Adim; SessionState.SetBool(Anahtar, false); SessionState.SetBool(Anahtar + ".Kopru", false); SessionState.SetBool(Anahtar + ".Kart", false); SessionState.SetBool(Anahtar + ".Yangin", false); SessionState.SetBool(Anahtar + ".Ev", false); SessionState.SetBool(Anahtar + ".Mektup", false); SessionState.SetBool(Anahtar + ".Mezar", false); EditorUtility.audioMasterMute = false; DilSonucu(); Kontrol($"Console'da hata yok ({konsol.Count})", konsol.Count == 0); foreach (var k in konsol) rapor.AppendLine("   konsol: " + k);
             rapor.AppendLine($"SONUÇ: {gecen} geçti, {hata} kaldı"); File.WriteAllText(Path.Combine(Cikti, "test_raporu.txt"), rapor.ToString()); Debug.Log("[NoraVN.Test]\n" + rapor); EditorApplication.Exit(hata == 0 ? 0 : 2);
         }
         /// <summary>3B evin testi (NoraVNKopru/Editor bağlar).</summary>
@@ -252,7 +278,7 @@ namespace NoraVN.EditorTools
             { string ilk = Dil.Kod, oteki = ilk == "tr" ? "en" : "tr", kayit = File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")); var govde = Ad("HikayeKatmani/DiyalogKutusu/Metin").GetComponent<TMP_Text>(); string m0 = govde.text; yield return DilDegistir(oteki); Kontrol($"ekrandaki diyalog yarıda dil değiştiriyor ({m0} > {govde.text})", govde.text != m0 && govde.text.Length > 0); Kontrol("dil değişimi hikâye kaydına ve yerine dokunmuyor", File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")) == kayit && st.Line == satir); yield return Foto("09b_oteki_dil"); yield return DilDegistir(ilk); Kontrol("diyalog ilk diline dönüyor", govde.text == m0); }
             yield return Bas("AyarlarPaneli/Pencere/Kapat");
             // --- seçim ve puan
-            yield return DugumGec("02"); var ch = Bul<ChoiceManager>(); yield return Bekle(() => ch.IsOpen, "seçenekler"); Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[0].onClick.Invoke(); Kontrol("seçenek açılır açılmaz gelen tık seçim yapmıyor", ch.IsOpen); Kontrol("köprüde tek seçenek var, sayfa seçeneği yok", ch.Count == 1); yield return .4f; yield return Foto("10_secenek"); int onceP = gm.Stats.Total(gm.Config);
+            yield return DugumGec("02"); var ch = Bul<ChoiceManager>(); yield return Bekle(() => ch.IsOpen, "seçenekler"); Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[0].onClick.Invoke(); Kontrol("seçenek açılır açılmaz gelen tık seçim yapmıyor", ch.IsOpen); Kontrol("köprüde iki seçenek var", ch.Count == 2); yield return .4f; yield return Foto("10_secenek"); int onceP = gm.Stats.Total(gm.Config);
             yield return Bas(Ad("HikayeKatmani/Secenekler/Liste").GetComponentsInChildren<Button>()[0], "1. seçenek"); Kontrol("seçim puan kazandırıyor", gm.Stats.Total(gm.Config) == onceP + 1); Kontrol("önemli karar kayda geçiyor", gm.Save.Current.decisions.Exists(d => d.key == "kopru_karari"));
             yield return Bekle(() => st.Node.id == "02a_KenaraYaklas" && dl.IsOpen, "köprü seçiminin sonucu"); yield return Foto("kopru_sonuc"); yield return SatirGec(); yield return Bekle(() => st.Node.id.StartsWith("03"), "3. düğüm"); yield return .4f; yield return SatirGec(); yield return 1f; if (dl.IsTyping) yield return Bas(Bul<ClickArea>(), "diyalog alanı"); Kontrol("köprü cini kendi görseli ve portresiyle sahnede", st.Node.lines[st.Line].speaker.id == "KopruBekcisi" && !st.Node.lines[st.Line].speaker.placeholder && st.Node.lines[st.Line].speaker.expressions.Count == 4); Kontrol("bekçi sahneye tek başına giriyor, ikinci Nora yok", Bul<CharacterManager>().VisibleCount == 1 && !Bul<CharacterManager>().IsVisible(gm.Config.characters[0])); Kontrol("özellik adları Cesaret, Şefkat, Hafıza", string.Join(",", gm.Config.stats.Select(s => s.displayName)) == "Cesaret,Şefkat,Hafıza"); yield return Foto("11_bekci");
             yield return Bas("UstMenu/MenuDugmesi"); yield return Bas("UstMenu/MenuListesi/Secenek_1"); yield return .2f; yield return Foto("12_puanlar"); yield return Bas("PuanPaneli/Pencere/Kapat");
@@ -284,11 +310,22 @@ namespace NoraVN.EditorTools
             }
             Kontrol("yol ayrımı arka planı gerçek görsel", !AssetDatabase.LoadAssetAtPath<BackgroundDefinition>(VNYol.Veri + "/ArkaPlanlar/YolAyrimi.asset").placeholder);
             Kontrol("Lethe Gölü arka planı gerçek görsel", !AssetDatabase.LoadAssetAtPath<BackgroundDefinition>(VNYol.Veri + "/ArkaPlanlar/LetheNehri.asset").placeholder);
-            Kontrol($"bütün düğümler oynandı ({gorulen.Count}/34; seçilmeyen iki yangın yolu dışında)", gorulen.Count == 34); Kontrol("sıra doğru: cin, tanıtım, Dilek Ağacı, tavşan, çeşme, kuş, yol ayrımı, cep saati, Lethe, Fanuslar, yangın, kabul, anı, mektup, köprü, hastane, mezarlık", string.Join(" ", gorulen).Contains("04 04b 05a 05 06 06a 08 07a 07 09a 09b 09c 10 10b 09 09d 11a 11 11d 11e 13 13b 12 12b 14 15 16")); Kontrol("bölüm sonu ekranı açıldı", son.activeSelf); Kontrol("anne hastanede konuştu, son sahne mezarlık", Bul<BackgroundManager>().Current.id == "Mezarlik" && anneGeldi); Kontrol("Nova çeşmeden başka yerde görünmedi", !novaErken); Kontrol("çizim ayarı 2B hâline döndü", QualitySettings.renderPipeline && QualitySettings.renderPipeline.name == "UniversalRP"); Kontrol("imleç serbest", Cursor.lockState == CursorLockMode.None && Cursor.visible); yield return .3f; yield return Foto("bolum_sonu");
-            SesKontrol(gm.Config.chapters[0]);
-            var sv = gm.Save.Current; Kontrol($"dört mini oyun tamamlandı olarak kayıtlı ({string.Join(", ", sv.completedMinigames)})", sv.completedMinigames.Count == 4); Kontrol("toplam puan doğru: 2 seçim + 2 mini oyun + labirent = 8", gm.Stats.Total(gm.Config) == 8); Kontrol("kayıt dosyası diskte ve bölüm bitti işaretli", File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")).Contains("\"chapterFinished\": true")); Kontrol("ayar değişikliği dosyada", JsonUtility.FromJson<SettingsData>(File.ReadAllText(Path.Combine(SaveManager.Folder, "ayarlar.json"))).music is > .34f and < .36f);
+            Kontrol($"bütün düğümler oynandı ({gorulen.Count}/34; seçilmeyen iki yangın yolu dışında)", gorulen.Count == 34); Kontrol("sıra doğru: cin, tanıtım, Dilek Ağacı, tavşan, çeşme, kuş, yol ayrımı, cep saati, Lethe, Fanuslar, yangın, kabul, anı, mektup, köprü, hastane, mezarlık", string.Join(" ", gorulen).Contains("04 04b 05a 05 06 06a 08 07a 07 09a 09b 09c 10 10b 09 09d 11a 11 11d 11e 13 13b 12 12b 14 15 16")); Kontrol("bölüm sonu ekranı açıldı", son.activeSelf); FinalYazisi(); Kontrol("anne hastanede konuştu, son sahne mezarlık", Bul<BackgroundManager>().Current.id == "Mezarlik" && anneGeldi); Kontrol("Nova çeşmeden başka yerde görünmedi", !novaErken); Kontrol("çizim ayarı 2B hâline döndü", QualitySettings.renderPipeline && QualitySettings.renderPipeline.name == "UniversalRP"); Kontrol("imleç serbest", Cursor.lockState == CursorLockMode.None && Cursor.visible); yield return .3f; yield return Foto("bolum_sonu");
+            SesKontrol(gm.Config.chapters[0]); Kontrol("iki müzik de duyuldu", muzikDuyulan.Count == 2);
+            var sv = gm.Save.Current; Kontrol($"dört mini oyun tamamlandı olarak kayıtlı ({string.Join(", ", sv.completedMinigames)})", sv.completedMinigames.Count == 4); Kontrol("toplam puan doğru: 2 seçim + yangın seçimi 2 + 2 mini oyun + labirent = 10", gm.Stats.Total(gm.Config) == 10); Kontrol("kayıt dosyası diskte ve bölüm bitti işaretli", File.ReadAllText(Path.Combine(SaveManager.Folder, "kayit.json")).Contains("\"chapterFinished\": true")); Kontrol("ayar değişikliği dosyada", JsonUtility.FromJson<SettingsData>(File.ReadAllText(Path.Combine(SaveManager.Folder, "ayarlar.json"))).music is > .34f and < .36f);
             yield return Bas("BolumSonu/Pencere/AnaMenu"); yield return Bekle(() => Bul<MainMenu>(), "bölüm sonundan ana menü"); Kontrol("bölüm sonundan ana menüye dönülüyor", Bul<MainMenu>());
         }
+        // ---- müzik: her karede bakılır; yanlış müzik, konuşma üstünde yüksek müzik ya da hazır sahnede susmayan müzik yazılır
+        static readonly HashSet<string> muzikHata = new HashSet<string>(), muzikDuyulan = new HashSet<string>(); static float mzSahne, mzKonus, mzSon; static double mzAn;
+        static void MuzikIzle()
+        {
+            if (!Application.isPlaying || !GameManager.Instance || !GameManager.Instance.Audio) return; double an = EditorApplication.timeSinceStartup; float dt = Mathf.Min(.1f, (float)(an - mzAn)); mzAn = an; var st = Bul<StoryManager>(); if (!st || !st.Node) return;
+            var a = GameManager.Instance.Audio; var cu = Bul<CutscenePlayer>(); var d = Bul<DialogueManager>(); float ses = a.MusicVolume; bool sahne = cu && cu.IsPlaying;
+            mzSahne = sahne ? mzSahne + dt : 0; mzKonus = a.VoicePlaying && !sahne ? mzKonus + dt : 0; string id = st.Node.id;
+            if (!sahne && d && d.IsOpen) { string b = VNMuzik.Beklenen(id), c = a.Music ? a.Music.name : null; if (b != c) muzikHata.Add($"{id}: müzik {c ?? "yok"}, beklenen {b ?? "yok"}"); if (c != null && ses > .02f) muzikDuyulan.Add(c); }
+            float taban = GameManager.Instance.Save.Settings.music * .32f; if (mzKonus > 1.5f && ses > taban * .4f + .001f) muzikHata.Add($"{id}: konuşurken müzik kısılmadı ({ses:F3})"); if (mzSahne > 4 && ses > .001f) muzikHata.Add($"{id}: hazır sahnede müzik susmadı ({ses:F3})"); mzSon = ses;
+        }
+        static void MuzikSonucu() { Kontrol($"müzik doğru yerlerde çalıyor, konuşurken kısılıyor, hazır sahnelerde susuyor (duyulan: {string.Join(", ", muzikDuyulan)}; {muzikHata.Count} hata)", muzikHata.Count == 0); foreach (var x in muzikHata) rapor.AppendLine("   " + x); }
         static readonly HashSet<string> duyulan = new HashSet<string>();
         /// <summary>Hazır sahnenin kendi kaynağından çalan ses (dua).</summary>
         public static void Duyuldu(string ad) => duyulan.Add(ad);

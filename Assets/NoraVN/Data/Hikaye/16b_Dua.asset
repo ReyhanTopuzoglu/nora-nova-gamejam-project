@@ -19,9 +19,9 @@ MonoBehaviour:
   background: {fileID: 11400000, guid: e1e409d077b25e44dab438c6f6a70bdf, type: 2}
   cast: []
   music: {fileID: 0}
-  keepMusic: 1
-  ambience: {fileID: 0}
-  ambienceVolume: 1
+  keepMusic: 0
+  ambience: {fileID: 8300000, guid: 0deefc783129f6b4d84155584b080a8e, type: 3}
+  ambienceVolume: 0.5
   cutsceneScene: 
   cutsceneMinSeconds: 3
   cutsceneVoice: {fileID: 0}

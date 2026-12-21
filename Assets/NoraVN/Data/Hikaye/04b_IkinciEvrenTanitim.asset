@@ -20,7 +20,7 @@ MonoBehaviour:
     ve di\u011Fer semboller b\xFCy\xFCte\xE7le incelenir."
   background: {fileID: 11400000, guid: 511dd34f958be7645942c315dbfcd2f9, type: 2}
   cast: []
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: d79743918952bc340912cc0003fe4f6b, type: 3}
   keepMusic: 1
   ambience: {fileID: 0}
   ambienceVolume: 1
